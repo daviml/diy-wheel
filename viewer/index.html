@@ -585,9 +585,8 @@
       { id: 'cornerBL',    label: 'Canto Esq. Traseiro' },
       { id: 'cornerFR',    label: 'Canto Dir. Frontal' },
       { id: 'cornerBR',    label: 'Canto Dir. Traseiro' },
-      { id: 'buttons',     label: 'Botões' },
+      { id: 'buttons',     label: 'Botões PBS-33B (12x)' },
       { id: 'rotaryKnobs', label: 'Knobs Rotativos (3x)' },
-      { id: 'funkyKnobs',  label: 'Funky Switches (2x)' },
       { id: 'shifterBodyL',  label: 'Shifter Corpo Esq.' },
       { id: 'shifterLeverL', label: 'Shifter Alavanca Esq.' },
       { id: 'paddleL',       label: 'Borboleta Esquerda' },
@@ -657,7 +656,6 @@
     // Instanceable STL assets (loaded once, placed at exact CAD coordinates)
     const instanceFiles = [
       'Rotary Knob.stl',
-      'Funky Knob.stl',
       'AMR Paddle.stl',
       'Shifter_Body.stl',
       'Shifter_Lever.stl',
@@ -695,54 +693,222 @@
       });
     }
 
-    // --- Buttons & LEDs ---
+    // --- Buttons PBS-33B (12x, datasheet-accurate M12x0.75 short momentary) ---
     const ledMaterials = [];
 
-    function createButtonCap(x, z, ledColor = 0xffffff) {
+    // Shared PBS-33B geometries & materials (built once, instanced across all 12 positions)
+    const pbsAssets = (() => {
+      // 1. Matte black curved bezel + M12x0.75 threaded barrel + stepped rear body
+      // Local Y=0 is the flat rear face of the bezel (seats flush against the panel at Y_world=+1.0).
+      // Points ordered by increasing Y so LatheGeometry normals face outward.
+      const bodyPts = [];
+      // Inner lip around Ø11.8 cap at bezel front (y=-5.5)
+      bodyPts.push(new THREE.Vector2(5.95, -5.2));
+      bodyPts.push(new THREE.Vector2(5.95, -5.5));
+      bodyPts.push(new THREE.Vector2(6.35, -5.5));
+      // Smooth curved bezel dome from (r=6.35, y=-5.5) to (r=8.75, y=-1.5)
+      const bezelSteps = 12;
+      for (let i = 1; i <= bezelSteps; i++) {
+        const t = i / bezelSteps;
+        // Quarter-ellipse curve matching the real PBS-33B bezel profile
+        const ang = (Math.PI / 2) * t;
+        const r = 6.35 + (8.75 - 6.35) * Math.sin(ang);
+        const y = -5.5 + 4.0 * (1 - Math.cos(ang));
+        bodyPts.push(new THREE.Vector2(r, y));
+      }
+      // Straight outer rim of bezel (Ø17.5 -> r=8.75) to rear seating face (y=0)
+      bodyPts.push(new THREE.Vector2(8.75, 0.0));
+      bodyPts.push(new THREE.Vector2(5.85, 0.0));
+      // Unthreaded collar under bezel
+      bodyPts.push(new THREE.Vector2(5.85, 0.75));
+      // M12 x 0.75 thread ridges (y=0.75 to y=8.0)
+      const pitch = 0.75;
+      for (let y = 0.75; y < 7.8; y += pitch) {
+        bodyPts.push(new THREE.Vector2(6.0, y + pitch * 0.25));
+        bodyPts.push(new THREE.Vector2(6.0, y + pitch * 0.45));
+        bodyPts.push(new THREE.Vector2(5.52, y + pitch * 0.75));
+        bodyPts.push(new THREE.Vector2(5.52, y + pitch));
+      }
+      // Stepped rear housing (total length from dome tip -8.1 to rear +9.9 = 18.0 mm)
+      bodyPts.push(new THREE.Vector2(5.1, 8.0));
+      bodyPts.push(new THREE.Vector2(5.1, 9.1));
+      bodyPts.push(new THREE.Vector2(4.45, 9.1));
+      bodyPts.push(new THREE.Vector2(4.45, 9.9));
+      bodyPts.push(new THREE.Vector2(0.0, 9.9));
+      const bodyGeo = new THREE.LatheGeometry(bodyPts, 40);
+
+      // 2. Domed cap (Ø11.8 -> r=5.9, protrudes 2.6 mm past bezel: y=-8.1 to y=-5.0)
+      const capPts = [];
+      const domeSteps = 16;
+      for (let i = 0; i <= domeSteps; i++) {
+        const t = i / domeSteps;
+        const ang = (Math.PI / 2) * t;
+        const r = 5.88 * Math.sin(ang);
+        // Slightly flattened spherical dome (2.6 mm height above bezel)
+        const y = -8.1 + 2.6 * (1 - Math.cos(ang));
+        capPts.push(new THREE.Vector2(r, y));
+      }
+      capPts.push(new THREE.Vector2(5.88, -4.8));
+      const capGeo = new THREE.LatheGeometry(capPts, 40);
+
+      // 3. Split lock washer (metallic, seated at y=4.0 behind the 4 mm aluminum plate)
+      const washerShape = new THREE.Shape();
+      const gap = 0.06; // split gap in radians
+      washerShape.absarc(0, 0, 7.8, gap, Math.PI * 2 - gap, false);
+      washerShape.absarc(0, 0, 6.1, Math.PI * 2 - gap, gap, true);
+      washerShape.closePath();
+      const washerGeo = new THREE.ExtrudeGeometry(washerShape, {
+        depth: 0.75,
+        bevelEnabled: true,
+        bevelThickness: 0.08,
+        bevelSize: 0.08,
+        bevelSegments: 1,
+        curveSegments: 32,
+      });
+      washerGeo.rotateX(-Math.PI / 2);
+
+      // 4. M12 Hex nut (14.5 mm across flats -> R=8.37 mm, 2.4 mm thick)
+      const nutShape = new THREE.Shape();
+      const nutR = 8.37;
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const nx = Math.cos(a) * nutR;
+        const ny = Math.sin(a) * nutR;
+        if (i === 0) nutShape.moveTo(nx, ny);
+        else nutShape.lineTo(nx, ny);
+      }
+      nutShape.closePath();
+      const nutHole = new THREE.Path();
+      nutHole.absarc(0, 0, 5.95, 0, Math.PI * 2, true);
+      nutShape.holes.push(nutHole);
+      const nutGeo = new THREE.ExtrudeGeometry(nutShape, {
+        depth: 2.1,
+        bevelEnabled: true,
+        bevelThickness: 0.25,
+        bevelSize: 0.25,
+        bevelSegments: 2,
+        curveSegments: 24,
+      });
+      nutGeo.rotateX(-Math.PI / 2);
+
+      // 5. Flat metal solder lug (3.6 mm long, 2.8 mm wide, 0.5 mm thick, oval solder hole)
+      const lugShape = new THREE.Shape();
+      lugShape.moveTo(-1.4, 0);
+      lugShape.lineTo(1.4, 0);
+      lugShape.lineTo(1.4, 2.8);
+      lugShape.lineTo(0.85, 3.6);
+      lugShape.lineTo(-0.85, 3.6);
+      lugShape.lineTo(-1.4, 2.8);
+      lugShape.closePath();
+      const lugHole = new THREE.Path();
+      lugHole.absellipse(0, 1.9, 0.65, 0.9, 0, Math.PI * 2, true, 0);
+      lugShape.holes.push(lugHole);
+      const lugGeo = new THREE.ExtrudeGeometry(lugShape, {
+        depth: 0.5,
+        bevelEnabled: false,
+        curveSegments: 12,
+      });
+      // Center thickness on X, orient length along +Y and width along Z
+      lugGeo.translate(0, 0, -0.25);
+      lugGeo.rotateY(Math.PI / 2);
+
+      // 6. Red insulator collar at base of each solder lug
+      const collarGeo = new THREE.BoxGeometry(1.1, 0.9, 3.1);
+
+      // Materials
+      const bodyMat = new THREE.MeshStandardMaterial({
+        color: 0x1a1c20,
+        roughness: 0.58,
+        metalness: 0.06,
+      });
+      const metalMat = new THREE.MeshStandardMaterial({
+        color: 0xcfd5dc,
+        roughness: 0.28,
+        metalness: 0.88,
+      });
+      const lugMat = new THREE.MeshStandardMaterial({
+        color: 0xdce2e8,
+        roughness: 0.22,
+        metalness: 0.92,
+      });
+      const redInsulMat = new THREE.MeshStandardMaterial({
+        color: 0xc92a38,
+        roughness: 0.48,
+        metalness: 0.05,
+      });
+
+      materials.pbsBody = bodyMat;
+      materials.pbsMetal = metalMat;
+      materials.pbsLug = lugMat;
+      materials.pbsRedInsul = redInsulMat;
+
+      return { bodyGeo, capGeo, washerGeo, nutGeo, lugGeo, collarGeo, bodyMat, metalMat, lugMat, redInsulMat };
+    })();
+
+    function createPBS33BButton(x, z, capColorHex = 0x228b42) {
       const group = new THREE.Group();
-      group.position.set(x, -7.8, z);
+      // Seated directly on the recessed aluminum FrontPlate face (Y = +1.0)
+      group.position.set(x, 1.0, z);
 
-      // Glowing white ring around button
-      const ringGeo = new THREE.RingGeometry(4.9, 6.2, 32);
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: ledColor,
-        side: THREE.DoubleSide,
-      });
-      ledMaterials.push(ringMat);
-      const ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.rotation.x = Math.PI / 2;
-      ring.position.y = -0.35;
-      group.add(ring);
+      const body = new THREE.Mesh(pbsAssets.bodyGeo, pbsAssets.bodyMat);
+      body.castShadow = true;
+      body.receiveShadow = true;
+      group.add(body);
 
-      // Dark button cap cylinder
-      const capGeo = new THREE.CylinderGeometry(5.1, 5.4, 3.2, 32);
-      const capMat = new THREE.MeshStandardMaterial({
-        color: 0x181b20,
-        roughness: 0.45,
-        metalness: 0.2,
+      const capMat = new THREE.MeshPhysicalMaterial({
+        color: capColorHex,
+        roughness: 0.22,
+        metalness: 0.02,
+        clearcoat: 0.65,
+        clearcoatRoughness: 0.18,
       });
-      const cap = new THREE.Mesh(capGeo, capMat);
-      cap.position.y = 0.8;
+      const cap = new THREE.Mesh(pbsAssets.capGeo, capMat);
+      cap.castShadow = true;
+      cap.receiveShadow = true;
       group.add(cap);
 
+      // Split lock washer & M12 hex nut seated behind the 4 mm aluminum plate (local y = +4.0)
+      const washer = new THREE.Mesh(pbsAssets.washerGeo, pbsAssets.metalMat);
+      washer.position.y = 4.08;
+      group.add(washer);
+
+      const nut = new THREE.Mesh(pbsAssets.nutGeo, pbsAssets.metalMat);
+      nut.position.y = 5.16;
+      group.add(nut);
+
+      // 2 solder lugs spaced 4.6 mm apart (x = -2.3 and +2.3)
+      [-2.3, 2.3].forEach((lx) => {
+        const collar = new THREE.Mesh(pbsAssets.collarGeo, pbsAssets.redInsulMat);
+        collar.position.set(lx, 10.3, 0);
+        group.add(collar);
+
+        const lug = new THREE.Mesh(pbsAssets.lugGeo, pbsAssets.lugMat);
+        lug.position.set(lx, 9.9, 0);
+        group.add(lug);
+      });
+
       partGroups.buttons.add(group);
-      registerExplode(group, -44);
+      registerExplode(group, -12);
     }
 
-    // Build all 10 pushbuttons at exact STL hole coordinates
+    // Build all 12 PBS-33B pushbuttons (all black) at exact FrontPlate STL hole coordinates (10 regular + 2 ex-funky)
     const buttons = [
-      { x: -113.79, z: 56.62 },
-      { x: -96.47,  z: 46.62 },
-      { x: -79.15,  z: 36.62 },
-      { x: -70.82,  z: 11.47 },
-      { x: -63.43,  z: -44.69 },
-      { x: 113.79,  z: 56.62 },
-      { x: 96.47,   z: 46.62 },
-      { x: 79.15,   z: 36.62 },
-      { x: 70.82,   z: 11.47 },
-      { x: 63.43,   z: -44.69 },
+      // Left side (top-outer to bottom)
+      { x: -113.79, z:  56.61, color: 0x1c1f24 },
+      { x:  -96.47, z:  46.61, color: 0x1c1f24 },
+      { x:  -79.15, z:  36.61, color: 0x1c1f24 },
+      { x:  -70.82, z:  11.48, color: 0x1c1f24 },
+      { x:  -66.25, z: -23.22, color: 0x1c1f24 },
+      { x:  -63.43, z: -44.69, color: 0x1c1f24 },
+      // Right side (top-outer to bottom)
+      { x:  113.79, z:  56.61, color: 0x1c1f24 },
+      { x:   96.47, z:  46.61, color: 0x1c1f24 },
+      { x:   79.15, z:  36.61, color: 0x1c1f24 },
+      { x:   70.82, z:  11.48, color: 0x1c1f24 },
+      { x:   66.25, z: -23.22, color: 0x1c1f24 },
+      { x:   63.43, z: -44.69, color: 0x1c1f24 },
     ];
-    buttons.forEach(b => createButtonCap(b.x, b.z));
+    buttons.forEach(b => createPBS33BButton(b.x, b.z, b.color));
 
     // --- Load all STLs in parallel ---
     async function initModels() {
@@ -757,7 +923,7 @@
         registerExplode(mesh, spec.explode);
       });
 
-      const instPromises = Promise.all(instanceFiles.map(loadSTL)).then(([rotGeo, funkyGeo, paddleGeo, shifterBodyGeo, shifterLeverGeo]) => {
+      const instPromises = Promise.all(instanceFiles.map(loadSTL)).then(([rotGeo, paddleGeo, shifterBodyGeo, shifterLeverGeo]) => {
         // 3 Rotary Knobs (in STL: Z is height [0..15], so rotate X by +90° to point towards -Y front)
         if (rotGeo) {
           const rotPositions = [
@@ -770,20 +936,6 @@
             m.rotation.x = Math.PI / 2;
             m.position.set(x, y, z);
             partGroups.rotaryKnobs.add(m);
-            registerExplode(m, -52);
-          });
-        }
-
-        // 2 Funky Knobs at exact Surround hole centers
-        if (funkyGeo) {
-          [
-            [-66.25, -7.0, -23.22],
-            [ 66.25, -7.0, -23.22],
-          ].forEach(([x, y, z]) => {
-            const m = new THREE.Mesh(funkyGeo, materials.knob);
-            m.rotation.x = Math.PI / 2;
-            m.position.set(x, y, z);
-            partGroups.funkyKnobs.add(m);
             registerExplode(m, -52);
           });
         }
