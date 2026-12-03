@@ -7,7 +7,7 @@
 
 ## 1. Peças em Alumínio (Corte Próprio)
 
-- [x] **1x Chapa Frontal (`AMR FrontPlate.stl` — 5 mm)** — furos de LED fechados, 12 furos adaptados para botões `PBS-33B` e **3 furos dos rotativos reduzidos de Ø 18 mm para Ø 7,2 mm (rosca M7 dos EC11)**
+- [x] **1x Chapa Frontal (`AMR FrontPlate.stl` — 4 mm, lisa, sem rebaixos)** — ocupa `Y = 1..5` (face de trás no mesmo lugar da original); 12 furos `Ø 12,2 mm` (botões `PBS-33B`), 3 furos `Ø 7,2 mm` (rosca M7 dos EC11), **9 escareados M3 feitos à mão na face da frente** (`Ø 6,6 × 90°`), rasgos dos thumb encoders e furos de LED fechados
 - [x] **1x Placa Traseira (`AMR RearPlate.stl` — 4 mm)** — furação 70 mm (QR), shifters e recorte GX12-4
 - [x] **2x Abas dos Shifters (`AMR Paddle.stl` — 4 mm)** — borboleta esquerda e direita
 
@@ -15,11 +15,10 @@
 
 ## 2. Peças em Impressão 3D — FDM (PETG / ABS Preto)
 
-- [x] **1x Carcaça (`AMR Enclosure.stl`)** — paredes laterais dos thumb encoders lisas e **2 furos traseiros opcionais fechados**
-- [x] **1x Berço Isolante da Pi Pico (`Pico_Cradle.stl`)** — centralizado em `X = 0, Z = -15 mm` na face interna do `FrontPlate` (fita 3M VHB + 4 torrezinhas M2)
-- [x] **2x FrontSteps (`FrontStepL 3D.stl` / `FrontStepR 3D.stl`)** — adaptados para os botões `PBS-33B`
-- [x] **2x Surrounds (`SurroundL.stl` / `SurroundR.stl`)** — adaptados para os botões `PBS-33B`
-- [x] **4x Grips (`GripFL/BL/FR/BR`)** — esquerdo/direito, dianteiro/traseiro
+- [x] **1x Carcaça (`AMR Enclosure.stl`)** — paredes laterais dos thumb encoders lisas, **2 furos traseiros opcionais fechados** e **4 alívios na antiga moldura da PCB** atrás dos botões em `(±66,25; −23,22)` e `(±79,15; 36,61)` (livre até a placa traseira). Peça única de `277 × 172 mm`: exige impressora com mesa ≥ 300 mm
+- [x] **1x Berço Isolante da Pi Pico (`Pico_Cradle.stl`)** — centralizado em `X = 0, Z = -15 mm` na face interna do `FrontPlate` (fita 3M VHB + 4 torrezinhas M2 em `47 × 11,4 mm`, furo `Ø 1,8` passante de 5,5 mm)
+- [x] **2x Molduras Frontais (`FrontCoverL.stl` / `FrontCoverR.stl`)** — `FrontStep` + `Surround` unidos em uma peça só por lado (`Y = -8..+1`, imprime com a face de trás na mesa), furos `Ø 17,8–18,0 mm` para o bisel dos `PBS-33B`
+- [x] **4x Grips (`GripFL/BL/FR/BR`)** — esquerdo/direito, dianteiro/traseiro *(os 2 dianteiros com o lábio que abraça a chapa reduzido de 5 para 4 mm)*
 - [x] **4x Cantos (`CornerFL/BL/FR/BR FDM.stl`)** — esquerdo/direito, dianteiro/traseiro
 - [x] **3x Rotary Knobs (`Rotary Knob.stl`)** — knobs dos 3 encoders rotativos frontais *(com rebaixo inferior `Ø 12,4 × 2,0 mm` para esconder a porca M7 e folga de `1,0 mm` p/ clique push)*
 - [x] **2x Corpos dos Shifters (`Shifter_Body.stl`)** — esquerdo e direito
@@ -31,7 +30,7 @@
 
 - [x] **12x Botões de Rosca `PBS-33B` 12 mm (frontais, sem LED)** — modelados e encaixados no `FrontPlate` *(os 2 traseiros foram removidos do projeto)*
 - [x] **1x Raspberry Pi Pico (RP2040)** — `51 × 21 mm`, 4 furos M2 (`47 × 11,4 mm`), encaixada no `Pico_Cradle.stl`
-- [x] **3x Encoders Rotativos EC11 (`15 mm` Half Shaft, rosca M7 de `7 mm`, 5 pinos c/ push)** — corpo `11,8 × 12,0 × 6,5 mm` + rosca M7×0,75 + porca M7 + eixo D 6 mm encaixados na `FrontPlate` atrás dos 3 `Rotary Knobs`
+- [x] **3x Encoders Rotativos EC11 (eixo `20 mm` Half Shaft **serrado em 4 mm** → 16 mm, rosca M7 de `7 mm`, 5 pinos c/ push)** — corpo `11,8 × 12,0 × 6,5 mm` + rosca M7×0,75 + porca M7 + eixo D 6 mm encaixados na `FrontPlate` atrás dos 3 `Rotary Knobs`
 - [x] **2x Microswitches Omron SS-5** — `19,8 × 6,4 × 10,2 mm` (furação `9,5 mm`, pin plunger + 3 terminais de solda), encaixados nos 2 `Shifter Body`
 - [x] **1x Conector USB de Painel GX12-4** — corpo metálico `M12 × 1,0` + flange `Ø 15 mm` + isolador baquelite + 4 pinos/copos de solda + arruela/porca M12 no recorte da `Rear Plate`
 
@@ -57,10 +56,10 @@
 
 ## 6. Parafusos (Allen Preto Oxidado / Inox — 100% medidas comerciais padrão)
 
-- [x] **18x `M3 × 8 mm` Abaulada (*Button Head*)** — 8x paddles + 8x shifters na `Rear Plate` + 2x espaçadores no `Front Plate`
-- [x] **16x `M3 × 10 mm` Chata/Escareada (*Countersunk*)** — 9x `Rear Plate` (todos os 9 espaçadores) + 7x `Front Plate`
+- [x] **16x `M3 × 8 mm` Abaulada (*Button Head*)** — 8x paddles + 8x shifters na `Rear Plate`
+- [x] **18x `M3 × 10 mm` Chata/Escareada (*Countersunk*)** — 9x `Rear Plate` (todos os 9 espaçadores) + 9x `Front Plate` (7 espaçadores + 2 insertos inferiores da `Enclosure`)
 - [x] **4x `M3 × 10 mm` Abaulada (*Button Head*)** — 2x por shifter (pivô dos rolamentos `F683zz`)
-- [x] **6x `M3 × 16 mm` Chata/Escareada (*Countersunk*)** — 3x cada lado (`Surrounds` + `FrontSteps` no `Front Plate`)
+- [x] **6x `M3 × 16 mm` Chata/Escareada (*Countersunk*)** — 3x cada lado (`FrontCover` no `Front Plate`)
 - [x] **4x `M2 × 10 mm` Cilíndrica (*Cap Head*)** — 2x por shifter (microswitches `Omron SS-5`)
 - [x] **4x `M2 × 6 mm` Cilíndrica (*Cap Head*)** — fixação da Raspberry Pi Pico nas 4 torrezinhas do `Pico_Cradle.stl`
 - [x] **4x `M2.5 × 20 mm` Cilíndrica (*Cap Head*)** — 2x cada lado (`Corners` no `Front Plate` — *ajustado de 22 mm p/ 20 mm padrão comercial*)

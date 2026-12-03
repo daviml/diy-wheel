@@ -1,160 +1,198 @@
-# Plano de Customização, Lista de Peças e Manual de Montagem — Volante AMR GT3 (Versão DIY Econômica)
+# Plano de Customização e Manual de Montagem — Volante AMR GT3 (Versão DIY Econômica)
 
-> **Status:** Planejamento registrado (nenhum arquivo CAD/STEP/STL foi modificado ainda).
-> Este documento consolida as alterações planejadas sobre o projeto base **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**, a lista completa de peças (BOM), a lista completa de parafusos/ferragens e o manual de montagem adaptado.
+> **Status (03/12/2026):** modelo adaptado e conferido no visualizador (`viewer/`), com interferência zero entre todas as peças e componentes.
+> As peças adaptadas estão em `viewer/models/`. A pasta `manufacturing/` e os `.step` ainda são os **originais do Kodai AMR v1.03** e **não devem ser enviados para fabricação** nas peças listadas na seção 1.6.
+> Lista de compras: [LISTA_DE_PECAS.md](LISTA_DE_PECAS.md). Status de cada componente no modelo: [CHECKLIST_3D.md](CHECKLIST_3D.md).
 
----
-
-## 1. Alterações Planejadas no Projeto
-
-### 1.1. Peças em Alumínio (Corte CNC / Laser / Jato d'água)
-Apenas 3 itens serão cortados em alumínio natural:
-1. **`AMR_FrontPlate` (5 mm — 1x):** chapa frontal estrutural (**será modificada** antes do corte).
-2. **`AMR_RearPlate` (4 mm — 1x):** placa traseira estrutural (suporte dos shifters, conector USB e furação 70 mm do Quick Release / Hub).
-3. **`AMR_Paddle` (4 mm — 2x):** **apenas as abas/borboletas** onde os dedos encostam. O corpo e a alavanca do mecanismo magnético (`Shifter/Body.stl` e `Shifter/Lever.stl`) continuam em impressão 3D termoplástico.
-
-### 1.2. Alterações no Front Plate (`AMR_FrontPlate.step`)
-- **Remover todos os furos dos LEDs:** não teremos LEDs RGB indicadores no volante (nem controle de LEDs via SimHub). Os buraquinhos dos LEDs indicadores serão fechados no CAD antes de gerar o arquivo final de corte.
-- **Adaptar os furos para 12 botões frontais de rosquear direto na chapa (10 originais + 2 no lugar dos Funky Switches):**
-  - No projeto original, os 10 botões são switches táteis SMD (APEM 5GTH965) soldados em uma PCB custom atrás da chapa, com tampas impressas em resina SLA (`AMR Cap Sprue`) apoiadas por cima, e mais 2 Funky Switches 7-vias.
-  - **Na nossa versão:** substituímos todos os 10 botões frontais **e** os 2 Funky Switches por **12 botões de pressão momentâneos baratos com rosca e porca** (padrão **12 mm** — `PBS-33B` sem LED ou 12 mm curto com LED 5V embutido), presos diretamente no `Front Plate` de alumínio e ligados com fios simples.
-  - *Ação futura no CAD:* medir no `AMR_FrontPlate.step` e nos `SurroundL/R.stl` o espaço disponível para a porca de 12 mm e ajustar os 12 furos do `Front Plate` (e dos `Surrounds`, se necessário).
-
-### 1.3. Elétrica Barata e Simplificada (Sem PCB Custom e Sem LEDs)
-- **Eliminar a PCB principal da JLCPCB** (`AMR PCB v1.0` com RP2040 + 77 LEDs WS2812B) e os **módulos PCB 12Pos** (`12Pos Rotary PCB Module`).
-- **Microcontrolador barato no interior:** ligar todos os botões (e demais controles mantidos) com fios simples diretamente em uma placa barata (tipo módulo **ESP32** ou equivalente):
-  - **Opções recomendadas de placa barata (decidir na etapa de elétrica):**
-    | Placa | Conexão com o PC | Vantagens | Pontos de atenção |
-    | --- | --- | --- | --- |
-    | **ESP32-S2 / ESP32-S3** (ex.: Mini / SuperMini) | **USB-HID nativo** (cabo USB) | Reconhecido direto como Joystick USB no Windows, barato (~R$ 25–40), muitos pinos GPIO | Atenção: o ESP32 clássico (WROOM-32) **não** tem USB-HID nativo |
-    | **ESP32 clássico (WROOM-32)** | **Bluetooth (BLE Gamepad)** | Sem fio (se usar bateria), muito barato (~R$ 25–35) | Precisa de bateria + carregador se quiser sem fio; via USB não vira Joystick nativo |
-    | **Raspberry Pi Pico (RP2040)** | **USB-HID nativo** (cabo USB) | Muito barato (~R$ 25–35), **26 GPIOs**, suporta firmware pronto **DDC / FreeJoy / SimHub** | Excelente custo-benefício para volante com fio |
-    | **Arduino Pro Micro (ATmega32U4)** | **USB-HID nativo** (cabo USB) | Muito barato (~R$ 25–35), biblioteca `Joystick.h` trivial | Menos pinos (18 GPIOs — exige matriz de botões se tiver muitos inputs) |
-- **Fiação simples:** fios comuns (24–26 AWG) soldados direto nos terminais dos botões/switches (usando matriz de botões com diodos 1N4148 ou ligação direta nos GPIOs + GND comum, dependendo da quantidade final de entradas).
-
-### 1.4. Alterações no Interior (`AMR Enclosure`) e Remoção de Peças 3D
-- **Repensar o interior do `Enclosure`:**
-  - Sem a PCB original, ganhamos muito espaço interno para acomodar a placa barata (RP2040 Pico / ESP32-S2) com suporte/berço simples e canaletas para os fios.
-  - **Fechar os 2 furos laterais dos Thumb Encoders** (removidos nesta versão).
-  - **Criar suporte simples para os 3 encoders rotativos frontais EC11** (já que não vamos usar os `RotLightGuards` originais).
-  - **Manter os 2 furos dos botões traseiros** (12 mm de rosca).
-  - **Manter os 9 espaçadores estruturais metálicos M3×22 mm** entre `Front Plate` e `Rear Plate` (eles garantem a rigidez estrutural do volante sob torque).
-- **Peças 3D que deixam de ser necessárias (economia direta na impressão 3D):**
-  - ❌ `AMR Cap Sprue.stl` / `AMR Cap Sprue FLAT.stl` (não precisa mais de impressão em resina SLA!)
-  - ❌ `Lightguards/` inteira (9 arquivos) — sem LEDs indicadores.
-  - ❌ `Thumb Knob.stl` — thumb encoders removidos.
-  - ❌ `Funky Knob.stl` — funky switches substituídos por botões de rosca.
-  - ❌ `AMR FrontPlate.stl`, `AMR RearPlate.stl` e `AMR Paddle.stl` (serão cortados em alumínio).
-
-### 1.5. Decisões Fechadas vs Pendentes (Antes de Alterar o CAD)
-- [x] **Microcontrolador:** **Raspberry Pi Pico (RP2040)** — ligação direta de todas as 25 entradas nos 26 GPIOs (sem matriz, sem diodos, 4 furos M2 para fixação física).
-- [x] **Botões (14x total):** **`PBS-33B` 12 mm sem LED** (12 frontais + 2 traseiros).
-- [x] **Controles definidos:** 12x botões frontais de rosca (10 + 2 ex-funky), 2x botões traseiros, 3x rotativos frontais (EC11), 2x shifters magnéticos. Thumb encoders removidos.
-- [x] **Impressão 3D:** **FDM** em **PETG ou ABS preto** (melhor custo-benefício entre resistência e preço).
-- [x] **Grips:** **No Suede / FDM** (tamanho padrão — vai fita de borracha tipo guidão de moto por cima).
-- [x] **Corners & FrontSteps:** versão lisa (`Corners/FDM/` e `FrontStepL/R 3D.stl`), ideal para FDM preto sem envelopamento.
-- [ ] **Quick Release / Hub:** definir depois (a `Rear Plate` já tem furação padrão 70 mm).
+Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 
 ---
 
-## 2. Lista Completa de Peças e Parafusos (BOM)
+## 1. O Que Mudou em Relação ao Projeto Original
 
-A lista completa de compras e orçamentos — com checkboxes de controle, quantidades exatas, margem de compra extra, alumínio, impressão 3D (incluindo o que **não** imprimir), eletrônica barata, mecânica dos shifters, parafusos, insertos metálicos e consumíveis — está no documento dedicado:
+### 1.1. Sistema de coordenadas do modelo
+- `X` = largura do volante (291 mm no total), `Z` = altura, `Y` = profundidade (negativo para o lado do piloto).
+- Chapa frontal em `Y = 1..5`, carcaça em `Y = 5..31`, placa traseira em `Y = 27..31`.
 
-➡️ **[LISTA_DE_PECAS.md](LISTA_DE_PECAS.md)**
+### 1.2. Peças em alumínio
+| Peça | Espessura | Situação |
+| --- | :---: | --- |
+| **Chapa Frontal (`Front Plate`)** | **4 mm** | **Adaptada.** Lisa, sem nenhum rebaixo. Liga 5052 ou 6061 |
+| **Placa Traseira (`Rear Plate`)** | 4 mm | Original, sem alteração |
+| **Abas dos Shifters (`Paddle`)** | 4 mm (2x) | Original, sem alteração |
 
----
+**Chapa frontal adaptada (`viewer/models/AMR FrontPlate.stl`):**
+- Passou de 5 mm com rebaixo fresado de 1 mm para **4 mm lisa**. A face de trás ficou no mesmo lugar, então nada atrás dela mudou de posição.
+- **12 furos `Ø 12,2 mm`** para os botões `PBS-33B` (10 originais + 2 no lugar dos funky switches).
+- **3 furos `Ø 7,2 mm`** para a rosca M7 dos encoders EC11 (eram `Ø 18 mm`).
+- **9 escareados M3** na face da frente (`Ø 6,6 mm × 90°`, 1,7 mm de profundidade), feitos à mão com broca escareadora.
+- Furos de LED e os 2 rasgos dos thumb encoders **fechados**.
+- Mantidos: 2 janelas dos polegares, 4 furos `Ø 4,3` (grips), 4 furos `Ø 2,7` (cantos), 6 furos `Ø 3,2` passantes das molduras.
 
-## 3. Manual de Montagem Completo (Versão Customizada)
+**Placa traseira (original):** 9 furos M3 escareados por fora (espaçadores), 8 furos M3 dos shifters, 2 rasgos de passagem dos fios, recorte em D `11,4 × 12,2 mm` do conector GX12 e **3 furos `Ø 5,2 mm` em círculo de 70 mm** para o cubo.
 
-> Adaptado de `docs/AMR Assembly Manual.pdf` e `docs/DIY Shifter Assembly Guide.pdf` para a nossa versão com alumínio + botões de rosca + elétrica barata (sem PCB original e sem LEDs).
+### 1.3. Peças impressas adaptadas
+- **Moldura frontal (`FrontCoverL.stl` / `FrontCoverR.stl`):** `FrontStep` + `Surround` unidos em **uma peça por lado**. Furos de `Ø 17,8–18,0 mm` para o bisel dos botões. Imprimir com a face de trás na mesa.
+- **Carcaça (`AMR Enclosure.stl`):** laterais dos thumb encoders lisas, 2 furos traseiros fechados e 4 alívios na antiga moldura de apoio da PCB, atrás dos botões em `(±66,25; −23,22)` e `(±79,15; 36,61)`. **Peça única de `277 × 172 mm`: exige impressora com mesa de 300 mm ou mais.**
+- **Grips dianteiros (`GripLF FDM.stl` / `GripRF FDM.stl`):** lábio que abraça a chapa reduzido de 5 para 4 mm.
+- **Knob dos rotativos (`Rotary Knob.stl`):** rebaixo `Ø 12,4 × 2 mm` na base para a bucha M7 do EC11.
+- **Berço da Pi Pico (`Pico_Cradle.stl`):** peça nova. Torres M2 em `47 × 11,4 mm`, furo `Ø 1,8 mm` passante.
+- **Sem alteração de geometria:** grips traseiros, 4 cantos, corpos e alavancas dos shifters.
 
-### Ferramentas Necessárias
-- Ferro de solda (com controle de temperatura: ~240 °C para PLA/PETG, ~270 °C para MJF Nylon) + estanho
-- Jogos de chaves Allen métricas (1,5 mm, 2 mm, 2,5 mm, 3 mm)
-- Alicate de corte, descascador de fios, multímetro (para testar continuidade e pinagem USB!)
-- Termo-retrátil, cola quente e trava-rosca azul (opcional)
-- Escareador (se as chapas de alumínio não vierem escareadas) e macho de rosca (se for usar knobs 3D com grub screw)
+### 1.4. Controles e eletrônica
+- **12x botões `PBS-33B` 12 mm** de rosca, sem LED, presos direto na chapa frontal.
+- **3x encoders `EC11` de eixo 20 mm** (rosca M7 de 7 mm), com **4 mm serrados da ponta do eixo**. O de 15 mm tem rosca de 5 mm e não prende na chapa de 4 mm.
+- **2x shifters magnéticos** com microswitch `Omron SS-5`.
+- **Raspberry Pi Pico (RP2040)** com ligação direta: 1 fio por entrada + GND comum, sem matriz e sem diodos. São 20 entradas em 26 GPIOs (o clique dos encoders não é ligado). Mapa de pinos e fios na seção 1.8.
+- **Conector `GX12-4`** na placa traseira + cabo espiral USB. Por dentro, rabicho com plugue micro-USB encaixado na Pico e 3 conectores JST-XH (2 shifters + USB) para abrir o volante.
 
----
+### 1.5. Removido do projeto original
+- PCB principal (`AMR PCB v1.0`), módulos `12Pos Rotary`, todos os LEDs e `Lightguards`.
+- Tampas de botão em resina (`AMR Cap Sprue`), 2 funky switches (`Funky Knob`), 2 thumb encoders (`Thumb Knob`).
+- 2 botões traseiros (os furos da carcaça foram fechados).
 
-### Fase 1 — Preparação das Peças 3D e Insertos Metálicos
-1. **Rebarbar e testar encaixes** das peças impressas antes de aquecer qualquer inserto.
-2. **Instalar Heat Inserts** (ferro a 240–270 °C, empurrar reto e segurar rente à superfície por alguns segundos enquanto esfria):
-   - **`Enclosure`:** instalar os insertos `M3 × 4,2 OD × 6L` nos furos de fixação do `Front Plate`, `Rear Plate` e suporte da placa eletrônica.
-   - **`Grips` frontais (FL e FR):** 2x `M4 × 6,0 OD × 6L` em cada grip frontal (4 no total).
-   - **`Corners` frontais (FL e FR):** 2x `M2.5 × 4,0 OD × 6L` em cada canto frontal (4 no total).
-   - **`Shifter Body` (2x):** 4x `M3 × 4,2 OD × 6L` nos 4 furos inferiores de cada corpo (8 no total).
-   - **`Shifter Lever` (2x):** 2x `M3 × 4,2 OD × 4L` nas laterais do pivô + 4x `M3 × 4,2 OD × 4L` nos furos de fixação do paddle em cada alavanca (12 no total).
-3. **Encaixar 7x espaçadores sextavados `M3 × 22 mm`** nos alojamentos do `Enclosure` (podem entrar com leve pressão).
+### 1.6. De onde pegar cada arquivo
+| Peça | Arquivo correto |
+| --- | --- |
+| Chapa frontal | `viewer/models/AMR FrontPlate.stl` *(falta gerar DXF/STEP de corte)* |
+| Moldura frontal L/R | `viewer/models/FrontCoverL.stl` / `FrontCoverR.stl` |
+| Carcaça | `viewer/models/AMR Enclosure.stl` |
+| Grips dianteiros | `viewer/models/GripLF FDM.stl` / `GripRF FDM.stl` |
+| Knob dos rotativos | `viewer/models/Rotary Knob.stl` |
+| Berço da Pico | `viewer/models/Pico_Cradle.stl` |
+| Placa traseira e paddles | `manufacturing/cnc-aluminio/` (originais) |
+| Grips traseiros, cantos e shifters | `manufacturing/impressao-3d/` (originais) |
 
----
+Os arquivos `FrontStepL/R 3D.stl` e `SurroundL/R.stl` de `viewer/models/` ficaram sem uso depois da união.
 
-### Fase 2 — Montagem dos Shifters Magnéticos (Repetir 2x: Esquerdo e Direito)
-1. **Soldar os fios no microswitch Omron SS-5** antes de montar:
-   - Usar pinos **`C` (Comum)** e **`NO` (Normalmente Aberto)**.
-   - Comprimento de fio recomendado: **~170 mm** (isolar com termo-retrátil).
-2. **Montar o pivô da alavanca (`Lever` no `Body`):**
-   - Montar o conjunto `M3 × 10 mm Button Head` + arruela `M3 × 5 × 0,5 mm` + rolamento `F683zz` em um lado da alavanca, rosquear levemente e pressionar o rolamento até ficar rente ao plástico.
-   - Repetir no outro lado e apertar ambos igualmente até eliminar folgas mantendo movimento livre.
-3. **Fixar o microswitch:**
-   - Prender com **2x `M2 × 10 mm Cap Head`** (rosca direta no plástico — **não apertar demais**).
-   - Dica do manual: os furos têm leve folga proposital; segure a alavanca acionada enquanto aperta para igualar o curso (*travel*) nos dois shifters.
-4. **Instalar os ímãs `15 × 5 mm N52`:**
-   - Encaixar 2 ímãs por shifter nos alojamentos (conferir polaridade para que se **atraiam** fechando o shifter em repouso).
-5. **Fixar o Paddle de alumínio (4 mm):**
-   - Prender `AMR_Paddle` na `Lever` usando **4x `M3 × 8 mm Button Head`** em cada shifter.
-
----
-
-### Fase 3 — Montagem da Placa Traseira (`AMR_RearPlate`, Alumínio 4 mm)
-1. **Fixar os 2 Shifters** na `Rear Plate` com **4x `M3 × 8 mm Button Head`** em cada shifter (8 no total), passando os fios pelos canais de ocultação.
-2. **Instalar o Hub / Quick Release (70 mm)** no centro da `Rear Plate` usando **3x `M5 × 12 mm Button Head`** (ou conforme furação do seu QR).
-3. **Instalar o Conector USB (GX12-4 / Weipu SF12)** no recorte da `Rear Plate`:
-   - Soldar os 4 fios (Vermelho = `5V`, Branco = `D−`, Verde = `D+`, Preto = `GND`) respeitando exatamente a mesma numeração de pinos (1–4) no volante e no cabo.
-   - Trançar levemente os fios `D−` e `D+`, isolar com termo-retrátil e **testar continuidade e ausência de curto com multímetro antes de ligar no PC**.
-   - Comprimento interno do fio USB: **~80 mm**.
-
----
-
-### Fase 4 — Montagem dos Botões e Controles
-1. **No `AMR_FrontPlate` (Alumínio 5 mm):**
-   - Instalar os **10 botões momentâneos de rosca** diretamente nos furos do `Front Plate` e apertar as porcas por trás.
-   - Soldar os fios nos terminais dos 10 botões (se usar matriz de botões, soldar os diodos `1N4148` junto aos terminais).
-2. **No `Enclosure` (se mantidos os controles opcionais):**
-   - **Botões traseiros (2x, 12 mm):** prender com suas porcas no `Enclosure` (fios ~100 mm).
-   - **Rotativos frontais (3x EC11):** instalar nos suportes adaptados do `Enclosure` (fios dos rotativos ~90 mm).
+### 1.7. Pendências antes de fabricar
+- [ ] **Medir 1 botão `PBS-33B` e 1 `EC11` reais com paquímetro.** As medidas do modelo vêm de anúncios: rosca do botão de 6 mm (sobram cerca de 2 mm para a porca na chapa de 4 mm), bisel de `Ø 17,5 mm`, rosca do EC11 de 7 mm.
+- [ ] **Gerar os arquivos de fabricação** das peças adaptadas (DXF/STEP da chapa frontal e cópia dos STL para `manufacturing/`).
+- [ ] **Cubo / Quick Release:** definir o modelo. Os 3 parafusos M5 entram por dentro do volante, então o cubo precisa ter rosca M5.
+- [ ] **Firmware:** o que está em `firmware-simhub/` é o da PCB original (matriz e LEDs) e não serve para a Pico com fio direto.
+- [x] **Ligação do USB na Pico:** rabicho com plugue micro-USB de soldar (seção 1.8).
+- [ ] **Impressão da carcaça:** achar quem tenha impressora com mesa de 300 mm ou mais.
 
 ---
 
-### Fase 5 — Elétrica, Firmware e Testes (Antes de Fechar o Volante!)
-1. **Fixar o microcontrolador** (ESP32-S2/S3, RP2040 Pico ou Pro Micro) no berço interno do `Enclosure` (com parafusos ou fita dupla-face espuma / cola quente).
-2. **Conectar todas as entradas:**
-   - 10 botões frontais
-   - 2 shifters magnéticos
-   - Controles opcionais (botões traseiros, encoders, rotativos, funky switches)
-   - Cabo USB (ou alimentação/bateria se for ESP32 BLE)
-3. **Gravar o firmware** (ex.: Arduino/ESP-IDF USB-HID, DDC/FreeJoy no RP2040 ou BLE Gamepad no ESP32).
-4. **Testar 100% dos botões e shifters no PC** usando o *Configurar Controladores de Jogo USB* do Windows (`joy.cpl`) ou *VKB Button Tester* **antes** de parafusar as chapas.
+### 1.8. Fiação (desenhada no visualizador, grupo "Fiação e conectores JST")
+
+Fio 26 AWG, 1 fio por entrada + GND em cadeia. Sem matriz, sem diodos e sem o clique dos encoders. Fios **soldados direto na Pico**. São 20 entradas.
+
+Lados: "direita" e "esquerda" são os do piloto. Botões numerados de cima para baixo (1 = o mais alto e mais de fora, 6 = o mais baixo).
+
+| Controle | GPIO | Pino da Pico | Cor no modelo |
+|---|---|---|---|
+| Botões direita R1, R2 | GP0, GP1 | 1, 2 | Amarelo |
+| Botões direita R3, R4, R5, R6 | GP2, GP3, GP4, GP5 | 4, 5, 6, 7 | Amarelo |
+| GND dos botões da direita (fim da cadeia, sai do R6) | GND | 3 | Preto |
+| Encoder direito A / B | GP6 / GP7 | 9 / 10 | Verde / Branco |
+| GND do encoder direito (pino do meio) | GND | 8 | Preto |
+| Encoder esquerdo B / A | GP8 / GP9 | 11 / 12 | Branco / Verde |
+| GND do encoder esquerdo | GND | 13 | Preto |
+| Botões esquerda L6, L5, L4, L3 | GP10, GP11, GP12, GP13 | 14, 15, 16, 17 | Azul |
+| GND dos botões da esquerda (sai do L6) | GND | 18 | Preto |
+| Botões esquerda L2, L1 | GP14, GP15 | 19, 20 | Azul |
+| Encoder central A / B | GP16 / GP17 | 21 / 22 | Verde / Branco |
+| GND do encoder central | GND | 23 | Preto |
+| Shifter esquerdo (sinal) | GP18 | 24 | Laranja |
+| GND do shifter esquerdo | GND | 28 | Preto |
+| Shifter direito (sinal) | GP26 | 31 | Laranja |
+| GND do shifter direito | GND | 38 | Preto |
+
+Livres: GP19, GP20, GP21, GP22, GP27 e GP28.
+
+**GND em cadeia:** em cada lado, um fio curto liga o terminal de fora de um botão ao do botão seguinte (R1→R2→…→R6) e só o último vai para a Pico.
+
+**Microswitch SS-5:** usar os terminais `COM` e `NO` (conferir a gravação no corpo). Os 2 fios passam pelo rasgo da placa traseira.
+
+**USB:** os 4 fios do GX12 vão a um **plugue micro-USB macho de soldar** encaixado no conector da própria Pico (Vermelho = `5V`, Branco = `D−`, Verde = `D+`, Preto = `GND`). Se a Pico comprada for USB-C, o plugue é USB-C.
+
+**Conectores para abrir o volante** (a placa traseira sai inteira com os shifters e o GX12): 3 pares JST-XH no meio dos cabos — 2 vias em cada shifter e 4 vias no USB.
+
+**Comprimento de corte** (medido no modelo, já com 30 mm de folga; cabos que cruzam para a placa traseira com folga para abrir):
+
+| Fio | Qtd. | Corte (mm) |
+|---|---|---|
+| Sinal dos botões 1, 2, 3, 4, 5, 6 (igual nos dois lados) | 2 de cada | 195, 175, 160, 135, 115, 110 |
+| GND entre botões 1→2, 2→3, 3→4, 4→5, 5→6 | 2 de cada | 45, 45, 50, 60, 45 (descascar e soldar) |
+| GND do botão 6 até a Pico | 2 | 100 |
+| Encoders direito e esquerdo (A, GND, B) | 6 | 125 |
+| Encoder central (A, GND, B) | 3 | 135 |
+| Shifter: microswitch → JST (2 fios por lado) | 4 | 80 |
+| Shifter: JST → Pico (2 fios por lado) | 4 | 100 |
+| USB: GX12 → JST (4 fios, trançar `D−` com `D+`) | 4 | 80 |
+| USB: JST → plugue da Pico | 4 | 50 |
+
+Total: cerca de 4,5 m de fio. No modelo os trechos GX12 → JST e JST → plugue aparecem curtos (15 a 20 mm), porque o GX12 fica a 30 mm da Pico; o corte acima já inclui a sobra para a placa traseira abrir.
+
+**O que o modelo confere:** nenhum fio atravessa carcaça, berço, chapas, espaçadores, cabeças dos M5 ou GX12, e os 3 JST e o plugue USB cabem sem encostar. **O que ele não confere:** fio é flexível, então a rota real é a mão; o comprimento do plugue micro-USB foi considerado 12 mm para fora da Pico (há 21,9 mm livres até a primeira nervura da carcaça, e os fios ainda precisam de uns 8 mm para dobrar) — medir o plugue comprado.
 
 ---
 
-### Fase 6 — Montagem Final do Volante
-1. **Grips no `Front Plate`:**
-   - *(Se versão `Yes Suede`, colar a camurça/alcântara 0,8–1,2 mm antes com cola de contato para couro).*
-   - Montar as metades dianteiras e traseiras dos `Grips` abraçando o `Front Plate` com **2x `M4 × 22 mm Cap Head`** em cada lado (4 no total).
-2. **Corners no `Front Plate`:**
-   - Montar os 4 `Corners` abraçando o `Front Plate` com **2x `M2.5 × 22 mm Cap Head`** em cada lado (4 no total).
-3. **Espaçadores extras no `Front Plate`:**
-   - Fixar os **2x espaçadores `M3 × 22 mm`** restantes diretamente no `Front Plate` usando **2x `M3 × 8 mm Button Head`**.
-4. **Unir `Front Plate` ao `Enclosure`:**
-   - Organizar bem os fios para não esmagar nenhum cabo nos espaçadores metálicos.
-   - Prender o `Front Plate` no `Enclosure` usando **7x `M3 × 10 mm Countersunk`**.
-5. **Fechar a `Rear Plate` no `Enclosure`:**
-   - Acomodar os fios dos shifters e USB sem dobrar/esmagar.
-   - Fixar a `Rear Plate` com **7x `M3 × 10 mm Countersunk`** no contorno + **2x `M3 × 10 mm Countersunk`** nos últimos 2 espaçadores centrais.
-6. **Acabamento Frontal (`Surrounds`, `FrontSteps` e `Knobs`):**
-   - Fixar `SurroundL/R` e `FrontStepL/R` usando **3x `M3 × 16 mm Countersunk`** em cada lado (6 no total).
-   - Se mantidos: instalar `Rotary Knobs` (3x com `M3 × 4 mm grub screw`) e `Funky Knobs` (2x com `M2.5 × 3 mm grub screw`).
-   - Aplicar adesivos (`decals/`) se desejar.
-7. **Teste final:** refazer o teste de todos os botões/shifters após o aperto final para garantir que nenhum fio soltou ou entrou em curto ao fechar.
+## 2. Lista de Peças e Parafusos
+
+Está no documento dedicado: ➡️ **[LISTA_DE_PECAS.md](LISTA_DE_PECAS.md)**
+
+---
+
+## 3. Manual de Montagem
+
+> Adaptado de `docs/AMR Assembly Manual.pdf` e `docs/DIY Shifter Assembly Guide.pdf`.
+
+### Ferramentas
+- Ferro de solda com controle de temperatura (cerca de 240 °C para insertos em PETG) + estanho.
+- Chaves Allen métricas (1,5 / 2 / 2,5 / 3 mm).
+- Broca escareadora 90° para M3 e macho M3 (rosca do parafuso de trava dos knobs).
+- Serrinha de metal e lima (corte do eixo dos EC11).
+- Alicate de corte, descascador de fios e multímetro.
+- Termo-retrátil, fita 3M VHB e trava-rosca azul.
+
+### Fase 1 — Preparação
+1. **Chapa frontal:** escarear os 9 furos M3 pela face da frente até a cabeça do parafuso chato ficar rente. Posições: `(±78,00; 60,50)`, `(0; 43,50)`, `(±32,00; −61,50)`, `(±84,00; −76,82)` e `(±57,75; −10,87)`.
+2. **Placa traseira:** escarear os 9 furos M3 dos espaçadores pela face de fora.
+3. **Encoders EC11:** serrar **4 mm** da ponta do eixo de cada um (o eixo fica com 16 mm a partir do corpo) e tirar a rebarba com lima.
+4. **Rebarbar e testar o encaixe** de todas as peças impressas antes de aquecer qualquer inserto.
+5. **Instalar os insertos a quente** (empurrar reto e segurar rente até esfriar):
+   - **Carcaça:** 6x `M3 × 6 mm` na face que encosta na chapa frontal, em `(±128,45; 58,72)`, `(±65,69; −61,98)` e `(±84,00; −76,82)`.
+   - **Grips dianteiros:** 2x `M4 × 6 mm` em cada (4 no total).
+   - **Cantos dianteiros:** 2x `M2.5 × 6 mm` em cada (4 no total).
+   - **Corpo do shifter:** 4x `M3 × 6 mm` na base de cada (8 no total).
+   - **Alavanca do shifter:** 6x `M3 × 4 mm` em cada: 2 no pivô + 4 da aba (12 no total).
+6. **Encaixar 7 espaçadores `M3 × 22 mm`** nos alojamentos sextavados da carcaça.
+
+### Fase 2 — Shifters magnéticos (2x)
+1. **Soldar 2 fios de cerca de 170 mm no microswitch `Omron SS-5`**, nos pinos `C` e `NO`, e isolar com termo-retrátil.
+2. **Montar o pivô:** parafuso `M3 × 10 mm` abaulado + arruela `M3 × 5 × 0,5 mm` + rolamento `F683zz` de um lado da alavanca; repetir do outro lado. Apertar os dois por igual até sumir a folga, mantendo o movimento livre.
+3. **Fixar o microswitch** com 2x `M2 × 10 mm` (rosca direta no plástico, sem apertar demais). Os furos têm folga proposital: segurar a alavanca acionada enquanto aperta, para igualar o curso nos dois shifters.
+4. **Encaixar 2 ímãs `Ø 15 × 5 mm`** por shifter (um no corpo, um na alavanca), conferindo a polaridade para que se **atraiam** em repouso.
+5. **Prender a aba de alumínio** na alavanca com 4x `M3 × 8 mm` abaulados.
+
+### Fase 3 — Placa traseira
+1. **Fixar os 2 shifters** com 4x `M3 × 8 mm` abaulados cada, por dentro da placa, passando os fios pelos rasgos.
+2. **Fixar o cubo** com 3x `M5 × 12 mm` abaulados, por dentro da placa. *(Depende da definição do cubo, seção 1.7.)*
+3. **Instalar o conector `GX12-4`** no recorte em D e soldar 4 fios de cerca de 80 mm (Vermelho = `5V`, Branco = `D−`, Verde = `D+`, Preto = `GND`), com a mesma numeração de pinos no volante e no cabo. Trançar `D−` com `D+`, isolar e **testar continuidade e ausência de curto com multímetro**.
+
+### Fase 4 — Chapa frontal
+1. **Fixar os 2 espaçadores livres** em `(±57,75; −10,87)` com 2x `M3 × 10 mm` chatos, pela frente. **Fazer antes das molduras, porque elas cobrem esses parafusos.**
+2. **Colar o berço da Pico** com fita VHB na face de trás da chapa, centrado em `X = 0`, `Z = −15 mm`.
+3. **Grips:** montar as metades dianteira e traseira abraçando a chapa, com 2x `M4 × 20 mm` por lado, entrando pelo grip traseiro.
+4. **Cantos:** montar da mesma forma, com 2x `M2.5 × 20 mm` por lado, entrando pelo canto traseiro.
+5. **Posicionar a carcaça** contra a face de trás da chapa e prender com 7x `M3 × 10 mm` chatos pela frente: 5 nos espaçadores e 2 nos insertos de baixo.
+6. **Molduras frontais:** prender cada `FrontCover` com 3x `M3 × 16 mm` chatos, que atravessam a chapa e pegam em 2 insertos da carcaça e 1 espaçador.
+7. **Botões:** passar os 12 `PBS-33B` pela frente (pelo furo da moldura, assentando na chapa) e apertar as porcas por trás.
+8. **Encoders:** encaixar os 3 `EC11` por trás, com o corpo encostado na chapa, e apertar a porca M7 pela frente.
+
+### Fase 5 — Elétrica e testes (antes de fechar)
+1. **Parafusar a Pico no berço** com 4x `M2 × 6 mm`.
+2. **Ligar as entradas** (1 fio por entrada + GND comum em cadeia): 12 botões, 2 shifters, 3 encoders (só `A`, `B` e GND; o clique não é ligado). Seguir o mapa de pinos e os cortes da seção 1.8.
+3. **Ligar o USB:** soldar o plugue micro-USB no rabicho, encaixar na Pico e unir ao GX12 pelo JST-XH de 4 vias.
+4. **Gravar o firmware.** *(A definir, seção 1.7.)*
+5. **Testar todas as entradas no PC** (`joy.cpl` no Windows) **antes** de fechar a placa traseira.
+
+### Fase 6 — Fechamento
+1. **Acomodar os fios** dos shifters e do USB sem esmagar nenhum contra os espaçadores.
+2. **Fechar a placa traseira** com 9x `M3 × 10 mm` chatos, um em cada espaçador.
+3. **Knobs:** abrir rosca M3 no furo lateral de cada knob, encaixar no eixo deixando **2 mm de folga até a chapa** e travar com o parafuso `M3 × 4 mm` sem cabeça sobre a face plana do eixo.
+4. **Enrolar a fita de borracha** nos grips.
+5. **Teste final** de todas as entradas depois do aperto. Só então aplicar trava-rosca azul nos parafusos dos espaçadores.

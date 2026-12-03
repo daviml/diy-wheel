@@ -358,7 +358,7 @@
         <span>Vista Explodida</span>
         <span id="explode-val">0%</span>
       </div>
-      <input type="range" id="explode-slider" min="0" max="100" value="0" />
+      <input type="range" id="explode-slider" min="0" max="150" value="0" />
     </div>
 
     <div class="slider-row">
@@ -424,7 +424,7 @@
 
     // --- Renderer & Scene ---
     const container = document.getElementById('canvas-container');
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -644,6 +644,7 @@
           { id: 'ec11Encoders',  label: 'Encoders EC11 (3x)' },
           { id: 'microswitches', label: 'Microswitches Omron SS-5 (2x)' },
           { id: 'gx12Connector', label: 'Conector USB GX12-4' },
+          { id: 'wiring',        label: 'Fiação e conectores JST' },
         ],
       },
       {
@@ -673,10 +674,8 @@
         parts: [
           { id: 'enclosure',     label: 'Carcaça (Enclosure)' },
           { id: 'picoCradle',    label: 'Berço Pi Pico (3D)' },
-          { id: 'frontstepL',    label: 'FrontStep Esquerdo' },
-          { id: 'frontstepR',    label: 'FrontStep Direito' },
-          { id: 'surroundL',     label: 'Surround Esquerdo' },
-          { id: 'surroundR',     label: 'Surround Direito' },
+          { id: 'frontCoverL',   label: 'Moldura Frontal Esq. (FrontStep+Surround)' },
+          { id: 'frontCoverR',   label: 'Moldura Frontal Dir. (FrontStep+Surround)' },
           { id: 'gripFL',        label: 'Grip Esq. Frontal' },
           { id: 'gripBL',        label: 'Grip Esq. Traseiro' },
           { id: 'gripFR',        label: 'Grip Dir. Frontal' },
@@ -775,10 +774,9 @@
     const stlSpecs = [
       // Frontplate, FrontSteps & Surrounds
       { file: 'AMR FrontPlate.stl', group: 'frontplate', mat: 'aluminum', explode: 0, uv: true },
-      { file: 'FrontStepL 3D.stl', group: 'frontstepL', mat: 'surround', explode: -18 },
-      { file: 'FrontStepR 3D.stl', group: 'frontstepR', mat: 'surround', explode: -18 },
-      { file: 'SurroundL.stl', group: 'surroundL', mat: 'surround', explode: -34 },
-      { file: 'SurroundR.stl', group: 'surroundR', mat: 'surround', explode: -34 },
+      // FrontStep + Surround unidos em uma peca so por lado (FrontCoverL/R, Y = -8.0..+1.0)
+      { file: 'FrontCoverL.stl', group: 'frontCoverL', mat: 'surround', explode: -46 },
+      { file: 'FrontCoverR.stl', group: 'frontCoverR', mat: 'surround', explode: -46 },
 
       // Grips (MJF high-res, exact CAD positions)
       { file: 'GripFL MJF.stl', group: 'gripFL', mat: 'grip', explode: -24 },
@@ -992,7 +990,7 @@
 
     function createPBS33BButton(x, z, capColorHex = 0x228b42) {
       const group = new THREE.Group();
-      // Seated directly on the recessed aluminum FrontPlate face (Y = +1.0)
+      // Seated directly on the flat front face of the 4 mm aluminum FrontPlate (Y = +1.0)
       group.position.set(x, 1.0, z);
 
       const body = new THREE.Mesh(pbsAssets.bodyGeo, pbsAssets.bodyMat);
@@ -1313,12 +1311,12 @@
     }
     createRaspberryPiPico();
 
-    // --- Procedural EC11 Rotary Encoders (3x, 15 mm Half Shaft, 7 mm M7x0.75 thread, 5-pin w/ push) ---
+    // --- Procedural EC11 Rotary Encoders (3x, 20 mm Half Shaft cut to 16 mm, 7 mm M7x0.75 thread, 5-pin w/ push) ---
     // Exact datasheet dimensions (from AliExpress 15mm Half-Shaft 7mm-thread drawing):
     // - Body: 11.8 x 12.0 x 6.5 mm (metal frame + teal plastic base), seated flush at Y = 5.0 (back of FrontPlate)
-    // - Thread: M7x0.75, 7.0 mm long (passes through 5.0 mm FrontPlate + 2.0 mm exposed on front for M7 hex nut)
-    // - M7 Hex Nut: 9.8 mm across flats (R = 5.66 mm), 2.0 mm thick, seated at Y = 0..-2.0 (hidden inside Rotary Knob recess)
-    // - D-Shaft: Ø 6.0 mm with 4.5 mm flat, L = 15.0 mm total from body face (Y = 5.0 -> -10.0)
+    // - Thread: M7x0.75, 7.0 mm long (passes through 4.0 mm FrontPlate, Y = 5.0 -> 1.0, + 3.0 mm exposed on front for M7 hex nut)
+    // - M7 Hex Nut: 9.8 mm across flats (R = 5.66 mm), 2.0 mm thick, seated at Y = +1.0..-1.0 (in the 2.0 mm gap under the Rotary Knob)
+    // - D-Shaft: Ø 6.0 mm with 4.5 mm flat, 20 mm version sawn 4 mm shorter -> L = 16.0 mm from body face (Y = 5.0 -> -11.0)
     // - 5 solder pins (3.5 mm) + 2 side mounting lugs (14.35 mm span)
     const ec11Assets = (() => {
       // 1. M7x0.75 threaded bushing (local y = 0.0 -> -7.0)
@@ -1343,7 +1341,7 @@
       const neckGeo = new THREE.CylinderGeometry(3.0, 3.0, 1.05, 28);
       neckGeo.translate(0, -7.5, 0);
 
-      // 3. D-cut Half Shaft (Ø 6.0 mm shaved flat at +Z = +1.5 mm -> 4.5 mm thickness, y = -8.0 -> -14.7)
+      // 3. D-cut Half Shaft (Ø 6.0 mm shaved flat at +Z = +1.5 mm -> 4.5 mm thickness, y = -8.0 -> -15.7)
       const dShape = new THREE.Shape();
       const rShaft = 3.0;
       const flatDist = 1.5; // 3.0 + 1.5 = 4.5 mm across flat
@@ -1352,7 +1350,7 @@
       dShape.absarc(0, 0, rShaft, Math.PI / 2 + flatAng, Math.PI * 2 + Math.PI / 2 - flatAng, false);
       dShape.closePath();
       const dShaftGeo = new THREE.ExtrudeGeometry(dShape, {
-        depth: 6.7,
+        depth: 7.7,
         bevelEnabled: true,
         bevelThickness: 0.3,
         bevelSize: 0.25,
@@ -1479,9 +1477,9 @@
       partGroups.ec11Encoders.add(bodyGroup);
       registerExplode(bodyGroup, 16);
 
-      // Separate M7 hex nut on front face of FrontPlate (Y = 0.0 -> -2.0) so it explodes cleanly forward
+      // Separate M7 hex nut on front face of the 4 mm FrontPlate (Y = +1.0 -> -1.0) so it explodes cleanly forward
       const nutMesh = new THREE.Mesh(ec11Assets.nutGeo, ec11Assets.metalMat);
-      nutMesh.position.set(x, -0.18, z);
+      nutMesh.position.set(x, 0.82, z);
       nutMesh.castShadow = true;
       partGroups.ec11Encoders.add(nutMesh);
       registerExplode(nutMesh, -24);
@@ -1778,13 +1776,13 @@
       leftSw.scale.x = -1;
       leftSw.position.set(-75.818, 51.250, 16.805);
       partGroups.microswitches.add(leftSw);
-      registerExplode(leftSw, 90);
+      registerExplode(leftSw, 102);
 
       const rightSw = buildSwitchInstance();
       rightSw.rotation.set(-Math.PI / 2, tilt, 0, 'YXZ');
       rightSw.position.set(75.818, 51.250, 16.805);
       partGroups.microswitches.add(rightSw);
-      registerExplode(rightSw, 90);
+      registerExplode(rightSw, 102);
     }
     createOmronSS5Microswitches();
 
@@ -1837,7 +1835,7 @@
         bodyMag.castShadow = true;
         bodyMag.receiveShadow = true;
         bodyMagWrap.add(bodyMag);
-        placeOnShifter(bodyMagWrap, isLeft, partGroups.shifterMagnets, 78);
+        placeOnShifter(bodyMagWrap, isLeft, partGroups.shifterMagnets, 99);
 
         // Lever magnet: centered at (-11.00, 10.50, +0.75), flush in Lever pocket Z=-1.75..+3.25
         const leverMagWrap = new THREE.Group();
@@ -1846,7 +1844,7 @@
         leverMag.castShadow = true;
         leverMag.receiveShadow = true;
         leverMagWrap.add(leverMag);
-        placeOnShifter(leverMagWrap, isLeft, partGroups.shifterMagnets, 105);
+        placeOnShifter(leverMagWrap, isLeft, partGroups.shifterMagnets, 115);
       });
 
       // --- 2. 4x Flanged Bearings F683ZZ (ID 3.0, OD 7.0, W 3.0, Flange Ø 8.1 x 0.8 mm) ---
@@ -2023,7 +2021,7 @@
         m.castShadow = true;
         m.receiveShadow = true;
         partGroups.standoffsM3.add(m);
-        registerExplode(m, 56);
+        registerExplode(m, 62);
       });
 
       // Helper: realistic knurled brass Heat-Set Insert geometry (axis along +Y, spans y = 0..length)
@@ -2109,7 +2107,7 @@
           m.castShadow = true;
           padWrap.add(m);
         });
-        placeInShifterLocal(padWrap, isLeft, partGroups.heatInsertsM3S, 105);
+        placeInShifterLocal(padWrap, isLeft, partGroups.heatInsertsM3S, 115);
 
         // Pivot inserts (2x per lever at X=0, Z=0: Y = 0.0..4.0 and Y = 21.0..17.0)
         const pivWrap = new THREE.Group();
@@ -2124,26 +2122,26 @@
         pivWrap.add(pivTop);
         registerExplode(pivTop, 6);
 
-        placeInShifterLocal(pivWrap, isLeft, partGroups.heatInsertsM3S, 98);
+        placeInShifterLocal(pivWrap, isLeft, partGroups.heatInsertsM3S, 110);
       });
 
-      // 4. 4x Heat Inserts M2.5 x 6 mm in Front Corners (CornerFL / CornerFR, Y = 0.00 -> -6.00)
+      // 4. 4x Heat Inserts M2.5 x 6 mm in Front Corners (CornerFL / CornerFR, Y = +1.00 -> -5.00)
       const hiM25FrontGeo = hiM25Geo.clone();
       hiM25FrontGeo.rotateX(Math.PI); // points into front Corner (-Y) keeping outward normals
       [[-117.14, -75.50], [-107.69, -89.00], [117.14, -75.50], [107.69, -89.00]].forEach(([x, z]) => {
         const m = new THREE.Mesh(hiM25FrontGeo, brassMat);
-        m.position.set(x, 0.00, z);
+        m.position.set(x, 1.00, z);
         m.castShadow = true;
         partGroups.heatInsertsM25.add(m);
         registerExplode(m, -16);
       });
 
-      // 5. 4x Heat Inserts M4 x 6 mm in Front Grips (GripFL / GripFR, Y = 0.00 -> -6.00)
+      // 5. 4x Heat Inserts M4 x 6 mm in Front Grips (GripFL / GripFR, Y = +1.00 -> -5.00)
       const hiM4FrontGeo = hiM4Geo.clone();
       hiM4FrontGeo.rotateX(Math.PI); // points into front Grip (-Y) keeping outward normals
       [[-134.92, 23.00], [-130.44, -47.00], [134.92, 23.00], [130.44, -47.00]].forEach(([x, z]) => {
         const m = new THREE.Mesh(hiM4FrontGeo, brassMat);
-        m.position.set(x, 0.00, z);
+        m.position.set(x, 1.00, z);
         m.castShadow = true;
         partGroups.heatInsertsM4.add(m);
         registerExplode(m, -16);
@@ -2260,11 +2258,8 @@
         registerExplode(obj, explodeVal);
       }
 
-      // === 1. M3 x 8 mm Button Head (18x) ===
-      // 1a) 2x on FrontPlate recessed face (Y=1.0 -> +Y) fastening the 2 free-standing standoffs
-      [[-57.75, -10.87], [57.75, -10.87]].forEach(([x, z]) => {
-        addYScrew(geoM3x8Btn, x, 1.0, z, +1, partGroups.screwsM3, -10);
-      });
+      // === 1. M3 x 8 mm Button Head (16x) ===
+      // (os 2 dos espacadores livres viraram M3 x 10 escareados, ver 2b: a chapa nao tem mais rebaixos)
       // 1b) 8x from inside RearPlate (Y=27.0 -> +Y) into the 2 Shifter Bodies
       [
         [-71.59,  15.35], [-69.37,  -1.51], [-57.71,  17.17], [-55.49,   0.32],
@@ -2284,10 +2279,10 @@
           m.castShadow = true;
           w.add(m);
         });
-        placeInShifterLocal(w, isLeft, partGroups.screwsM3, 126);
+        placeInShifterLocal(w, isLeft, partGroups.screwsM3, 134);
       });
 
-      // === 2. M3 x 10 mm Countersunk (16x) ===
+      // === 2. M3 x 10 mm Countersunk (18x) ===
       // 2a) 9x on outer RearPlate (Y=31.0 -> -Y) into all 9 M3x22 standoffs
       [
         [-78.00,  60.50], [-69.77,  26.48], [-32.00, -61.50],
@@ -2296,13 +2291,15 @@
       ].forEach(([x, z]) => {
         addYScrew(geoM3x10Csk, x, 31.0, z, -1, partGroups.screwsM3, 82);
       });
-      // 2b) 7x on outer FrontPlate (Y=0.0 -> +Y): 5x standoffs + 2x lower Enclosure inserts
+      // 2b) 9x on the flat 4 mm FrontPlate front face (Y=+1.0 -> +Y, hand countersunk Ø6.6 x 90°):
+      //     7x standoffs (5 in Enclosure pockets + 2 free-standing, hidden under the FrontCovers) + 2x lower Enclosure inserts
       [
         [-78.00,  60.50], [ 78.00,  60.50], [  0.00,  43.50],
         [-32.00, -61.50], [ 32.00, -61.50],
         [-84.00, -76.82], [ 84.00, -76.82],
+        [-57.75, -10.87], [ 57.75, -10.87],
       ].forEach(([x, z]) => {
-        addYScrew(geoM3x10Csk, x, 0.0, z, +1, partGroups.screwsM3, -12);
+        addYScrew(geoM3x10Csk, x, 1.0, z, +1, partGroups.screwsM3, -12);
       });
 
       // === 3. M3 x 10 mm Button Head (4x — Shifter Pivot Screws, coaxial explode ±28 mm) ===
@@ -2322,12 +2319,12 @@
         placeInShifterLocal(w, isLeft, partGroups.screwsM3, 84);
       });
 
-      // === 4. M3 x 16 mm Countersunk (6x — SurroundL/R + FrontStepL/R -> FrontPlate -> Enclosure/Standoff) ===
+      // === 4. M3 x 16 mm Countersunk (6x — FrontCoverL/R -> FrontPlate -> Enclosure/Standoff) ===
       [
         [-128.45,  58.72], [-69.77,  26.48], [-65.69, -61.98],
         [ 128.45,  58.72], [ 69.77,  26.48], [ 65.69, -61.98],
       ].forEach(([x, z]) => {
-        addYScrew(geoM3x16Csk, x, -4.50, z, +1, partGroups.screwsM3, -48);
+        addYScrew(geoM3x16Csk, x, -4.50, z, +1, partGroups.screwsM3, -62);
       });
 
       // === 5. M2 x 10 mm Socket Cap Head (4x — 2x per Omron SS-5 microswitch) ===
@@ -2340,7 +2337,7 @@
           m.position.set(12.90, hy, -11.40);
           w.add(m);
         });
-        placeInShifterLocal(w, isLeft, partGroups.screwsM2, 95);
+        placeInShifterLocal(w, isLeft, partGroups.screwsM2, 111);
       });
 
       // === 6. M2 x 6 mm Socket Cap Head (4x — Raspberry Pi Pico on Pico_Cradle standoffs) ===
@@ -2354,13 +2351,13 @@
       // === 7. M2.5 x 20 mm Socket Cap Head (4x — Rear Corners -> FrontPlate -> Front Corner M2.5 inserts) ===
       [[-117.14, -75.50], [-107.69, -89.00], [117.14, -75.50], [107.69, -89.00]].forEach(([x, z]) => {
         // Seated on CornerBL/BR internal counterbore floor at Y = 16.0 -> -Y into Y = -4.0
-        addYScrew(geoM25x20Cap, x, 16.0, z, -1, partGroups.screwsGrips, 38);
+        addYScrew(geoM25x20Cap, x, 16.0, z, -1, partGroups.screwsGrips, 50);
       });
 
       // === 8. M4 x 20 mm Socket Cap Head (4x — Rear Grips -> FrontPlate -> Front Grip M4 inserts) ===
       [[-134.92, 23.00], [-130.44, -47.00], [134.92, 23.00], [130.44, -47.00]].forEach(([x, z]) => {
         // Seated on GripBL/BR internal counterbore floor at Y = 16.0 -> -Y into Y = -4.0
-        addYScrew(geoM4x20Cap, x, 16.0, z, -1, partGroups.screwsGrips, 38);
+        addYScrew(geoM4x20Cap, x, 16.0, z, -1, partGroups.screwsGrips, 50);
       });
 
       // === 9. M5 x 12 mm Button Head (3x — 70 mm Quick Release / Hub pattern on RearPlate) ===
@@ -2377,10 +2374,168 @@
         // Knob sits at Y = -1.0; grub hole is at Z_stl = 6.0 -> CAD Y = -7.0, radial from z+5.5 inward to z+1.5
         m.position.set(x, -7.0, z + 5.5);
         partGroups.screwsQRKnob.add(m);
-        registerExplode(m, -52);
+        registerExplode(m, -72);
       });
     }
     createAllScrews();
+
+    // --- Fiação completa (fio 26 AWG, Ø 1,3 mm) + 3 conectores JST-XH + plugue USB na Pico ---
+    // Mapa de pinos (borda Z = -23,89 = pinos 1..20, pino 1 no lado do USB; borda Z = -6,11 = pinos 21..40):
+    //   Botões direita R1..R6 -> GP0..GP5 | Botões esquerda L1..L6 -> GP15..GP10
+    //   Encoder direito A/B -> GP6/GP7 | Encoder esquerdo A/B -> GP9/GP8 | Encoder central A/B -> GP16/GP17
+    //   Shifter esquerdo -> GP18 | Shifter direito -> GP26 | USB -> plugue no conector da própria Pico
+    const wiringState = { wires: [], boxes: [], meshes: [] };
+    (function defineWiring() {
+      const D = { BTN: -12, PICO: 28, EC: 16, REAR: 72, SW: 102, GX: 84 };
+      const YR = 20.5; // plano de roteamento dentro da carcaça (livre entre Y = 19 e 24)
+      const standoffsXZ = [[-78, 60.5], [-69.77, 26.48], [-32, -61.5], [0, 43.5], [32, -61.5], [69.77, 26.48], [78, 60.5], [-57.75, -10.87], [57.75, -10.87]];
+      const picoPad = (pin) => {
+        if (pin <= 20) return [24.13 - (pin - 1) * 2.54, 11.6, -23.89];
+        return [-24.13 + (pin - 21) * 2.54, 11.6, -6.11];
+      };
+      const PIN = { GP0: 1, GP1: 2, GND3: 3, GP2: 4, GP3: 5, GP4: 6, GP5: 7, GND8: 8, GP6: 9, GP7: 10, GP8: 11, GP9: 12, GND13: 13,
+        GP10: 14, GP11: 15, GP12: 16, GP13: 17, GND18: 18, GP14: 19, GP15: 20, GP16: 21, GP17: 22, GND23: 23, GP18: 24, GND28: 28, GP26: 31, GND38: 38 };
+      // desvia de espaçadores no plano XZ
+      function detour(a, b) {
+        const out = [];
+        standoffsXZ.forEach(([cx, cz]) => {
+          const dx = b[0] - a[0], dz = b[2] - a[2];
+          const L2 = dx * dx + dz * dz;
+          if (L2 < 1) return;
+          const t = ((cx - a[0]) * dx + (cz - a[2]) * dz) / L2;
+          if (t <= 0.05 || t >= 0.95) return;
+          const px = a[0] + t * dx, pz = a[2] + t * dz;
+          const dist = Math.hypot(px - cx, pz - cz);
+          if (dist < 5.5) {
+            const nx = dist > 0.01 ? (px - cx) / dist : -dz / Math.sqrt(L2);
+            const nz = dist > 0.01 ? (pz - cz) / dist : dx / Math.sqrt(L2);
+            out.push({ t, p: [cx + nx * 7.0, a[1], cz + nz * 7.0] });
+          }
+        });
+        return out.sort((u, v) => u.t - v.t).map(o => o.p);
+      }
+      // fio: do terminal até o pad da Pico, pelo plano YR (+ offset para os fios não coincidirem)
+      function toPico(name, color, start, dStart, pin, yOff, via) {
+        const pad = picoPad(pin);
+        const yr = YR + yOff;
+        const a = [start[0], yr, start[2]];
+        const b = [pad[0], yr, pad[2] + (pin <= 20 ? -3.0 : 3.0)];
+        const mids = [];
+        let prev = a;
+        (via || []).concat([b]).forEach((w) => {
+          const wp = [w[0], yr, w[2]];
+          detour(prev, wp).forEach(p => mids.push(p));
+          mids.push(wp);
+          prev = wp;
+        });
+        const pts = [{ p: start, d: dStart }, { p: a, d: null }];
+        mids.forEach(p => pts.push({ p, d: null }));
+        pts.push({ p: [pad[0], 14.5, pad[2]], d: D.PICO }, { p: pad, d: D.PICO });
+        wiringState.wires.push({ name, color, pts, to: 'pino ' + pin });
+      }
+      const C = { R: 0xe8c21a, L: 0x2f7fe0, GND: 0x16181c, ENA: 0x2fb35a, ENB: 0xe9edf2, SH: 0xf07f1e, V: 0xd22b2b, DM: 0xf2f2f2, DP: 0x2fa84f };
+
+      // 12 botões: sinal no terminal interno, GND em cadeia pelo terminal externo
+      const btnZ = [[113.79, 56.61], [96.47, 46.61], [79.15, 36.61], [70.82, 11.48], [66.25, -23.22], [63.43, -44.69]];
+      const rightPins = [PIN.GP0, PIN.GP1, PIN.GP2, PIN.GP3, PIN.GP4, PIN.GP5];
+      const leftPins = [PIN.GP15, PIN.GP14, PIN.GP13, PIN.GP12, PIN.GP11, PIN.GP10];
+      [1, -1].forEach((s) => {
+        const side = s > 0 ? 'R' : 'L';
+        btnZ.forEach(([bx, bz], i) => {
+          const sig = [s * (bx - 2.3), 13.6, bz];
+          toPico('Botão ' + side + (i + 1) + ' sinal', s > 0 ? C.R : C.L, sig, D.BTN, (s > 0 ? rightPins : leftPins)[i], 0.6 + (i - 2.5) * 0.3,
+            (i === 0 ? [[s * 106, 0, 49]] : []).concat([[s * (44 + i * 1.5), 0, Math.max(-34, Math.min(34, bz * 0.7))], [s * (31 + i * 1.5), 0, -30 - i * 1.5]]));
+          if (i < 5) {
+            const g0 = [s * (bx + 2.3), 13.6, bz], g1 = [s * (btnZ[i + 1][0] + 2.3), 13.6, btnZ[i + 1][1]];
+            wiringState.wires.push({ name: 'GND ' + side + (i + 1) + ' -> ' + side + (i + 2), color: C.GND, to: 'cadeia', pts: [
+              { p: g0, d: D.BTN }, { p: [g0[0], 19.2, g0[2]], d: D.BTN }, { p: [(g0[0] + g1[0]) / 2, 21.0, (g0[2] + g1[2]) / 2], d: D.BTN },
+              { p: [g1[0], 19.2, g1[2]], d: D.BTN }, { p: g1, d: D.BTN }] });
+          }
+        });
+        const last = btnZ[5];
+        toPico('GND botões ' + side + ' (fim da cadeia)', C.GND, [s * (last[0] + 2.3), 13.6, last[1]], D.BTN, s > 0 ? PIN.GND3 : PIN.GND18, 1.6,
+          [[s * 44, 0, -40], [s * 30, 0, -33]]);
+      });
+
+      // 3 encoders EC11: pinos A, C (GND), B em Z-5 do centro
+      const enc = [
+        { n: 'direito', x: 33, z: 19, a: PIN.GP6, b: PIN.GP7, g: PIN.GND8, via: [[36, 0, 4], [38, 0, -30], [12, 0, -31]] },
+        { n: 'esquerdo', x: -33, z: 19, a: PIN.GP9, b: PIN.GP8, g: PIN.GND13, via: [[-36, 0, 4], [-38, 0, -30], [-12, 0, -31]] },
+        { n: 'central', x: 0, z: -52, a: PIN.GP16, b: PIN.GP17, g: PIN.GND23, via: [[-30, 0, -40], [-34, 0, -8], [-28, 0, 0]] },
+      ];
+      enc.forEach((e) => {
+        toPico('Encoder ' + e.n + ' A', C.ENA, [e.x - 2.5, 14.6, e.z - 5], D.EC, e.a, e.n === 'central' ? 1.3 : -1.2, e.via.map(q => [q[0] + (-1) * 1.5, 0, q[2] + (-1) * 1.5]));
+        toPico('Encoder ' + e.n + ' GND', C.GND, [e.x, 14.6, e.z - 5], D.EC, e.g, e.n === 'central' ? 1.3 : -1.2, e.via.map(q => [q[0] + (0) * 1.5, 0, q[2] + (0) * 1.5]));
+        toPico('Encoder ' + e.n + ' B', C.ENB, [e.x + 2.5, 14.6, e.z - 5], D.EC, e.b, e.n === 'central' ? 1.3 : -1.2, e.via.map(q => [q[0] + (1) * 1.5, 0, q[2] + (1) * 1.5]));
+      });
+
+      // 2 shifters: microswitch (fora da placa traseira) -> rasgo da placa -> JST-XH 2 vias -> Pico
+      [1, -1].forEach((s) => {
+        const side = s > 0 ? 'direito' : 'esquerdo';
+        const term = [[85.02, 33.75, 12.37], [84.06, 33.75, 5.13]];
+        const jst = [s * 56, 21.5, 8];
+        const pins = s > 0 ? [PIN.GP26, PIN.GND38] : [PIN.GP18, PIN.GND28];
+        term.forEach((t, k) => {
+          const off = (k - 0.5) * 1.6;
+          wiringState.wires.push({ name: 'Shifter ' + side + (k === 0 ? ' COM (GND)' : ' NO (sinal)') + ': switch -> JST', color: k === 0 ? C.GND : C.SH, to: 'JST-XH 2 vias', pts: [
+            { p: [s * t[0], t[1], t[2]], d: D.SW }, { p: [s * 78, 34.2, 9 + off], d: D.SW }, { p: [s * 70.48, 32.5, 6.92 + off], d: D.REAR },
+            { p: [s * 70.48, 26.0, 6.92 + off], d: D.REAR }, { p: [s * 66, 22.5, 7.5 + off], d: D.REAR }, { p: [jst[0] + s * 4, jst[1], jst[2] + off], d: D.REAR }] });
+          toPico('Shifter ' + side + (k === 0 ? ' GND' : ' sinal') + ': JST -> Pico', k === 0 ? C.GND : C.SH, [jst[0] - s * 4, jst[1], jst[2] + off], 50,
+            k === 0 ? pins[1] : pins[0], 2.2 + k * 0.5, [[s * 40, 0, 6]]);
+        });
+        wiringState.boxes.push({ name: 'JST-XH 2 vias shifter ' + side, size: [9.0, 5.8, 5.8], p: jst, d: 61, color: 0xf3efe2 });
+      });
+
+      // USB: 4 copos de solda do GX12 -> JST-XH 4 vias -> plugue USB encaixado na Pico
+      const gx = [43.0, -49.91];
+      const jst4 = [40, 14.5, -31];
+      const usb = [['5V', C.V, -2.05, 2.05], ['D-', C.DM, 2.05, 2.05], ['D+', C.DP, 2.05, -2.05], ['GND', C.GND, -2.05, -2.05]];
+      usb.forEach(([n, col, px, pz], k) => {
+        const off = (k - 1.5) * 1.5;
+        wiringState.wires.push({ name: 'USB ' + n + ': GX12 -> JST', color: col, to: 'JST-XH 4 vias', pts: [
+          { p: [gx[0] + px, 18.6, gx[1] + pz], d: D.GX }, { p: [gx[0] + px, 15.5, gx[1] + pz + 1.5], d: D.GX },
+          { p: [gx[0] - 1 + off * 0.5, 14.5, -40], d: D.REAR }, { p: [jst4[0] + off, jst4[1], jst4[2] - 4.5], d: D.REAR }] });
+        wiringState.wires.push({ name: 'USB ' + n + ': JST -> plugue', color: col, to: 'plugue USB da Pico', pts: [
+          { p: [jst4[0] + off, jst4[1], jst4[2] + 4.5], d: 50 }, { p: [41 + off * 0.4, 13.6, -24], d: D.PICO },
+          { p: [39.5, 12.9, -18 + off * 0.3], d: D.PICO }, { p: [36.5, 12.9, -15 + off * 0.6], d: D.PICO }] });
+      });
+      wiringState.boxes.push({ name: 'JST-XH 4 vias USB', size: [12.5, 5.8, 9.0], p: jst4, d: 61, color: 0xf3efe2 });
+      wiringState.boxes.push({ name: 'Plugue USB de soldar', size: [12.0, 6.5, 10.5], p: [31.5, 12.9, -15], d: D.PICO, color: 0x23262b });
+    })();
+
+    const wireMatCache = {};
+    function rebuildWiring(f) {
+      if (!partGroups.wiring) return;
+      wiringState.meshes.forEach((m) => { partGroups.wiring.remove(m); m.geometry.dispose(); });
+      wiringState.meshes = [];
+      wiringState.wires.forEach((w) => {
+        // deltas nulos (pontos de rota) são interpolados entre os vizinhos ancorados
+        const n = w.pts.length;
+        const ds = w.pts.map(q => q.d);
+        for (let i = 0; i < n; i++) {
+          if (ds[i] !== null) continue;
+          let b = i + 1;
+          while (b < n && w.pts[b].d === null) b++;
+          const a = i - 1;
+          ds[i] = ds[a] + (w.pts[b].d - ds[a]) * (1 / (b - a));
+        }
+        const v = w.pts.map((q, i) => new THREE.Vector3(q.p[0], q.p[1] + ds[i] * f, q.p[2]));
+        const curve = new THREE.CatmullRomCurve3(v, false, 'catmullrom', 0.12);
+        if (f === 0) w.length = curve.getLength();
+        const mat = wireMatCache[w.color] || (wireMatCache[w.color] = new THREE.MeshStandardMaterial({ color: w.color, roughness: 0.55, metalness: 0.05 }));
+        const m = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(24, v.length * 10), 0.65, 6, false), mat);
+        partGroups.wiring.add(m);
+        wiringState.meshes.push(m);
+      });
+      wiringState.boxes.forEach((b) => {
+        const mat = wireMatCache[b.color] || (wireMatCache[b.color] = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.6, metalness: 0.05 }));
+        const m = new THREE.Mesh(new THREE.BoxGeometry(b.size[0], b.size[1], b.size[2]), mat);
+        m.position.set(b.p[0], b.p[1] + b.d * f, b.p[2]);
+        partGroups.wiring.add(m);
+        wiringState.meshes.push(m);
+      });
+    }
+    rebuildWiring(0);
 
     // --- Load all STLs in parallel ---
     async function initModels() {
@@ -2397,8 +2552,8 @@
 
       const instPromises = Promise.all(instanceFiles.map(loadSTL)).then(([rotGeo, paddleGeo, shifterBodyGeo, shifterLeverGeo]) => {
         // 3 Rotary Knobs (in STL: Z is height [0..15], so rotate X by +90° to point towards -Y front)
-        // Seated at Y = -1.0 (1.0 mm gap to FrontPlate for EC11 0.4 mm push-switch travel;
-        // bottom Ø12.4 x 2.0 mm recess completely hides the M7 hex nut at Y = 0..-2.0)
+        // Seated at Y = -1.0 (2.0 mm gap to the 4 mm FrontPlate face at Y = +1.0: room for the M7 nut + push-switch travel;
+        // bottom Ø12.4 x 2.0 mm recess clears the M7 bushing tip at Y = -2.0 by 1.0 mm)
         if (rotGeo) {
           const rotPositions = [
             [-33.0, -1.0,  19.0],
@@ -2442,13 +2597,13 @@
           leftLever.scale.x = -1;
           leftLever.position.set(-75.818, 51.250, 16.805);
           partGroups.shifterLeverL.add(leftLever);
-          registerExplode(leftLever, 98);
+          registerExplode(leftLever, 110);
 
           const rightLever = new THREE.Mesh(shifterLeverGeo, materials.surround);
           rightLever.rotation.set(-Math.PI / 2, tilt, 0, 'YXZ');
           rightLever.position.set(75.818, 51.250, 16.805);
           partGroups.shifterLeverR.add(rightLever);
-          registerExplode(rightLever, 98);
+          registerExplode(rightLever, 110);
         }
 
         if (paddleGeo) {
@@ -2457,12 +2612,12 @@
           leftPaddle.scale.x = -1;
           leftPaddle.position.set(-89.326, 54.500, 9.476);
           partGroups.paddleL.add(leftPaddle);
-          registerExplode(leftPaddle, 114);
+          registerExplode(leftPaddle, 122);
 
           const rightPaddle = new THREE.Mesh(paddleGeo, materials.aluminum);
           rightPaddle.position.set(89.326, 54.500, 9.476);
           partGroups.paddleR.add(rightPaddle);
-          registerExplode(rightPaddle, 114);
+          registerExplode(rightPaddle, 122);
         }
       });
 
@@ -2507,10 +2662,13 @@
       explodeItems.forEach(item => {
         item.obj.position.y = item.baseY + item.deltaY * f;
       });
+      rebuildWiring(f);
     }
     explodeSlider.addEventListener('input', () => {
       applyExplodePercent(Number(explodeSlider.value));
     });
+    // Debug hook (inspecao de sobreposicao da vista explodida)
+    window.__viewer = { THREE, explodeItems, applyExplodePercent, partGroups, cadRoot, wiringState, renderer, scene, camera, controls, setRecording: (v) => { isRecordingFrames = v; } };
 
     // Steer slider
     const steerSlider = document.getElementById('steer-slider');
@@ -2603,22 +2761,33 @@
     });
 
     // Resize handling
+    let isRecordingFrames = false;
     window.addEventListener('resize', () => {
+      if (isRecordingFrames) return;
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // --- 15s Turntable + Explode Video Recorder ---
-    let recordingAnim = null;
+    // --- Deterministic 15s Turntable + Explode Video Recorder (3x 360°, 1920x1080 @ 30fps) ---
     window.__videoRecordResult = null;
 
     function easeInOutCubic(t) {
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     }
 
+    function canvasToJpegBlob(canvas, quality = 0.95) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error('toBlob returned null'));
+        }, 'image/jpeg', quality);
+      });
+    }
+
     async function startVideoRecording() {
-      if (recordingAnim) return;
+      if (isRecordingFrames) return;
+      isRecordingFrames = true;
       window.__videoRecordResult = null;
       camTargetPos = null;
       controls.autoRotate = false;
@@ -2626,6 +2795,10 @@
       wheelSteerGroup.rotation.z = 0;
       steerSlider.value = 0;
       steerVal.textContent = '0°';
+
+      const btnRecord = document.getElementById('btn-record-video');
+      const origBtnText = btnRecord ? btnRecord.textContent : '';
+      if (btnRecord) btnRecord.textContent = '⏳ Renderizando 0%...';
 
       // Hide UI overlays during recording
       const uiEls = [
@@ -2636,109 +2809,109 @@
       ];
       uiEls.forEach(el => { if (el) el.style.visibility = 'hidden'; });
 
+      // Lock exact 16:9 Full HD render buffer & camera aspect so output is never stretched
+      const W = 1920;
+      const H = 1080;
+      const prevPixelRatio = renderer.getPixelRatio();
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H;
+      camera.updateProjectionMatrix();
+
       const radiusClosed = 530;
       const radiusExploded = 640;
       const baseElevY = 95;
       const startAngle = Math.atan2(220, 480); // hero 3/4 front angle
 
-      const stream = renderer.domElement.captureStream(30);
-      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-        ? 'video/webm;codecs=vp9'
-        : 'video/webm';
-      const recorder = new MediaRecorder(stream, {
-        mimeType,
-        videoBitsPerSecond: 10_000_000,
-      });
-      const chunks = [];
-      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      const fps = 30;
+      const durationSec = 15;
+      const totalFrames = fps * durationSec; // 450 frames
+      const phaseFrames = totalFrames / 3;   // 150 frames (5s) per 360° rotation
 
-      const donePromise = new Promise((resolve) => {
-        recorder.onstop = async () => {
-          const blob = new Blob(chunks, { type: mimeType });
-          try {
-            const res = await fetch('/upload-video', { method: 'POST', body: blob });
-            const json = await res.json();
-            window.__videoRecordResult = json;
-          } catch (err) {
-            window.__videoRecordResult = { ok: false, error: String(err) };
-          }
-          uiEls.forEach(el => { if (el) el.style.visibility = ''; });
-          controls.enabled = true;
-          recordingAnim = null;
-          resolve(window.__videoRecordResult);
-        };
-      });
+      try {
+        const startRes = await fetch('/start-video', { method: 'POST' });
+        if (!startRes.ok) throw new Error('Failed to start video session');
 
-      // Set initial frame before starting recorder
-      applyExplodePercent(0);
-      camera.position.set(Math.sin(startAngle) * radiusClosed, baseElevY, Math.cos(startAngle) * radiusClosed);
-      camera.lookAt(0, 0, 0);
-      renderer.render(scene, camera);
-
-      const startTime = performance.now();
-      const totalMs = 15000;
-      const spin1Ms = 6200;   // 0.0s -> 6.2s: 1 full 360° rotation (0% exploded)
-      const explodeMs = 2400; // 6.2s -> 8.6s: smooth explode 0% -> 100%
-      const spin2Ms = 6400;   // 8.6s -> 15.0s: 1 full 360° rotation (100% exploded)
-
-      recordingAnim = {
-        update(now) {
-          const elapsed = now - startTime;
-          let angle = startAngle;
+        for (let i = 0; i < totalFrames; i++) {
+          // Exact constant angular velocity: 3 full 360° rotations in 15s (1 rotation every 5s)
+          const angle = startAngle + (i / totalFrames) * Math.PI * 6;
           let explodePct = 0;
           let radius = radiusClosed;
 
-          if (elapsed <= spin1Ms) {
-            const t = elapsed / spin1Ms;
-            angle = startAngle + t * Math.PI * 2;
+          if (i < phaseFrames) {
+            // 0.0s -> 5.0s: 1st 360° rotation (closed / 0%)
             explodePct = 0;
             radius = radiusClosed;
-          } else if (elapsed <= spin1Ms + explodeMs) {
-            const t = (elapsed - spin1Ms) / explodeMs;
+          } else if (i < phaseFrames * 2) {
+            // 5.0s -> 10.0s: 2nd 360° rotation (exploding 0% -> 100%)
+            const t = (i - phaseFrames) / phaseFrames;
             const e = easeInOutCubic(t);
-            angle = startAngle + Math.PI * 2 + e * THREE.MathUtils.degToRad(24);
             explodePct = e * 100;
             radius = radiusClosed + e * (radiusExploded - radiusClosed);
-          } else if (elapsed <= totalMs) {
-            const t = (elapsed - spin1Ms - explodeMs) / spin2Ms;
-            angle = startAngle + Math.PI * 2 + THREE.MathUtils.degToRad(24) + t * Math.PI * 2;
-            explodePct = 100;
-            radius = radiusExploded;
           } else {
-            angle = startAngle + Math.PI * 4 + THREE.MathUtils.degToRad(24);
+            // 10.0s -> 15.0s: 3rd 360° rotation (exploded / 100%)
             explodePct = 100;
             radius = radiusExploded;
-            if (recorder.state === 'recording') recorder.stop();
           }
 
           applyExplodePercent(explodePct);
           camera.position.set(Math.sin(angle) * radius, baseElevY, Math.cos(angle) * radius);
           camera.lookAt(0, 0, 0);
-        }
-      };
+          renderer.render(scene, camera);
 
-      recorder.start(250);
-      return donePromise;
+          const blob = await canvasToJpegBlob(renderer.domElement, 0.95);
+          const upRes = await fetch(`/upload-frame?i=${i}`, { method: 'POST', body: blob });
+          if (!upRes.ok) throw new Error(`Failed uploading frame ${i}`);
+
+          if (btnRecord && i % 15 === 0) {
+            btnRecord.textContent = `⏳ Renderizando ${Math.round(((i + 1) / totalFrames) * 100)}%...`;
+          }
+        }
+
+        if (btnRecord) btnRecord.textContent = '🎞 Codificando MP4...';
+        const finRes = await fetch('/finalize-video', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fps, totalFrames }),
+        });
+        window.__videoRecordResult = await finRes.json();
+      } catch (err) {
+        window.__videoRecordResult = { ok: false, error: String(err) };
+      } finally {
+        // Restore normal interactive viewport size & aspect ratio
+        renderer.setPixelRatio(prevPixelRatio);
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+
+        uiEls.forEach(el => { if (el) el.style.visibility = ''; });
+        if (btnRecord) {
+          btnRecord.textContent = window.__videoRecordResult?.ok
+            ? '✅ Vídeo 15s Gerado (MP4)'
+            : origBtnText;
+        }
+        controls.enabled = true;
+        isRecordingFrames = false;
+      }
+
+      return window.__videoRecordResult;
     }
 
     window.startVideoRecording = startVideoRecording;
     document.getElementById('btn-record-video').addEventListener('click', () => startVideoRecording());
 
     // Render loop
-    function animate(now) {
+    function animate() {
       requestAnimationFrame(animate);
-      if (recordingAnim) {
-        recordingAnim.update(now || performance.now());
-      } else {
-        if (camTargetPos) {
-          camera.position.lerp(camTargetPos, 0.08);
-          controls.target.lerp(camTargetLook, 0.08);
-          if (camera.position.distanceTo(camTargetPos) < 0.8) {
-            camTargetPos = null;
-          }
+      if (isRecordingFrames) return;
+      if (camTargetPos) {
+        camera.position.lerp(camTargetPos, 0.08);
+        controls.target.lerp(camTargetLook, 0.08);
+        if (camera.position.distanceTo(camTargetPos) < 0.8) {
+          camTargetPos = null;
         }
-        controls.update();
       }
+      controls.update();
       renderer.render(scene, camera);
     }
     animate();

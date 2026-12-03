@@ -7,7 +7,7 @@ Repositório com todos os arquivos de fabricação, eletrônica, firmware, manua
 ## Plano de Fabricação
 
 - **Chapa Frontal e Placa Traseira**: corte em **alumínio natural** (`manufacturing/cnc-aluminio/`)
-  - `AMR_FrontPlate.step` (espessura: **5 mm**)
+  - `AMR_FrontPlate.step` (original: **5 mm** com rebaixo fresado). **A versão adaptada é de 4 mm, lisa**, e por enquanto só existe em `viewer/models/AMR FrontPlate.stl`
   - `AMR_RearPlate.step` (espessura: **4 mm**)
   - *(Também incluídos em `.stl` na mesma pasta caso a oficina prefira, além dos `.step` opcionais de `FrontStep`, `Paddle` e Knobs CNC)*
 - **Demais peças estruturais, grips, surrounds, cantos, knobs e shifters**: **impressão 3D em plástico rígido preto** (`manufacturing/impressao-3d/`)
