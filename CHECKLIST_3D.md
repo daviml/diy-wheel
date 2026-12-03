@@ -30,7 +30,7 @@
 ## 3. Eletrônica
 
 - [x] **12x Botões de Rosca `PBS-33B` 12 mm (frontais, sem LED)** — modelados e encaixados no `FrontPlate` *(os 2 traseiros foram removidos do projeto)*
-- [ ] **1x Raspberry Pi Pico (RP2040)** — `51 × 21 mm`, 4 furos M2 (`47 × 11,4 mm`), encaixada no `Pico_Cradle.stl`
+- [x] **1x Raspberry Pi Pico (RP2040)** — `51 × 21 mm`, 4 furos M2 (`47 × 11,4 mm`), encaixada no `Pico_Cradle.stl`
 - [ ] **3x Encoders Rotativos EC11** — corpo `12 × 12 mm` + rosca M7/porca + eixo D 6 mm atrás dos 3 `Rotary Knobs`
 - [ ] **2x Microswitches Omron SS-5** — `19,8 × 6,4 × 10,2 mm`, 1 dentro de cada `Shifter Body`
 - [ ] **1x Conector USB de Painel GX12-4** — conector circular metálico no recorte da `Rear Plate`
