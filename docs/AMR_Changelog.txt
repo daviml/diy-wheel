@@ -1,0 +1,13 @@
+KODAI AMR Changelog
+
+v1.03
+- Updated Guide, BOM, Firmware & Simhub
+
+v1.02
+- DDC Version update & Fanrui encoders
+
+v1.01
+- Fixed Typo
+
+v1.0
+- Initial Release

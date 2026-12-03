@@ -1,0 +1,13 @@
+KODAI DIY Paddle Shifter Changelog
+
+v1.03
+- Paddle inserts flipped to lever top side
+
+v1.02
+- Tightened hinge inserts for more reliability between print tolerances
+
+v1.01
+- Removed M2 heat inserts for easier assembly
+
+v1.0
+- Initial Release

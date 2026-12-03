@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMR Steering Wheel — Visualizador 3D</title>
+  <style>
+    :root {
+      --bg: #0b0e13;
+      --panel: rgba(16, 20, 28, 0.82);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #eef2f7;
+      --muted: #8b95a5;
+      --accent: #00d084;
+      --accent-dim: rgba(0, 208, 132, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #1b2230 0%, #0b0e13 75%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      user-select: none;
+    }
+
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    /* Header badge */
+    .header {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 10;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      pointer-events: auto;
+    }
+
+    .header .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Controls sidebar */
+    .controls-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 12;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .controls {
+      position: fixed;
+      top: 62px;
+      right: 20px;
+      width: 248px;
+      max-height: calc(100vh - 82px);
+      overflow-y: auto;
+      z-index: 10;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .controls.collapsed {
+      transform: translateX(280px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    button {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    button.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: #b7ffdf;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .slider-label span:last-child {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+    }
+
+    .toggle-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .toggle-item input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Loading overlay */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #0b0e13;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.4s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .progress-bar {
+      width: 240px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.15s ease;
+    }
+
+    #loader-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Footer hint */
+    .hint {
+      position: fixed;
+      bottom: 18px;
+      left: 20px;
+      z-index: 10;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div class="spinner"></div>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+    <div id="loader-text">Carregando peças 3D do volante AMR...</div>
+  </div>
+
+  <div class="header">
+    <div class="eyebrow">Kodai AMR v1.03 • CAD STL</div>
+    <h1>Volante AMR GT3</h1>
+    <p>Montagem 3D interativa em escala real (291 mm)</p>
+  </div>
+
+  <button class="controls-toggle" id="btn-toggle-panel">⚙ Ocultar Controles</button>
+
+  <div class="controls" id="controls-panel">
+    <div>
+      <div class="section-title">Câmera</div>
+      <div class="btn-grid">
+        <button id="cam-front">Frontal</button>
+        <button id="cam-iso" class="active">3/4 Hero</button>
+        <button id="cam-back">Traseira</button>
+        <button id="cam-side">Lateral</button>
+      </div>
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-label">
+        <span>Vista Explodida</span>
+        <span id="explode-val">0%</span>
+      </div>
+      <input type="range" id="explode-slider" min="0" max="100" value="0" />
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-label">
+        <span>Ângulo do Volante</span>
+        <span id="steer-val">0°</span>
+      </div>
+      <input type="range" id="steer-slider" min="-180" max="180" value="0" />
+    </div>
+
+    <div>
+      <div class="section-title">Chapas (Frontal e Traseira)</div>
+      <div class="btn-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+        <button id="mat-alu" class="active">Alumínio</button>
+        <button id="mat-alu-dark">Anodizado</button>
+        <button id="mat-carbon">Carbono</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Opções</div>
+      <div class="btn-grid">
+        <button id="btn-autorotate">Auto-girar</button>
+        <button id="btn-leds" class="active">LEDs ON</button>
+        <button id="btn-wireframe">Wireframe</button>
+        <button id="btn-reset">Resetar</button>
+      </div>
+      <button id="btn-record-video" style="width:100%;margin-top:8px;background:var(--accent-dim);border-color:var(--accent);color:#b7ffdf;font-weight:600;">🎬 Gravar Vídeo 15s (MP4)</button>
+    </div>
+
+    <div>
+      <div class="section-title" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>Peças Individuais</span>
+        <span style="display:flex;gap:4px;">
+          <button id="btn-all-parts" style="padding:2px 6px;font-size:10px;">Todas</button>
+          <button id="btn-none-parts" style="padding:2px 6px;font-size:10px;">Nenhuma</button>
+        </span>
+      </div>
+      <div class="toggle-list" id="parts-toggle-list"></div>
+    </div>
+  </div>
+
+  <div class="hint">
+    Arraste para girar • Scroll para zoom • Botão direito para mover
+  </div>
+
+  <div id="canvas-container"></div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // --- Renderer & Scene ---
+    const container = document.getElementById('canvas-container');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+
+    // Studio radial gradient background inside WebGL so video capture has the exact backdrop
+    (function setStudioBackground() {
+      const bgCanvas = document.createElement('canvas');
+      bgCanvas.width = 1024;
+      bgCanvas.height = 1024;
+      const ctx = bgCanvas.getContext('2d');
+      const grad = ctx.createRadialGradient(512, 410, 40, 512, 512, 720);
+      grad.addColorStop(0, '#1c2433');
+      grad.addColorStop(0.65, '#0e1219');
+      grad.addColorStop(1, '#080a0f');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1024, 1024);
+      const bgTex = new THREE.CanvasTexture(bgCanvas);
+      bgTex.colorSpace = THREE.SRGBColorSpace;
+      scene.background = bgTex;
+    })();
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.5, 3000);
+    camera.position.set(220, 115, 510);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 120;
+    controls.maxDistance = 900;
+    controls.target.set(0, 0, 0);
+
+    // --- Studio Lighting ---
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    keyLight.position.set(220, 320, 340);
+    keyLight.castShadow = true;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xaecbff, 0.9);
+    fillLight.position.set(-280, 120, 220);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xd9f5ec, 1.3);
+    rimLight.position.set(0, 240, -320);
+    scene.add(rimLight);
+
+    // --- Procedural Carbon Fiber Texture ---
+    function createCarbonTexture() {
+      const size = 256;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#15171b';
+      ctx.fillRect(0, 0, size, size);
+
+      const cell = 16;
+      for (let y = 0; y < size; y += cell) {
+        for (let x = 0; x < size; x += cell) {
+          const phase = ((x / cell) + (y / cell)) % 4;
+          const isHoriz = phase < 2;
+          const grad = isHoriz
+            ? ctx.createLinearGradient(x, y, x + cell, y)
+            : ctx.createLinearGradient(x, y, x, y + cell);
+          if (isHoriz) {
+            grad.addColorStop(0, '#121418');
+            grad.addColorStop(0.5, '#343a44');
+            grad.addColorStop(1, '#121418');
+          } else {
+            grad.addColorStop(0, '#0e1014');
+            grad.addColorStop(0.5, '#252a32');
+            grad.addColorStop(1, '#0e1014');
+          }
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, y, cell - 1, cell - 1);
+        }
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(0.08, 0.08); // world-unit friendly scale for mm STLs
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // --- Procedural Brushed Aluminum Texture ---
+    function createBrushedAluminumTexture() {
+      const size = 256;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#cfd6de';
+      ctx.fillRect(0, 0, size, size);
+
+      for (let y = 0; y < size; y++) {
+        const v = 198 + Math.floor(Math.random() * 28);
+        ctx.fillStyle = `rgb(${v}, ${v + 4}, ${v + 9})`;
+        ctx.fillRect(0, y, size, 1);
+      }
+      // Subtle fine horizontal machining streaks
+      for (let i = 0; i < 400; i++) {
+        const y = Math.random() * size;
+        const x = Math.random() * size;
+        const w = 20 + Math.random() * 90;
+        const alpha = 0.05 + Math.random() * 0.08;
+        ctx.fillStyle = Math.random() > 0.5 ? `rgba(255,255,255,${alpha})` : `rgba(80,90,105,${alpha})`;
+        ctx.fillRect(x, y, w, 1);
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(0.015, 0.015);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const carbonTex = createCarbonTexture();
+    const brushedAluTex = createBrushedAluminumTexture();
+
+    const materials = {
+      aluminum: new THREE.MeshStandardMaterial({
+        color: 0xe6ebf0,
+        roughness: 0.36,
+        metalness: 0.76,
+      }),
+      aluminumDark: new THREE.MeshStandardMaterial({
+        color: 0x3b424c,
+        roughness: 0.38,
+        metalness: 0.78,
+      }),
+      carbon: new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        map: carbonTex,
+        bumpMap: carbonTex,
+        bumpScale: 0.45,
+        roughness: 0.32,
+        metalness: 0.15,
+        clearcoat: 0.65,
+        clearcoatRoughness: 0.18,
+      }),
+      printedPlastic: new THREE.MeshStandardMaterial({
+        color: 0x16181c,
+        roughness: 0.46,
+        metalness: 0.08,
+      }),
+      grip: new THREE.MeshStandardMaterial({
+        color: 0x1c1e22,
+        roughness: 0.86,
+        metalness: 0.03,
+      }),
+      enclosure: new THREE.MeshStandardMaterial({
+        color: 0x16181c,
+        roughness: 0.46,
+        metalness: 0.08,
+      }),
+      surround: new THREE.MeshStandardMaterial({
+        color: 0x1a1d22,
+        roughness: 0.42,
+        metalness: 0.1,
+      }),
+      knob: new THREE.MeshStandardMaterial({
+        color: 0x181b20,
+        roughness: 0.38,
+        metalness: 0.12,
+      }),
+      paddle: new THREE.MeshStandardMaterial({
+        color: 0x16181c,
+        roughness: 0.44,
+        metalness: 0.08,
+      }),
+    };
+
+    // --- Root Wheel Hierarchy ---
+    // CAD coordinates: X = left/right, Y = front(-)/back(+), Z = up(+)/down(-)
+    // Three.js scene: X = right, Y = up, Z = towards camera (front)
+    // Mapping: cadRoot.rotation.x = -Math.PI / 2 maps:
+    //   CAD (x, y, z) -> Three.js (x, z, -y)
+    // So CAD Y=-13 (front) becomes Three.js Z=+13 (towards camera)!
+    // And CAD Z=+81 (top) becomes Three.js Y=+81 (up)!
+    const wheelSteerGroup = new THREE.Group();
+    scene.add(wheelSteerGroup);
+
+    const cadRoot = new THREE.Group();
+    cadRoot.rotation.x = -Math.PI / 2;
+    // Slight centering offset in CAD Z so wheel rotates around hub center (0, 0, -5)
+    cadRoot.position.set(0, 6, 8);
+    wheelSteerGroup.add(cadRoot);
+
+    const partDefs = [
+      { id: 'frontplate',  label: 'Chapa Frontal (FrontPlate)' },
+      { id: 'enclosure',   label: 'Carcaça (Enclosure)' },
+      { id: 'rearplate',   label: 'Placa Traseira (RearPlate)' },
+      { id: 'frontstepL',  label: 'FrontStep Esquerdo' },
+      { id: 'frontstepR',  label: 'FrontStep Direito' },
+      { id: 'surroundL',   label: 'Surround Esquerdo' },
+      { id: 'surroundR',   label: 'Surround Direito' },
+      { id: 'gripFL',      label: 'Grip Esq. Frontal' },
+      { id: 'gripBL',      label: 'Grip Esq. Traseiro' },
+      { id: 'gripFR',      label: 'Grip Dir. Frontal' },
+      { id: 'gripBR',      label: 'Grip Dir. Traseiro' },
+      { id: 'cornerFL',    label: 'Canto Esq. Frontal' },
+      { id: 'cornerBL',    label: 'Canto Esq. Traseiro' },
+      { id: 'cornerFR',    label: 'Canto Dir. Frontal' },
+      { id: 'cornerBR',    label: 'Canto Dir. Traseiro' },
+      { id: 'buttons',     label: 'Botões & Etiquetas' },
+      { id: 'rotaryKnobs', label: 'Knobs Rotativos (3x)' },
+      { id: 'funkyKnobs',  label: 'Funky Switches (2x)' },
+      { id: 'thumbKnobs',  label: 'Thumb Encoders (2x)' },
+      { id: 'shifterBodyL',  label: 'Shifter Corpo Esq.' },
+      { id: 'shifterLeverL', label: 'Shifter Alavanca Esq.' },
+      { id: 'paddleL',       label: 'Borboleta Esquerda' },
+      { id: 'shifterBodyR',  label: 'Shifter Corpo Dir.' },
+      { id: 'shifterLeverR', label: 'Shifter Alavanca Dir.' },
+      { id: 'paddleR',       label: 'Borboleta Direita' },
+    ];
+
+    const partGroups = {};
+    const partsListEl = document.getElementById('parts-toggle-list');
+    partDefs.forEach(({ id, label }) => {
+      const g = new THREE.Group();
+      cadRoot.add(g);
+      partGroups[id] = g;
+
+      const row = document.createElement('label');
+      row.className = 'toggle-item';
+      row.innerHTML = `<span>${label}</span><input type="checkbox" data-group="${id}" checked />`;
+      partsListEl.appendChild(row);
+    });
+
+    // Track explode targets: { obj, baseY, explodeDeltaY }
+    const explodeItems = [];
+    function registerExplode(obj, deltaY) {
+      explodeItems.push({ obj, baseY: obj.position.y, deltaY });
+    }
+
+    // Helper: add planar box UVs to STL geometry so carbon fiber maps cleanly
+    function computePlanarUVs(geometry) {
+      const pos = geometry.attributes.position;
+      const uvs = new Float32Array(pos.count * 2);
+      for (let i = 0; i < pos.count; i++) {
+        // Project on X-Z plane (front face of wheel in CAD coords)
+        uvs[i * 2] = pos.getX(i);
+        uvs[i * 2 + 1] = pos.getZ(i);
+      }
+      geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+    }
+
+    // --- Load STL Parts ---
+    const loader = new STLLoader();
+    const stlSpecs = [
+      // Frontplate, FrontSteps & Surrounds
+      { file: 'AMR FrontPlate.stl', group: 'frontplate', mat: 'aluminum', explode: 0, uv: true },
+      { file: 'FrontStepL 3D.stl', group: 'frontstepL', mat: 'surround', explode: -18 },
+      { file: 'FrontStepR 3D.stl', group: 'frontstepR', mat: 'surround', explode: -18 },
+      { file: 'SurroundL.stl', group: 'surroundL', mat: 'surround', explode: -34 },
+      { file: 'SurroundR.stl', group: 'surroundR', mat: 'surround', explode: -34 },
+
+      // Grips (MJF high-res, exact CAD positions)
+      { file: 'GripFL MJF.stl', group: 'gripFL', mat: 'grip', explode: -24 },
+      { file: 'GripFR MJF.stl', group: 'gripFR', mat: 'grip', explode: -24 },
+      { file: 'GripBL MJF.stl', group: 'gripBL', mat: 'grip', explode: 26 },
+      { file: 'GripBR MJF.stl', group: 'gripBR', mat: 'grip', explode: 26 },
+
+      // Bottom Corners (plástico rígido preto impresso em 3D)
+      { file: 'CornerFL FDM.stl', group: 'cornerFL', mat: 'printedPlastic', explode: -24 },
+      { file: 'CornerFR FDM.stl', group: 'cornerFR', mat: 'printedPlastic', explode: -24 },
+      { file: 'CornerBL FDM.stl', group: 'cornerBL', mat: 'printedPlastic', explode: 26 },
+      { file: 'CornerBR FDM.stl', group: 'cornerBR', mat: 'printedPlastic', explode: 26 },
+
+      // Enclosure & Rear Plate (separados!)
+      { file: 'AMR Enclosure.stl', group: 'enclosure', mat: 'enclosure', explode: 42 },
+      { file: 'AMR RearPlate.stl', group: 'rearplate', mat: 'aluminum', explode: 72, uv: true },
+    ];
+
+    // Instanceable STL assets (loaded once, placed at exact CAD coordinates)
+    const instanceFiles = [
+      'Rotary Knob.stl',
+      'Funky Knob.stl',
+      'Thumb Knob.stl',
+      'AMR Paddle.stl',
+      'Shifter_Body.stl',
+      'Shifter_Lever.stl',
+    ];
+
+    const totalLoads = stlSpecs.length + instanceFiles.length;
+    let loadedCount = 0;
+
+    function updateProgress(label) {
+      loadedCount++;
+      const pct = Math.round((loadedCount / totalLoads) * 100);
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('loader-text').textContent = `Carregando ${label} (${pct}%)`;
+      if (loadedCount >= totalLoads) {
+        setTimeout(() => document.getElementById('loader').classList.add('hidden'), 250);
+      }
+    }
+
+    function loadSTL(filename) {
+      return new Promise((resolve, reject) => {
+        loader.load(
+          `./models/${encodeURIComponent(filename)}`,
+          (geo) => {
+            geo.computeVertexNormals();
+            updateProgress(filename);
+            resolve(geo);
+          },
+          undefined,
+          (err) => {
+            console.warn('Falha ao carregar', filename, err);
+            updateProgress(filename);
+            resolve(null);
+          }
+        );
+      });
+    }
+
+    // --- Decals & LEDs (matching amr_1.webp) ---
+    const ledMaterials = [];
+
+    function createButtonCap(label, x, z, ledColor = 0xffffff) {
+      const group = new THREE.Group();
+      group.position.set(x, -7.8, z);
+
+      // Glowing white ring around button
+      const ringGeo = new THREE.RingGeometry(4.9, 6.2, 32);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: ledColor,
+        side: THREE.DoubleSide,
+      });
+      ledMaterials.push(ringMat);
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = -0.35;
+      group.add(ring);
+
+      // Dark button cap cylinder
+      const capGeo = new THREE.CylinderGeometry(5.1, 5.4, 3.2, 32);
+      const capMat = new THREE.MeshStandardMaterial({
+        color: 0x181b20,
+        roughness: 0.45,
+        metalness: 0.2,
+      });
+      const cap = new THREE.Mesh(capGeo, capMat);
+      cap.position.y = 0.8;
+      group.add(cap);
+
+      // Decal label disc on top of button
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#14171c';
+      ctx.beginPath();
+      ctx.arc(64, 64, 62, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#f2f5f9';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = label.length > 4 ? 'bold 26px sans-serif' : 'bold 31px sans-serif';
+      ctx.fillText(label, 64, 66);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const topGeo = new THREE.CircleGeometry(4.8, 32);
+      const topMat = new THREE.MeshBasicMaterial({ map: tex });
+      const topMesh = new THREE.Mesh(topGeo, topMat);
+      topMesh.rotation.x = Math.PI / 2;
+      topMesh.position.y = -0.85;
+      group.add(topMesh);
+
+      partGroups.buttons.add(group);
+      registerExplode(group, -44);
+    }
+
+    function createRotaryArc(label, x, z, colorHex) {
+      const group = new THREE.Group();
+      group.position.set(x, -0.5, z);
+
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 256, 256);
+
+      // Draw glowing curved pill arc on top
+      ctx.beginPath();
+      ctx.arc(128, 128, 100, -Math.PI * 0.74, -Math.PI * 0.26);
+      ctx.strokeStyle = colorHex;
+      ctx.lineWidth = 28;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // Label text along top
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, 128, 28);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.MeshBasicMaterial({
+        map: tex,
+        transparent: true,
+        side: THREE.DoubleSide,
+      });
+      ledMaterials.push(mat);
+
+      const plane = new THREE.Mesh(new THREE.PlaneGeometry(46, 46), mat);
+      plane.rotation.x = Math.PI / 2;
+      group.add(plane);
+
+      partGroups.buttons.add(group);
+      registerExplode(group, -4);
+    }
+
+    function createRectBadge(label, x, z) {
+      const c = document.createElement('canvas');
+      c.width = 160;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#20242b';
+      ctx.fillRect(0, 0, 160, 64);
+      ctx.fillStyle = '#d8dee9';
+      ctx.font = 'bold 30px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, 80, 34);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.MeshBasicMaterial({ map: tex });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(16, 6.4), mat);
+      mesh.rotation.x = Math.PI / 2;
+      mesh.position.set(x, -8.2, z);
+      partGroups.buttons.add(mesh);
+      registerExplode(mesh, -34);
+    }
+
+    createRectBadge('ERS',  -68.6, -6.2);
+    createRectBadge('BIAS',  68.6, -6.2);
+
+    // Build all 10 pushbuttons at exact STL hole coordinates
+    const buttons = [
+      { label: 'DELTA', x: -113.79, z: 56.62 },
+      { label: 'RAD',   x: -96.47,  z: 46.62 },
+      { label: 'DASH',  x: -79.15,  z: 36.62 },
+      { label: 'NEXT',  x: -70.82,  z: 11.47 },
+      { label: 'FCY',   x: -63.43,  z: -44.69 },
+      { label: 'PIT',   x: 113.79,  z: 56.62 },
+      { label: 'PAGE',  x: 96.47,   z: 46.62 },
+      { label: 'MUTE',  x: 79.15,   z: 36.62 },
+      { label: 'FLASH', x: 70.82,   z: 11.47 },
+      { label: 'BEAM',  x: 63.43,   z: -44.69 },
+    ];
+    buttons.forEach(b => createButtonCap(b.label, b.x, b.z));
+
+    // Build the 3 rotary LED arcs at exact FrontPlate hole centers
+    createRotaryArc('MODE', -33.0,  19.0, '#ff2d3b');
+    createRotaryArc('TC-R',  33.0,  19.0, '#00c853');
+    createRotaryArc('MAP',    0.0, -52.0, '#2b59ff');
+
+    // --- Load all STLs in parallel ---
+    async function initModels() {
+      const mainPromises = stlSpecs.map(async (spec) => {
+        const geo = await loadSTL(spec.file);
+        if (!geo) return;
+        if (spec.uv) computePlanarUVs(geo);
+        const mesh = new THREE.Mesh(geo, materials[spec.mat]);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        partGroups[spec.group].add(mesh);
+        registerExplode(mesh, spec.explode);
+      });
+
+      const instPromises = Promise.all(instanceFiles.map(loadSTL)).then(([rotGeo, funkyGeo, thumbGeo, paddleGeo, shifterBodyGeo, shifterLeverGeo]) => {
+        // 3 Rotary Knobs (in STL: Z is height [0..15], so rotate X by +90° to point towards -Y front)
+        if (rotGeo) {
+          const rotPositions = [
+            [-33.0, -0.5,  19.0],
+            [ 33.0, -0.5,  19.0],
+            [  0.0, -0.5, -52.0],
+          ];
+          rotPositions.forEach(([x, y, z]) => {
+            const m = new THREE.Mesh(rotGeo, materials.knob);
+            m.rotation.x = Math.PI / 2;
+            m.position.set(x, y, z);
+            partGroups.rotaryKnobs.add(m);
+            registerExplode(m, -52);
+          });
+        }
+
+        // 2 Funky Knobs at exact Surround hole centers
+        if (funkyGeo) {
+          [
+            [-66.25, -7.0, -23.22],
+            [ 66.25, -7.0, -23.22],
+          ].forEach(([x, y, z]) => {
+            const m = new THREE.Mesh(funkyGeo, materials.knob);
+            m.rotation.x = Math.PI / 2;
+            m.position.set(x, y, z);
+            partGroups.funkyKnobs.add(m);
+            registerExplode(m, -52);
+          });
+        }
+
+        // 2 Thumb Encoder Knobs (sticking horizontally into the grip cutouts)
+        if (thumbGeo) {
+          const leftThumb = new THREE.Mesh(thumbGeo, materials.knob);
+          leftThumb.rotation.y = -Math.PI / 2;
+          leftThumb.position.set(-80.0, 11.0, -10.0);
+          partGroups.thumbKnobs.add(leftThumb);
+          registerExplode(leftThumb, -20);
+
+          const rightThumb = new THREE.Mesh(thumbGeo, materials.knob);
+          rightThumb.rotation.y = Math.PI / 2;
+          rightThumb.position.set(80.0, 11.0, -10.0);
+          partGroups.thumbKnobs.add(rightThumb);
+          registerExplode(rightThumb, -20);
+        }
+
+        // 2 Magnetic Shifter Assemblies (Body + Lever + Paddle) mounted on RearPlate (Y=31)
+        const tilt = THREE.MathUtils.degToRad(7.5);
+
+        if (shifterBodyGeo) {
+          const leftBody = new THREE.Mesh(shifterBodyGeo, materials.printedPlastic);
+          leftBody.rotation.set(Math.PI / 2, -tilt, 0);
+          leftBody.scale.x = -1;
+          leftBody.position.set(-64, 34.5, -2.5);
+          partGroups.shifterBodyL.add(leftBody);
+          registerExplode(leftBody, 84);
+
+          const rightBody = new THREE.Mesh(shifterBodyGeo, materials.printedPlastic);
+          rightBody.rotation.set(Math.PI / 2, tilt, 0);
+          rightBody.position.set(64, 34.5, -2.5);
+          partGroups.shifterBodyR.add(rightBody);
+          registerExplode(rightBody, 84);
+        }
+
+        if (shifterLeverGeo) {
+          const leftLever = new THREE.Mesh(shifterLeverGeo, materials.surround);
+          leftLever.rotation.set(Math.PI / 2, -tilt, 0);
+          leftLever.scale.x = -1;
+          leftLever.position.set(-80, 44.0, -3.5);
+          partGroups.shifterLeverL.add(leftLever);
+          registerExplode(leftLever, 94);
+
+          const rightLever = new THREE.Mesh(shifterLeverGeo, materials.surround);
+          rightLever.rotation.set(Math.PI / 2, tilt, 0);
+          rightLever.position.set(80, 44.0, -3.5);
+          partGroups.shifterLeverR.add(rightLever);
+          registerExplode(rightLever, 94);
+        }
+
+        if (paddleGeo) {
+          const leftPaddle = new THREE.Mesh(paddleGeo, materials.paddle);
+          leftPaddle.scale.x = -1;
+          leftPaddle.position.set(-96, 48, 2);
+          partGroups.paddleL.add(leftPaddle);
+          registerExplode(leftPaddle, 108);
+
+          const rightPaddle = new THREE.Mesh(paddleGeo, materials.paddle);
+          rightPaddle.position.set(96, 48, 2);
+          partGroups.paddleR.add(rightPaddle);
+          registerExplode(rightPaddle, 108);
+        }
+      });
+
+      await Promise.all([...mainPromises, instPromises]);
+    }
+
+    initModels();
+
+    // --- UI Interactions ---
+    let camTargetPos = null;
+    let camTargetLook = new THREE.Vector3(0, 0, 0);
+
+    function setCameraView(pos, btnId) {
+      camTargetPos = new THREE.Vector3(...pos);
+      document.querySelectorAll('#cam-front, #cam-iso, #cam-back, #cam-side').forEach(b => b.classList.remove('active'));
+      if (btnId) document.getElementById(btnId).classList.add('active');
+    }
+
+    document.getElementById('cam-front').addEventListener('click', () => setCameraView([0, 0, 540], 'cam-front'));
+    document.getElementById('cam-iso').addEventListener('click', () => setCameraView([220, 115, 510], 'cam-iso'));
+    document.getElementById('cam-back').addEventListener('click', () => setCameraView([0, 20, -540], 'cam-back'));
+    document.getElementById('cam-side').addEventListener('click', () => setCameraView([500, 45, 70], 'cam-side'));
+
+    // Toggle controls sidebar
+    const btnTogglePanel = document.getElementById('btn-toggle-panel');
+    const controlsPanel = document.getElementById('controls-panel');
+    btnTogglePanel.addEventListener('click', () => {
+      const collapsed = controlsPanel.classList.toggle('collapsed');
+      btnTogglePanel.textContent = collapsed ? '⚙ Controles' : '⚙ Ocultar Controles';
+    });
+
+    // Stop camera glide if user interacts manually
+    controls.addEventListener('start', () => { camTargetPos = null; });
+
+    // Explode slider
+    const explodeSlider = document.getElementById('explode-slider');
+    const explodeVal = document.getElementById('explode-val');
+    function applyExplodePercent(pct) {
+      const f = pct / 100;
+      explodeSlider.value = pct;
+      explodeVal.textContent = `${Math.round(pct)}%`;
+      explodeItems.forEach(item => {
+        item.obj.position.y = item.baseY + item.deltaY * f;
+      });
+    }
+    explodeSlider.addEventListener('input', () => {
+      applyExplodePercent(Number(explodeSlider.value));
+    });
+
+    // Steer slider
+    const steerSlider = document.getElementById('steer-slider');
+    const steerVal = document.getElementById('steer-val');
+    steerSlider.addEventListener('input', () => {
+      const deg = Number(steerSlider.value);
+      steerVal.textContent = `${deg}°`;
+      wheelSteerGroup.rotation.z = THREE.MathUtils.degToRad(-deg);
+    });
+
+    // Plate material switcher (FrontPlate & RearPlate)
+    function setPlateMaterial(matKey, btnId) {
+      ['frontplate', 'rearplate'].forEach(groupId => {
+        partGroups[groupId].traverse(child => {
+          if (child.isMesh) child.material = materials[matKey];
+        });
+      });
+      document.querySelectorAll('#mat-alu, #mat-alu-dark, #mat-carbon').forEach(b => b.classList.remove('active'));
+      document.getElementById(btnId).classList.add('active');
+    }
+    document.getElementById('mat-alu').addEventListener('click', () => setPlateMaterial('aluminum', 'mat-alu'));
+    document.getElementById('mat-alu-dark').addEventListener('click', () => setPlateMaterial('aluminumDark', 'mat-alu-dark'));
+    document.getElementById('mat-carbon').addEventListener('click', () => setPlateMaterial('carbon', 'mat-carbon'));
+
+    // Auto-rotate
+    const btnAuto = document.getElementById('btn-autorotate');
+    btnAuto.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      controls.autoRotateSpeed = 1.8;
+      btnAuto.classList.toggle('active', controls.autoRotate);
+    });
+
+    // LEDs toggle
+    let ledsOn = true;
+    const btnLeds = document.getElementById('btn-leds');
+    btnLeds.addEventListener('click', () => {
+      ledsOn = !ledsOn;
+      btnLeds.classList.toggle('active', ledsOn);
+      btnLeds.textContent = ledsOn ? 'LEDs ON' : 'LEDs OFF';
+      ledMaterials.forEach(m => {
+        m.opacity = ledsOn ? 1.0 : 0.12;
+        m.transparent = !ledsOn || m.map !== null;
+        m.needsUpdate = true;
+      });
+    });
+
+    // Wireframe toggle
+    let wireOn = false;
+    const btnWire = document.getElementById('btn-wireframe');
+    btnWire.addEventListener('click', () => {
+      wireOn = !wireOn;
+      btnWire.classList.toggle('active', wireOn);
+      Object.values(materials).forEach(m => { m.wireframe = wireOn; });
+    });
+
+    // Reset button
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      explodeSlider.value = 0;
+      explodeSlider.dispatchEvent(new Event('input'));
+      steerSlider.value = 0;
+      steerSlider.dispatchEvent(new Event('input'));
+      controls.autoRotate = false;
+      btnAuto.classList.remove('active');
+      setCameraView([220, 115, 510], 'cam-iso');
+    });
+
+    // Part group visibility checkboxes
+    const partCheckboxes = document.querySelectorAll('.toggle-item input[data-group]');
+    partCheckboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const g = partGroups[cb.dataset.group];
+        if (g) g.visible = cb.checked;
+      });
+    });
+
+    document.getElementById('btn-all-parts').addEventListener('click', () => {
+      partCheckboxes.forEach(cb => {
+        cb.checked = true;
+        if (partGroups[cb.dataset.group]) partGroups[cb.dataset.group].visible = true;
+      });
+    });
+
+    document.getElementById('btn-none-parts').addEventListener('click', () => {
+      partCheckboxes.forEach(cb => {
+        cb.checked = false;
+        if (partGroups[cb.dataset.group]) partGroups[cb.dataset.group].visible = false;
+      });
+    });
+
+    // Resize handling
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // --- 15s Turntable + Explode Video Recorder ---
+    let recordingAnim = null;
+    window.__videoRecordResult = null;
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    async function startVideoRecording() {
+      if (recordingAnim) return;
+      window.__videoRecordResult = null;
+      camTargetPos = null;
+      controls.autoRotate = false;
+      controls.enabled = false;
+      wheelSteerGroup.rotation.z = 0;
+      steerSlider.value = 0;
+      steerVal.textContent = '0°';
+
+      // Hide UI overlays during recording
+      const uiEls = [
+        document.querySelector('.header'),
+        document.getElementById('controls-panel'),
+        document.getElementById('btn-toggle-panel'),
+        document.querySelector('.hint'),
+      ];
+      uiEls.forEach(el => { if (el) el.style.visibility = 'hidden'; });
+
+      const radiusClosed = 530;
+      const radiusExploded = 640;
+      const baseElevY = 95;
+      const startAngle = Math.atan2(220, 480); // hero 3/4 front angle
+
+      const stream = renderer.domElement.captureStream(30);
+      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+        ? 'video/webm;codecs=vp9'
+        : 'video/webm';
+      const recorder = new MediaRecorder(stream, {
+        mimeType,
+        videoBitsPerSecond: 10_000_000,
+      });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+      const donePromise = new Promise((resolve) => {
+        recorder.onstop = async () => {
+          const blob = new Blob(chunks, { type: mimeType });
+          try {
+            const res = await fetch('/upload-video', { method: 'POST', body: blob });
+            const json = await res.json();
+            window.__videoRecordResult = json;
+          } catch (err) {
+            window.__videoRecordResult = { ok: false, error: String(err) };
+          }
+          uiEls.forEach(el => { if (el) el.style.visibility = ''; });
+          controls.enabled = true;
+          recordingAnim = null;
+          resolve(window.__videoRecordResult);
+        };
+      });
+
+      // Set initial frame before starting recorder
+      applyExplodePercent(0);
+      camera.position.set(Math.sin(startAngle) * radiusClosed, baseElevY, Math.cos(startAngle) * radiusClosed);
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+
+      const startTime = performance.now();
+      const totalMs = 15000;
+      const spin1Ms = 6200;   // 0.0s -> 6.2s: 1 full 360° rotation (0% exploded)
+      const explodeMs = 2400; // 6.2s -> 8.6s: smooth explode 0% -> 100%
+      const spin2Ms = 6400;   // 8.6s -> 15.0s: 1 full 360° rotation (100% exploded)
+
+      recordingAnim = {
+        update(now) {
+          const elapsed = now - startTime;
+          let angle = startAngle;
+          let explodePct = 0;
+          let radius = radiusClosed;
+
+          if (elapsed <= spin1Ms) {
+            const t = elapsed / spin1Ms;
+            angle = startAngle + t * Math.PI * 2;
+            explodePct = 0;
+            radius = radiusClosed;
+          } else if (elapsed <= spin1Ms + explodeMs) {
+            const t = (elapsed - spin1Ms) / explodeMs;
+            const e = easeInOutCubic(t);
+            angle = startAngle + Math.PI * 2 + e * THREE.MathUtils.degToRad(24);
+            explodePct = e * 100;
+            radius = radiusClosed + e * (radiusExploded - radiusClosed);
+          } else if (elapsed <= totalMs) {
+            const t = (elapsed - spin1Ms - explodeMs) / spin2Ms;
+            angle = startAngle + Math.PI * 2 + THREE.MathUtils.degToRad(24) + t * Math.PI * 2;
+            explodePct = 100;
+            radius = radiusExploded;
+          } else {
+            angle = startAngle + Math.PI * 4 + THREE.MathUtils.degToRad(24);
+            explodePct = 100;
+            radius = radiusExploded;
+            if (recorder.state === 'recording') recorder.stop();
+          }
+
+          applyExplodePercent(explodePct);
+          camera.position.set(Math.sin(angle) * radius, baseElevY, Math.cos(angle) * radius);
+          camera.lookAt(0, 0, 0);
+        }
+      };
+
+      recorder.start(250);
+      return donePromise;
+    }
+
+    window.startVideoRecording = startVideoRecording;
+    document.getElementById('btn-record-video').addEventListener('click', () => startVideoRecording());
+
+    // Render loop
+    function animate(now) {
+      requestAnimationFrame(animate);
+      if (recordingAnim) {
+        recordingAnim.update(now || performance.now());
+      } else {
+        if (camTargetPos) {
+          camera.position.lerp(camTargetPos, 0.08);
+          controls.target.lerp(camTargetLook, 0.08);
+          if (camera.position.distanceTo(camTargetPos) < 0.8) {
+            camTargetPos = null;
+          }
+        }
+        controls.update();
+      }
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
