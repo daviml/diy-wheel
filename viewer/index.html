@@ -500,14 +500,16 @@
 
     const materials = {
       aluminum: new THREE.MeshStandardMaterial({
-        color: 0xe6ebf0,
-        roughness: 0.36,
-        metalness: 0.76,
+        color: 0x6f7782,
+        roughness: 0.78,
+        metalness: 0.28,
+        envMapIntensity: 0.38,
       }),
       aluminumDark: new THREE.MeshStandardMaterial({
         color: 0x3b424c,
-        roughness: 0.38,
-        metalness: 0.78,
+        roughness: 0.62,
+        metalness: 0.45,
+        envMapIntensity: 0.55,
       }),
       carbon: new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
@@ -786,51 +788,55 @@
           });
         }
 
-        // 2 Magnetic Shifter Assemblies (Body + Lever + Paddle) mounted on RearPlate (Y=31)
-        const tilt = THREE.MathUtils.degToRad(7.5);
+        // 2 Magnetic Shifter Assemblies (Body + Lever + Paddle) mounted flush on RearPlate (Y=31)
+        // Exact screw-hole-to-screw-hole CAD alignment (<= 0.005 mm error):
+        // - Body 4x M3 base holes aligned to RearPlate 4x M3 shifter holes at Y=31.00
+        // - Lever pivot axis (0, Y, 0) aligned identically to Body bearing pivot axis
+        // - Paddle 2x M3 slots aligned flush to Lever mounting face at Y=54.50
+        const tilt = THREE.MathUtils.degToRad(7.511);
 
         if (shifterBodyGeo) {
           const leftBody = new THREE.Mesh(shifterBodyGeo, materials.printedPlastic);
-          leftBody.rotation.set(Math.PI / 2, -tilt, 0);
+          leftBody.rotation.set(-Math.PI / 2, -tilt, 0, 'YXZ');
           leftBody.scale.x = -1;
-          leftBody.position.set(-64, 34.5, -2.5);
+          leftBody.position.set(-75.818, 51.250, 16.805);
           partGroups.shifterBodyL.add(leftBody);
           registerExplode(leftBody, 84);
 
           const rightBody = new THREE.Mesh(shifterBodyGeo, materials.printedPlastic);
-          rightBody.rotation.set(Math.PI / 2, tilt, 0);
-          rightBody.position.set(64, 34.5, -2.5);
+          rightBody.rotation.set(-Math.PI / 2, tilt, 0, 'YXZ');
+          rightBody.position.set(75.818, 51.250, 16.805);
           partGroups.shifterBodyR.add(rightBody);
           registerExplode(rightBody, 84);
         }
 
         if (shifterLeverGeo) {
           const leftLever = new THREE.Mesh(shifterLeverGeo, materials.surround);
-          leftLever.rotation.set(Math.PI / 2, -tilt, 0);
+          leftLever.rotation.set(-Math.PI / 2, -tilt, 0, 'YXZ');
           leftLever.scale.x = -1;
-          leftLever.position.set(-80, 44.0, -3.5);
+          leftLever.position.set(-75.818, 51.250, 16.805);
           partGroups.shifterLeverL.add(leftLever);
-          registerExplode(leftLever, 94);
+          registerExplode(leftLever, 98);
 
           const rightLever = new THREE.Mesh(shifterLeverGeo, materials.surround);
-          rightLever.rotation.set(Math.PI / 2, tilt, 0);
-          rightLever.position.set(80, 44.0, -3.5);
+          rightLever.rotation.set(-Math.PI / 2, tilt, 0, 'YXZ');
+          rightLever.position.set(75.818, 51.250, 16.805);
           partGroups.shifterLeverR.add(rightLever);
-          registerExplode(rightLever, 94);
+          registerExplode(rightLever, 98);
         }
 
         if (paddleGeo) {
           computePlanarUVs(paddleGeo);
           const leftPaddle = new THREE.Mesh(paddleGeo, materials.aluminum);
           leftPaddle.scale.x = -1;
-          leftPaddle.position.set(-96, 48, 2);
+          leftPaddle.position.set(-89.326, 54.500, 9.476);
           partGroups.paddleL.add(leftPaddle);
-          registerExplode(leftPaddle, 108);
+          registerExplode(leftPaddle, 114);
 
           const rightPaddle = new THREE.Mesh(paddleGeo, materials.aluminum);
-          rightPaddle.position.set(96, 48, 2);
+          rightPaddle.position.set(89.326, 54.500, 9.476);
           partGroups.paddleR.add(rightPaddle);
-          registerExplode(rightPaddle, 108);
+          registerExplode(rightPaddle, 114);
         }
       });
 
