@@ -571,6 +571,7 @@
 
     const partDefs = [
       { id: 'frontplate',  label: 'Chapa Frontal (FrontPlate)' },
+      { id: 'picoCradle',  label: 'Berço Pi Pico (3D)' },
       { id: 'enclosure',   label: 'Carcaça (Enclosure)' },
       { id: 'rearplate',   label: 'Placa Traseira (RearPlate)' },
       { id: 'frontstepL',  label: 'FrontStep Esquerdo' },
@@ -648,7 +649,8 @@
       { file: 'CornerBL FDM.stl', group: 'cornerBL', mat: 'printedPlastic', explode: 26 },
       { file: 'CornerBR FDM.stl', group: 'cornerBR', mat: 'printedPlastic', explode: 26 },
 
-      // Enclosure & Rear Plate (separados!)
+      // Enclosure, Berço Pi Pico & Rear Plate (separados!)
+      { file: 'Pico_Cradle.stl', group: 'picoCradle', mat: 'printedPlastic', explode: 18 },
       { file: 'AMR Enclosure.stl', group: 'enclosure', mat: 'enclosure', explode: 42 },
       { file: 'AMR RearPlate.stl', group: 'rearplate', mat: 'aluminum', explode: 72, uv: true },
     ];
