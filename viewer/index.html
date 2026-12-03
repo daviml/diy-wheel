@@ -179,17 +179,74 @@
     .toggle-list {
       display: flex;
       flex-direction: column;
+      gap: 8px;
+    }
+
+    .part-category {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      overflow: hidden;
+    }
+
+    .part-category summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #c8d2df;
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .part-category summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .part-category summary .cat-left {
+      display: flex;
+      align-items: center;
       gap: 6px;
+    }
+
+    .part-category summary .cat-arrow {
+      font-size: 9px;
+      color: var(--muted);
+      transition: transform 0.16s ease;
+    }
+
+    .part-category[open] summary .cat-arrow {
+      transform: rotate(90deg);
+    }
+
+    .part-category summary input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .part-category-items {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 5px;
     }
 
     .toggle-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12.5px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
+      font-size: 12px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.025);
       cursor: pointer;
     }
 
@@ -569,45 +626,130 @@
     cadRoot.position.set(0, 6, 8);
     wheelSteerGroup.add(cadRoot);
 
-    const partDefs = [
-      { id: 'frontplate',  label: 'Chapa Frontal (FrontPlate)' },
-      { id: 'picoCradle',  label: 'Berço Pi Pico (3D)' },
-      { id: 'piPico',      label: 'Raspberry Pi Pico (RP2040)' },
-      { id: 'enclosure',   label: 'Carcaça (Enclosure)' },
-      { id: 'rearplate',   label: 'Placa Traseira (RearPlate)' },
-      { id: 'frontstepL',  label: 'FrontStep Esquerdo' },
-      { id: 'frontstepR',  label: 'FrontStep Direito' },
-      { id: 'surroundL',   label: 'Surround Esquerdo' },
-      { id: 'surroundR',   label: 'Surround Direito' },
-      { id: 'gripFL',      label: 'Grip Esq. Frontal' },
-      { id: 'gripBL',      label: 'Grip Esq. Traseiro' },
-      { id: 'gripFR',      label: 'Grip Dir. Frontal' },
-      { id: 'gripBR',      label: 'Grip Dir. Traseiro' },
-      { id: 'cornerFL',    label: 'Canto Esq. Frontal' },
-      { id: 'cornerBL',    label: 'Canto Esq. Traseiro' },
-      { id: 'cornerFR',    label: 'Canto Dir. Frontal' },
-      { id: 'cornerBR',    label: 'Canto Dir. Traseiro' },
-      { id: 'buttons',     label: 'Botões PBS-33B (12x)' },
-      { id: 'rotaryKnobs', label: 'Knobs Rotativos (3x)' },
-      { id: 'shifterBodyL',  label: 'Shifter Corpo Esq.' },
-      { id: 'shifterLeverL', label: 'Shifter Alavanca Esq.' },
-      { id: 'paddleL',       label: 'Borboleta Esquerda' },
-      { id: 'shifterBodyR',  label: 'Shifter Corpo Dir.' },
-      { id: 'shifterLeverR', label: 'Shifter Alavanca Dir.' },
-      { id: 'paddleR',       label: 'Borboleta Direita' },
+    const partCategories = [
+      {
+        title: 'Alumínio (CNC)',
+        parts: [
+          { id: 'frontplate', label: 'Chapa Frontal (FrontPlate)' },
+          { id: 'rearplate',  label: 'Placa Traseira (RearPlate)' },
+          { id: 'paddleL',    label: 'Borboleta Esquerda' },
+          { id: 'paddleR',    label: 'Borboleta Direita' },
+        ],
+      },
+      {
+        title: 'Eletrônica',
+        parts: [
+          { id: 'piPico',        label: 'Raspberry Pi Pico (RP2040)' },
+          { id: 'buttons',       label: 'Botões PBS-33B (12x)' },
+          { id: 'ec11Encoders',  label: 'Encoders EC11 (3x)' },
+          { id: 'microswitches', label: 'Microswitches Omron SS-5 (2x)' },
+          { id: 'gx12Connector', label: 'Conector USB GX12-4' },
+        ],
+      },
+      {
+        title: 'Mecânica (Shifters)',
+        parts: [
+          { id: 'shifterMagnets',  label: 'Ímãs Neodímio N52 (4x)' },
+          { id: 'shifterBearings', label: 'Rolamentos F683zz (4x)' },
+          { id: 'shifterWashers',  label: 'Arruelas Finas M3 (4x)' },
+        ],
+      },
+      {
+        title: 'Ferragens',
+        parts: [
+          { id: 'standoffsM3',     label: 'Espaçadores M3×22 mm (9x)' },
+          { id: 'heatInsertsM3L',  label: 'Heat Inserts M3×6 mm (14x)' },
+          { id: 'heatInsertsM3S',  label: 'Heat Inserts M3×4 mm (12x)' },
+          { id: 'heatInsertsM25',  label: 'Heat Inserts M2.5×6 mm (4x)' },
+          { id: 'heatInsertsM4',   label: 'Heat Inserts M4×6 mm (4x)' },
+          { id: 'screwsM3',        label: 'Parafusos Allen M3 (44x)' },
+          { id: 'screwsM2',        label: 'Parafusos Allen M2 (8x)' },
+          { id: 'screwsGrips',     label: 'Parafusos M4 & M2.5 (8x)' },
+          { id: 'screwsQRKnob',    label: 'Parafusos M5 QR & M3 Knob (6x)' },
+        ],
+      },
+      {
+        title: 'Impressão 3D (FDM)',
+        parts: [
+          { id: 'enclosure',     label: 'Carcaça (Enclosure)' },
+          { id: 'picoCradle',    label: 'Berço Pi Pico (3D)' },
+          { id: 'frontstepL',    label: 'FrontStep Esquerdo' },
+          { id: 'frontstepR',    label: 'FrontStep Direito' },
+          { id: 'surroundL',     label: 'Surround Esquerdo' },
+          { id: 'surroundR',     label: 'Surround Direito' },
+          { id: 'gripFL',        label: 'Grip Esq. Frontal' },
+          { id: 'gripBL',        label: 'Grip Esq. Traseiro' },
+          { id: 'gripFR',        label: 'Grip Dir. Frontal' },
+          { id: 'gripBR',        label: 'Grip Dir. Traseiro' },
+          { id: 'cornerFL',      label: 'Canto Esq. Frontal' },
+          { id: 'cornerBL',      label: 'Canto Esq. Traseiro' },
+          { id: 'cornerFR',      label: 'Canto Dir. Frontal' },
+          { id: 'cornerBR',      label: 'Canto Dir. Traseiro' },
+          { id: 'rotaryKnobs',   label: 'Knobs Rotativos (3x)' },
+          { id: 'shifterBodyL',  label: 'Shifter Corpo Esq.' },
+          { id: 'shifterLeverL', label: 'Shifter Alavanca Esq.' },
+          { id: 'shifterBodyR',  label: 'Shifter Corpo Dir.' },
+          { id: 'shifterLeverR', label: 'Shifter Alavanca Dir.' },
+        ],
+      },
     ];
 
     const partGroups = {};
     const partsListEl = document.getElementById('parts-toggle-list');
-    partDefs.forEach(({ id, label }) => {
-      const g = new THREE.Group();
-      cadRoot.add(g);
-      partGroups[id] = g;
+    const categorySyncFns = [];
 
-      const row = document.createElement('label');
-      row.className = 'toggle-item';
-      row.innerHTML = `<span>${label}</span><input type="checkbox" data-group="${id}" checked />`;
-      partsListEl.appendChild(row);
+    partCategories.forEach(({ title, parts }) => {
+      const details = document.createElement('details');
+      details.className = 'part-category';
+      details.open = true;
+
+      const summary = document.createElement('summary');
+      summary.innerHTML = `<span class="cat-left"><span class="cat-arrow">▶</span><span>${title}</span></span>`;
+      const catCb = document.createElement('input');
+      catCb.type = 'checkbox';
+      catCb.checked = true;
+      catCb.title = `Mostrar/ocultar ${title}`;
+      catCb.addEventListener('click', (e) => e.stopPropagation());
+      summary.appendChild(catCb);
+      details.appendChild(summary);
+
+      const itemsWrap = document.createElement('div');
+      itemsWrap.className = 'part-category-items';
+
+      const childCbs = [];
+      parts.forEach(({ id, label }) => {
+        const g = new THREE.Group();
+        cadRoot.add(g);
+        partGroups[id] = g;
+
+        const row = document.createElement('label');
+        row.className = 'toggle-item';
+        row.innerHTML = `<span>${label}</span><input type="checkbox" data-group="${id}" checked />`;
+        itemsWrap.appendChild(row);
+        childCbs.push(row.querySelector('input'));
+      });
+
+      function syncCatCheckbox() {
+        const checkedCount = childCbs.filter(c => c.checked).length;
+        catCb.checked = checkedCount === childCbs.length;
+        catCb.indeterminate = checkedCount > 0 && checkedCount < childCbs.length;
+      }
+      categorySyncFns.push(syncCatCheckbox);
+
+      catCb.addEventListener('change', () => {
+        const val = catCb.checked;
+        childCbs.forEach(cb => {
+          cb.checked = val;
+          if (partGroups[cb.dataset.group]) partGroups[cb.dataset.group].visible = val;
+        });
+      });
+
+      childCbs.forEach(cb => {
+        cb.addEventListener('change', syncCatCheckbox);
+      });
+
+      details.appendChild(itemsWrap);
+      partsListEl.appendChild(details);
     });
 
     // Track explode targets: { obj, baseY, explodeDeltaY }
@@ -1171,6 +1313,1075 @@
     }
     createRaspberryPiPico();
 
+    // --- Procedural EC11 Rotary Encoders (3x, 15 mm Half Shaft, 7 mm M7x0.75 thread, 5-pin w/ push) ---
+    // Exact datasheet dimensions (from AliExpress 15mm Half-Shaft 7mm-thread drawing):
+    // - Body: 11.8 x 12.0 x 6.5 mm (metal frame + teal plastic base), seated flush at Y = 5.0 (back of FrontPlate)
+    // - Thread: M7x0.75, 7.0 mm long (passes through 5.0 mm FrontPlate + 2.0 mm exposed on front for M7 hex nut)
+    // - M7 Hex Nut: 9.8 mm across flats (R = 5.66 mm), 2.0 mm thick, seated at Y = 0..-2.0 (hidden inside Rotary Knob recess)
+    // - D-Shaft: Ø 6.0 mm with 4.5 mm flat, L = 15.0 mm total from body face (Y = 5.0 -> -10.0)
+    // - 5 solder pins (3.5 mm) + 2 side mounting lugs (14.35 mm span)
+    const ec11Assets = (() => {
+      // 1. M7x0.75 threaded bushing (local y = 0.0 -> -7.0)
+      const bushingPts = [];
+      bushingPts.push(new THREE.Vector2(3.65, 0.0));
+      bushingPts.push(new THREE.Vector2(3.65, -0.6));
+      bushingPts.push(new THREE.Vector2(3.50, -0.6));
+      const pitch = 0.75;
+      for (let y = -0.6; y > -6.85; y -= pitch) {
+        const yNext = Math.max(-7.0, y - pitch);
+        bushingPts.push(new THREE.Vector2(3.50, y - pitch * 0.25));
+        bushingPts.push(new THREE.Vector2(3.12, y - pitch * 0.6));
+        bushingPts.push(new THREE.Vector2(3.12, yNext));
+        bushingPts.push(new THREE.Vector2(3.50, yNext));
+      }
+      bushingPts.push(new THREE.Vector2(3.0, -7.0));
+      // Reverse so LatheGeometry normals face outward (increasing Y)
+      bushingPts.reverse();
+      const bushingGeo = new THREE.LatheGeometry(bushingPts, 32);
+
+      // 2. Smooth round shaft neck (Ø 6.0 mm, y = -7.0 -> -8.0)
+      const neckGeo = new THREE.CylinderGeometry(3.0, 3.0, 1.05, 28);
+      neckGeo.translate(0, -7.5, 0);
+
+      // 3. D-cut Half Shaft (Ø 6.0 mm shaved flat at +Z = +1.5 mm -> 4.5 mm thickness, y = -8.0 -> -14.7)
+      const dShape = new THREE.Shape();
+      const rShaft = 3.0;
+      const flatDist = 1.5; // 3.0 + 1.5 = 4.5 mm across flat
+      const flatAng = Math.acos(flatDist / rShaft); // angle from +Y in shape space
+      // Start at right corner of flat, arc around the round portion, close along flat
+      dShape.absarc(0, 0, rShaft, Math.PI / 2 + flatAng, Math.PI * 2 + Math.PI / 2 - flatAng, false);
+      dShape.closePath();
+      const dShaftGeo = new THREE.ExtrudeGeometry(dShape, {
+        depth: 6.7,
+        bevelEnabled: true,
+        bevelThickness: 0.3,
+        bevelSize: 0.25,
+        bevelSegments: 2,
+        curveSegments: 28,
+      });
+      // Extrude runs along +Z; rotateX(+PI/2) maps +Z -> -Y (towards front of wheel)
+      dShaftGeo.rotateX(Math.PI / 2);
+      dShaftGeo.translate(0, -8.0, 0);
+
+      // 4. M7 Hex Nut (9.8 mm across flats -> R = 5.66 mm, 2.0 mm thick)
+      const nutShape = new THREE.Shape();
+      const nutR = 5.66;
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const nx = Math.cos(a) * nutR;
+        const ny = Math.sin(a) * nutR;
+        if (i === 0) nutShape.moveTo(nx, ny);
+        else nutShape.lineTo(nx, ny);
+      }
+      nutShape.closePath();
+      const nutHole = new THREE.Path();
+      nutHole.absarc(0, 0, 3.35, 0, Math.PI * 2, true);
+      nutShape.holes.push(nutHole);
+      const nutGeo = new THREE.ExtrudeGeometry(nutShape, {
+        depth: 1.65,
+        bevelEnabled: true,
+        bevelThickness: 0.18,
+        bevelSize: 0.18,
+        bevelSegments: 2,
+        curveSegments: 24,
+      });
+      nutGeo.rotateX(Math.PI / 2); // extrudes from y=0 to y=-1.65 (total ~2.0 mm with bevel)
+
+      // 5. Housing parts: metal frame (11.8 x 3.6 x 12.0) + teal plastic base (11.4 x 2.9 x 11.4)
+      const metalFrameGeo = new THREE.BoxGeometry(11.8, 3.6, 12.0);
+      metalFrameGeo.translate(0, 1.8, 0);
+
+      const plasticBaseGeo = new THREE.BoxGeometry(11.4, 2.9, 11.4);
+      plasticBaseGeo.translate(0, 5.05, 0);
+
+      // Side mounting tabs (2x, spanning 14.35 mm in X, 2.0 mm in Z)
+      const tabShoulderGeo = new THREE.BoxGeometry(14.35, 0.7, 2.4);
+      tabShoulderGeo.translate(0, 2.2, 0);
+      const tabLegGeo = new THREE.BoxGeometry(0.65, 7.6, 2.0);
+
+      // 5 solder pins (0.8 x 3.5 x 0.4 mm, y = 6.5 -> 10.0)
+      const pinGeo = new THREE.BoxGeometry(0.8, 3.5, 0.4);
+      pinGeo.translate(0, 8.25, 0);
+
+      // Materials
+      const metalMat = new THREE.MeshStandardMaterial({
+        color: 0xd4dae0,
+        roughness: 0.28,
+        metalness: 0.88,
+      });
+      const shaftMat = new THREE.MeshStandardMaterial({
+        color: 0xe2e7ec,
+        roughness: 0.22,
+        metalness: 0.92,
+      });
+      const tealBaseMat = new THREE.MeshStandardMaterial({
+        color: 0x1a7d69,
+        roughness: 0.48,
+        metalness: 0.06,
+      });
+      const pinMat = new THREE.MeshStandardMaterial({
+        color: 0xe6ebf0,
+        roughness: 0.2,
+        metalness: 0.94,
+      });
+
+      materials.ec11Metal = metalMat;
+      materials.ec11Shaft = shaftMat;
+      materials.ec11Base = tealBaseMat;
+      materials.ec11Pin = pinMat;
+
+      return { bushingGeo, neckGeo, dShaftGeo, nutGeo, metalFrameGeo, plasticBaseGeo, tabShoulderGeo, tabLegGeo, pinGeo, metalMat, shaftMat, tealBaseMat, pinMat };
+    })();
+
+    function createEC11Encoder(x, z) {
+      // Main encoder body + shaft (seated flush against back of FrontPlate at Y = 5.0)
+      const bodyGroup = new THREE.Group();
+      bodyGroup.position.set(x, 5.0, z);
+
+      const frame = new THREE.Mesh(ec11Assets.metalFrameGeo, ec11Assets.metalMat);
+      frame.castShadow = true;
+      frame.receiveShadow = true;
+      bodyGroup.add(frame);
+
+      const base = new THREE.Mesh(ec11Assets.plasticBaseGeo, ec11Assets.tealBaseMat);
+      base.castShadow = true;
+      base.receiveShadow = true;
+      bodyGroup.add(base);
+
+      const bushing = new THREE.Mesh(ec11Assets.bushingGeo, ec11Assets.metalMat);
+      bushing.castShadow = true;
+      bodyGroup.add(bushing);
+
+      const neck = new THREE.Mesh(ec11Assets.neckGeo, ec11Assets.shaftMat);
+      neck.castShadow = true;
+      bodyGroup.add(neck);
+
+      const dShaft = new THREE.Mesh(ec11Assets.dShaftGeo, ec11Assets.shaftMat);
+      dShaft.castShadow = true;
+      bodyGroup.add(dShaft);
+
+      // Side mounting tabs (left & right)
+      const tabShoulder = new THREE.Mesh(ec11Assets.tabShoulderGeo, ec11Assets.metalMat);
+      bodyGroup.add(tabShoulder);
+      [-6.85, 6.85].forEach((tx) => {
+        const leg = new THREE.Mesh(ec11Assets.tabLegGeo, ec11Assets.metalMat);
+        leg.position.set(tx, 6.0, 0);
+        bodyGroup.add(leg);
+      });
+
+      // 3 encoder pins (A, C, B at Z = -5.0, X = -2.5, 0, +2.5) + 2 switch pins (D, E at Z = +5.0, X = -2.5, +2.5)
+      [[-2.5, -5.0], [0.0, -5.0], [2.5, -5.0], [-2.5, 5.0], [2.5, 5.0]].forEach(([px, pz]) => {
+        const pin = new THREE.Mesh(ec11Assets.pinGeo, ec11Assets.pinMat);
+        pin.position.set(px, 0, pz);
+        bodyGroup.add(pin);
+      });
+
+      partGroups.ec11Encoders.add(bodyGroup);
+      registerExplode(bodyGroup, 16);
+
+      // Separate M7 hex nut on front face of FrontPlate (Y = 0.0 -> -2.0) so it explodes cleanly forward
+      const nutMesh = new THREE.Mesh(ec11Assets.nutGeo, ec11Assets.metalMat);
+      nutMesh.position.set(x, -0.18, z);
+      nutMesh.castShadow = true;
+      partGroups.ec11Encoders.add(nutMesh);
+      registerExplode(nutMesh, -24);
+    }
+
+    // Place all 3 EC11 encoders at exact FrontPlate rotary hole coordinates
+    [[-33.0, 19.0], [33.0, 19.0], [0.0, -52.0]].forEach(([x, z]) => createEC11Encoder(x, z));
+
+    // --- Procedural GX12-4 Panel-Mount Aviation Connector (1x on RearPlate cutout) ---
+    // Exact RearPlate cutout: center (X = 43.00, Z = -49.91), Ø 12.20 mm D-hole, Y = 27.00..31.00 (4 mm plate)
+    // Flange seats flush on outer RearPlate face (Y = 31.00), M12x1.0 mating barrel extends to Y = 41.00,
+    // lock washer + M12 hex nut (14 mm AF) clamp inner face (Y = 27.00), 4 solder cups reach Y = 18.00.
+    function createGX12Connector() {
+      const gxX = 43.00;
+      const gxZ = -49.91;
+
+      const metalMat = new THREE.MeshStandardMaterial({
+        color: 0xd6dce2,
+        roughness: 0.24,
+        metalness: 0.90,
+      });
+      const pinMat = new THREE.MeshStandardMaterial({
+        color: 0xecf0f4,
+        roughness: 0.18,
+        metalness: 0.95,
+      });
+      const bakeliteMat = new THREE.MeshStandardMaterial({
+        color: 0x16171a,
+        roughness: 0.55,
+        metalness: 0.05,
+      });
+      materials.gx12Metal = metalMat;
+      materials.gx12Pin = pinMat;
+      materials.gx12Bakelite = bakeliteMat;
+
+      // 1. Main GX12-4 body group (origin at outer RearPlate face Y = 31.00)
+      const bodyGroup = new THREE.Group();
+      bodyGroup.position.set(gxX, 31.00, gxZ);
+
+      // Outer threaded barrel (M12x1.0, y = 0 -> +10.0) + flange (Ø 15.0 mm, y = 0 -> +2.0) + inner panel thread (y = 0 -> -8.5)
+      const shellPts = [];
+      // Inner rear edge (y = -8.5) up to RearPlate outer face (y = 0)
+      shellPts.push(new THREE.Vector2(4.6, -8.5));
+      shellPts.push(new THREE.Vector2(5.95, -8.5));
+      for (let y = -8.2; y < -0.4; y += 1.0) {
+        shellPts.push(new THREE.Vector2(5.95, y));
+        shellPts.push(new THREE.Vector2(5.55, y + 0.4));
+        shellPts.push(new THREE.Vector2(5.55, y + 0.65));
+        shellPts.push(new THREE.Vector2(5.95, y + 0.95));
+      }
+      // Circular mounting flange seated on Y = 31.00 (Ø 15.0 mm -> r = 7.5, 2.0 mm thick)
+      shellPts.push(new THREE.Vector2(5.95, 0.0));
+      shellPts.push(new THREE.Vector2(7.50, 0.0));
+      shellPts.push(new THREE.Vector2(7.50, 1.75));
+      shellPts.push(new THREE.Vector2(7.20, 2.00));
+      shellPts.push(new THREE.Vector2(6.00, 2.00));
+      // Front mating M12x1.0 thread (y = 2.0 -> 9.8)
+      for (let y = 2.2; y < 9.2; y += 1.0) {
+        shellPts.push(new THREE.Vector2(6.00, y));
+        shellPts.push(new THREE.Vector2(5.55, y + 0.4));
+        shellPts.push(new THREE.Vector2(5.55, y + 0.65));
+        shellPts.push(new THREE.Vector2(6.00, y + 0.95));
+      }
+      // Front rim lip + hollow socket interior (recessed back to y = 3.2)
+      shellPts.push(new THREE.Vector2(6.00, 10.0));
+      shellPts.push(new THREE.Vector2(5.70, 10.2));
+      shellPts.push(new THREE.Vector2(4.75, 10.2));
+      shellPts.push(new THREE.Vector2(4.75, 3.2));
+      shellPts.push(new THREE.Vector2(4.60, 3.2));
+      const shellGeo = new THREE.LatheGeometry(shellPts, 40);
+      const shellMesh = new THREE.Mesh(shellGeo, metalMat);
+      shellMesh.castShadow = true;
+      shellMesh.receiveShadow = true;
+      bodyGroup.add(shellMesh);
+
+      // Alignment keyway boss on inner top wall of mating cavity (+Z)
+      const keyway = new THREE.Mesh(new THREE.BoxGeometry(1.4, 6.8, 0.9), metalMat);
+      keyway.position.set(0, 6.7, 4.45);
+      bodyGroup.add(keyway);
+
+      // Black bakelite insulator core (y = -9.0 -> +3.5, Ø 9.2 mm)
+      const bakelite = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.6, 12.5, 32), bakeliteMat);
+      bakelite.position.y = -2.75;
+      bodyGroup.add(bakelite);
+
+      // 4 Male silver contact pins (Ø 1.25 mm, square pattern ±2.05 mm) + 4 rear solder cups
+      const pinGeo = new THREE.CylinderGeometry(0.62, 0.62, 5.6, 16);
+      const pinTipGeo = new THREE.SphereGeometry(0.62, 14, 10);
+      const cupGeo = new THREE.CylinderGeometry(0.78, 0.78, 4.0, 16);
+      const cupHoleGeo = new THREE.CylinderGeometry(0.48, 0.48, 2.2, 12);
+      const pinCoords = [[-2.05, 2.05], [2.05, 2.05], [2.05, -2.05], [-2.05, -2.05]];
+      pinCoords.forEach(([px, pz]) => {
+        const pin = new THREE.Mesh(pinGeo, pinMat);
+        pin.position.set(px, 6.2, pz);
+        bodyGroup.add(pin);
+
+        const tip = new THREE.Mesh(pinTipGeo, pinMat);
+        tip.position.set(px, 9.0, pz);
+        bodyGroup.add(tip);
+
+        const cup = new THREE.Mesh(cupGeo, pinMat);
+        cup.position.set(px, -11.0, pz);
+        bodyGroup.add(cup);
+
+        const cupHole = new THREE.Mesh(cupHoleGeo, bakeliteMat);
+        cupHole.position.set(px, -12.0, pz);
+        bodyGroup.add(cupHole);
+      });
+
+      partGroups.gx12Connector.add(bodyGroup);
+      registerExplode(bodyGroup, 84);
+
+      // 2. Inner clamping hardware (lock washer + M12 hex nut, 14 mm AF) seated on inner RearPlate face (Y = 27.00)
+      const nutGroup = new THREE.Group();
+      nutGroup.position.set(gxX, 27.00, gxZ);
+
+      const washerShape = new THREE.Shape();
+      washerShape.absarc(0, 0, 7.3, 0, Math.PI * 2, false);
+      const wHole = new THREE.Path();
+      wHole.absarc(0, 0, 6.05, 0, Math.PI * 2, true);
+      washerShape.holes.push(wHole);
+      const washerGeo = new THREE.ExtrudeGeometry(washerShape, { depth: 0.6, bevelEnabled: false, curveSegments: 32 });
+      washerGeo.rotateX(Math.PI / 2); // extrudes from y=0 to y=-0.6
+      const washerMesh = new THREE.Mesh(washerGeo, metalMat);
+      nutGroup.add(washerMesh);
+
+      const nutShape = new THREE.Shape();
+      const nutR = 8.08; // 14.0 mm across flats
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const nx = Math.cos(a) * nutR;
+        const ny = Math.sin(a) * nutR;
+        if (i === 0) nutShape.moveTo(nx, ny);
+        else nutShape.lineTo(nx, ny);
+      }
+      nutShape.closePath();
+      const nHole = new THREE.Path();
+      nHole.absarc(0, 0, 5.85, 0, Math.PI * 2, true);
+      nutShape.holes.push(nHole);
+      const nutGeo = new THREE.ExtrudeGeometry(nutShape, {
+        depth: 2.1,
+        bevelEnabled: true,
+        bevelThickness: 0.2,
+        bevelSize: 0.2,
+        bevelSegments: 2,
+        curveSegments: 24,
+      });
+      nutGeo.rotateX(Math.PI / 2); // extrudes from y=+0.2 to y=-2.3
+      const nutMesh = new THREE.Mesh(nutGeo, metalMat);
+      nutMesh.position.y = -0.8;
+      nutMesh.castShadow = true;
+      nutGroup.add(nutMesh);
+
+      partGroups.gx12Connector.add(nutGroup);
+      registerExplode(nutGroup, 60);
+    }
+    createGX12Connector();
+
+    // --- Procedural Omron SS-5 Microswitches (2x, mounted inside Left & Right Shifter Bodies) ---
+    // Official Omron SS-5 datasheet dimensions: 19.8 x 6.4 x 10.2 mm body, 2x Ø2.4 mm mounting holes at 9.5 mm pitch,
+    // 2.9 mm from bottom to hole centers, pin plunger OP = 8.4 mm / FP = 8.9 mm above hole centers, 3 solder lugs (C, NO, NC).
+    // Built in exact Shifter_Body.stl local coordinates:
+    // - Flush against Shifter_Body mounting wall at X = 6.50 (body spans X = 6.50..12.90)
+    // - Mounting holes aligned to exact Shifter_Body M2 holes: (Y = 5.75, Z = -11.40) and (Y = 15.25, Z = -11.40)
+    // - Pin plunger at (X = 9.70, Y = 5.75, Z = -4.10..-2.50), 0.25 mm below Shifter_Lever actuator pad (Z = -2.25)
+    function createOmronSS5Microswitches() {
+      // High-res side label texture ("OMRON SS-5 5A 125VAC")
+      const cv = document.createElement('canvas');
+      cv.width = 512;
+      cv.height = 256;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#181a1e';
+      ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = '#d8dee6';
+      ctx.font = 'bold 42px "Segoe UI", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('OMRON', 256, 72);
+      ctx.font = 'bold 34px monospace';
+      ctx.fillText('SS-5', 256, 122);
+      ctx.font = '24px monospace';
+      ctx.fillStyle = '#adb6c2';
+      ctx.fillText('5A 125VAC  3A 250VAC', 256, 166);
+      // Terminal labels C / NC / NO along bottom edge
+      ctx.font = 'bold 24px monospace';
+      ctx.fillStyle = '#d8dee6';
+      ctx.fillText('C', 74, 232);
+      ctx.fillText('NC', 256, 232);
+      ctx.fillText('NO', 438, 232);
+      const labelTex = new THREE.CanvasTexture(cv);
+      labelTex.colorSpace = THREE.SRGBColorSpace;
+      labelTex.anisotropy = 8;
+
+      const bodyMat = new THREE.MeshStandardMaterial({
+        color: 0x181a1e,
+        roughness: 0.52,
+        metalness: 0.08,
+      });
+      const labelMat = new THREE.MeshStandardMaterial({
+        map: labelTex,
+        roughness: 0.48,
+        metalness: 0.08,
+        side: THREE.DoubleSide,
+      });
+      const plungerMat = new THREE.MeshStandardMaterial({
+        color: 0xd93829, // classic high-contrast red/ivory pin plunger for clear visibility
+        roughness: 0.35,
+        metalness: 0.04,
+      });
+      const termMat = new THREE.MeshStandardMaterial({
+        color: 0xdce2e8,
+        roughness: 0.22,
+        metalness: 0.92,
+      });
+      const holeMat = new THREE.MeshStandardMaterial({
+        color: 0x0a0b0d,
+        roughness: 0.9,
+        metalness: 0.0,
+      });
+      materials.ss5Body = bodyMat;
+      materials.ss5Plunger = plungerMat;
+      materials.ss5Term = termMat;
+
+      // Build reusable Omron SS-5 mesh group in Shifter_Body local space
+      function buildSwitchInstance() {
+        const sw = new THREE.Group();
+
+        // Main body: 6.4 (X) x 19.8 (Y) x 10.2 (Z), centered at X=9.70, Y=10.50, Z=-9.20
+        const bodyGeo = new THREE.BoxGeometry(6.4, 19.8, 10.2);
+        const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+        bodyMesh.position.set(9.70, 10.50, -9.20);
+        bodyMesh.castShadow = true;
+        bodyMesh.receiveShadow = true;
+        sw.add(bodyMesh);
+
+        // Outer side label decal on +X face (X = 12.92): local +X -> +Y (length), +Y -> +Z (up), +Z -> +X (normal)
+        const labelGeo = new THREE.PlaneGeometry(19.2, 9.6);
+        labelGeo.rotateX(Math.PI / 2);
+        labelGeo.rotateZ(Math.PI / 2);
+        const labelPlane = new THREE.Mesh(labelGeo, labelMat);
+        labelPlane.position.set(12.92, 10.50, -9.20);
+        sw.add(labelPlane);
+
+        // 2x Ø 2.4 mm mounting through-holes at exact Shifter_Body M2 centers: (Y=5.75, Z=-11.40) and (Y=15.25, Z=-11.40)
+        const holeGeo = new THREE.CylinderGeometry(1.2, 1.2, 6.46, 18);
+        holeGeo.rotateZ(Math.PI / 2); // align along X axis
+        [5.75, 15.25].forEach((hy) => {
+          const h = new THREE.Mesh(holeGeo, holeMat);
+          h.position.set(9.70, hy, -11.40);
+          sw.add(h);
+        });
+
+        // Pin plunger collar + actuator pin at Y = 5.75 (5.15 mm from COM end), protruding Z = -4.10 -> -2.50 (FP = 8.9 mm)
+        const collar = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.45, 0.5, 16), bodyMat);
+        collar.rotation.x = Math.PI / 2;
+        collar.position.set(9.70, 5.75, -3.85);
+        sw.add(collar);
+
+        const plunger = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 1.6, 16), plungerMat);
+        plunger.rotation.x = Math.PI / 2;
+        plunger.position.set(9.70, 5.75, -3.30);
+        plunger.castShadow = true;
+        sw.add(plunger);
+
+        // 3 silver solder lug terminals (C at Y=3.2, NC at Y=10.5, NO at Y=17.8) protruding -Z from Z=-14.30 to -18.30
+        const lugShape = new THREE.Shape();
+        lugShape.moveTo(-1.5, 0);
+        lugShape.lineTo(1.5, 0);
+        lugShape.lineTo(1.5, 3.2);
+        lugShape.lineTo(0.9, 4.0);
+        lugShape.lineTo(-0.9, 4.0);
+        lugShape.lineTo(-1.5, 3.2);
+        lugShape.closePath();
+        const lugHole = new THREE.Path();
+        lugHole.absarc(0, 2.2, 0.65, 0, Math.PI * 2, true);
+        lugShape.holes.push(lugHole);
+        const lugGeo = new THREE.ExtrudeGeometry(lugShape, { depth: 0.5, bevelEnabled: false, curveSegments: 12 });
+        lugGeo.translate(0, 0, -0.25);
+        // Orient lug length along -Z, width along X, thickness along Y
+        lugGeo.rotateX(-Math.PI / 2);
+
+        [3.2, 10.5, 17.8].forEach((ty) => {
+          const lug = new THREE.Mesh(lugGeo, termMat);
+          lug.position.set(9.70, ty, -14.30);
+          sw.add(lug);
+        });
+
+        return sw;
+      }
+
+      const tilt = THREE.MathUtils.degToRad(7.511);
+
+      const leftSw = buildSwitchInstance();
+      leftSw.rotation.set(-Math.PI / 2, -tilt, 0, 'YXZ');
+      leftSw.scale.x = -1;
+      leftSw.position.set(-75.818, 51.250, 16.805);
+      partGroups.microswitches.add(leftSw);
+      registerExplode(leftSw, 90);
+
+      const rightSw = buildSwitchInstance();
+      rightSw.rotation.set(-Math.PI / 2, tilt, 0, 'YXZ');
+      rightSw.position.set(75.818, 51.250, 16.805);
+      partGroups.microswitches.add(rightSw);
+      registerExplode(rightSw, 90);
+    }
+    createOmronSS5Microswitches();
+
+    // --- Procedural Magnetic Shifter Mechanics (1:1 Real Dimensions) ---
+    // 1) 4x Neodymium N52 Disc Magnets (Ø 15.0 x 5.0 mm) — 1 in Shifter_Body (Z=-9.0..-4.0) + 1 in Shifter_Lever (Z=-1.75..+3.25)
+    // 2) 4x Flanged Bearings F683ZZ (ID 3.0 x OD 7.0 x W 3.0 mm, Flange Ø 8.1 x 0.8 mm) — 2 per shifter at pivot (X=0, Z=0)
+    // 3) 4x Thin M3 Shim Washers (ID 3.1 x OD 5.0 x 0.5 mm, brass) — between M3x10 pivot screw and F683ZZ inner race
+    function createShifterMechanics() {
+      const tilt = THREE.MathUtils.degToRad(7.511);
+
+      // Helper to mirror & place a Shifter-local group on Left (-X mirrored) and Right (+X)
+      function placeOnShifter(obj, isLeft, targetGroup, explodeVal) {
+        if (isLeft) {
+          obj.rotation.set(-Math.PI / 2, -tilt, 0, 'YXZ');
+          obj.scale.x = -1;
+          obj.position.set(-75.818, 51.250, 16.805);
+        } else {
+          obj.rotation.set(-Math.PI / 2, tilt, 0, 'YXZ');
+          obj.position.set(75.818, 51.250, 16.805);
+        }
+        targetGroup.add(obj);
+        registerExplode(obj, explodeVal);
+      }
+
+      // --- 1. 4x Neodymium N52 Magnets (Ø 15.0 x 5.0 mm, chamfered bright nickel-chrome) ---
+      const magPts = [
+        new THREE.Vector2(0.0,  -2.50),
+        new THREE.Vector2(7.25, -2.50),
+        new THREE.Vector2(7.50, -2.25),
+        new THREE.Vector2(7.50,  2.25),
+        new THREE.Vector2(7.25,  2.50),
+        new THREE.Vector2(0.0,   2.50),
+      ];
+      const magGeo = new THREE.LatheGeometry(magPts, 48);
+      // Lathe axis is Y; rotateX(+PI/2) aligns cylinder axis along Z (Shifter magnet pocket axis)
+      magGeo.rotateX(Math.PI / 2);
+
+      const magMat = new THREE.MeshStandardMaterial({
+        color: 0xe6ecf2,
+        roughness: 0.14,
+        metalness: 0.96,
+      });
+      materials.n52Magnet = magMat;
+
+      [true, false].forEach((isLeft) => {
+        // Body magnet: centered at (-11.00, 10.50, -6.50), flush against Body ceiling Z=-4.00
+        const bodyMagWrap = new THREE.Group();
+        const bodyMag = new THREE.Mesh(magGeo, magMat);
+        bodyMag.position.set(-11.00, 10.50, -6.50);
+        bodyMag.castShadow = true;
+        bodyMag.receiveShadow = true;
+        bodyMagWrap.add(bodyMag);
+        placeOnShifter(bodyMagWrap, isLeft, partGroups.shifterMagnets, 78);
+
+        // Lever magnet: centered at (-11.00, 10.50, +0.75), flush in Lever pocket Z=-1.75..+3.25
+        const leverMagWrap = new THREE.Group();
+        const leverMag = new THREE.Mesh(magGeo, magMat);
+        leverMag.position.set(-11.00, 10.50, 0.75);
+        leverMag.castShadow = true;
+        leverMag.receiveShadow = true;
+        leverMagWrap.add(leverMag);
+        placeOnShifter(leverMagWrap, isLeft, partGroups.shifterMagnets, 105);
+      });
+
+      // --- 2. 4x Flanged Bearings F683ZZ (ID 3.0, OD 7.0, W 3.0, Flange Ø 8.1 x 0.8 mm) ---
+      // Local Y runs 0.0 (outer flange face) -> +3.0 (inner end).
+      const outerRacePts = [
+        new THREE.Vector2(3.15, 0.0),
+        new THREE.Vector2(3.95, 0.0),
+        new THREE.Vector2(4.05, 0.10),
+        new THREE.Vector2(4.05, 0.70),
+        new THREE.Vector2(3.95, 0.80),
+        new THREE.Vector2(3.50, 0.80),
+        new THREE.Vector2(3.50, 2.90),
+        new THREE.Vector2(3.40, 3.00),
+        new THREE.Vector2(3.15, 3.00),
+        new THREE.Vector2(3.15, 0.0),
+      ];
+      const outerRaceGeo = new THREE.LatheGeometry(outerRacePts, 36);
+
+      const innerRacePts = [
+        new THREE.Vector2(1.50, 0.0),
+        new THREE.Vector2(2.25, 0.0),
+        new THREE.Vector2(2.25, 3.00),
+        new THREE.Vector2(1.50, 3.00),
+        new THREE.Vector2(1.50, 0.0),
+      ];
+      const innerRaceGeo = new THREE.LatheGeometry(innerRacePts, 32);
+
+      // Recessed double metal shields (ZZ) spanning r = 2.25..3.15, y = 0.25..2.75
+      const shieldPts = [
+        new THREE.Vector2(2.25, 0.25),
+        new THREE.Vector2(3.15, 0.25),
+        new THREE.Vector2(3.15, 2.75),
+        new THREE.Vector2(2.25, 2.75),
+        new THREE.Vector2(2.25, 0.25),
+      ];
+      const shieldGeo = new THREE.LatheGeometry(shieldPts, 32);
+
+      const bearingRaceMat = new THREE.MeshStandardMaterial({
+        color: 0xdce2e8,
+        roughness: 0.16,
+        metalness: 0.94,
+      });
+      const bearingShieldMat = new THREE.MeshStandardMaterial({
+        color: 0x9aa3ad,
+        roughness: 0.34,
+        metalness: 0.84,
+      });
+      materials.f683Race = bearingRaceMat;
+      materials.f683Shield = bearingShieldMat;
+
+      function buildF683ZZ(yOuterFace, flipDir) {
+        const b = new THREE.Group();
+        const outer = new THREE.Mesh(outerRaceGeo, bearingRaceMat);
+        outer.castShadow = true;
+        b.add(outer);
+        const inner = new THREE.Mesh(innerRaceGeo, bearingRaceMat);
+        b.add(inner);
+        const shield = new THREE.Mesh(shieldGeo, bearingShieldMat);
+        b.add(shield);
+        b.position.set(0, yOuterFace, 0);
+        if (flipDir) b.scale.y = -1; // points from yOuterFace inward (-Y)
+        return b;
+      }
+
+      [true, false].forEach((isLeft) => {
+        const pairWrap = new THREE.Group();
+        // Bottom pivot bearing: flange at outer Y = -3.40, explodes coaxially -12 mm down pivot axis
+        const bBot = buildF683ZZ(-3.40, false);
+        pairWrap.add(bBot);
+        registerExplode(bBot, -12);
+        // Top pivot bearing: flange at outer Y = +24.40, explodes coaxially +12 mm up pivot axis
+        const bTop = buildF683ZZ(24.40, true);
+        pairWrap.add(bTop);
+        registerExplode(bTop, 12);
+        // Keep wrapper aligned with Shifter_Body in CAD Y (deltaY = 84)
+        placeOnShifter(pairWrap, isLeft, partGroups.shifterBearings, 84);
+      });
+
+      // --- 3. 4x Thin M3 Shim Washers (ID 3.1 x OD 5.0 x 0.5 mm, brass) ---
+      const washerShape = new THREE.Shape();
+      washerShape.absarc(0, 0, 2.50, 0, Math.PI * 2, false);
+      const wHole = new THREE.Path();
+      wHole.absarc(0, 0, 1.55, 0, Math.PI * 2, true);
+      washerShape.holes.push(wHole);
+      const washerGeo = new THREE.ExtrudeGeometry(washerShape, {
+        depth: 0.50,
+        bevelEnabled: false,
+        curveSegments: 28,
+      });
+      // Extrude along +Z -> rotateX(+PI/2) aligns thickness along -Y (0 -> -0.50)
+      washerGeo.rotateX(Math.PI / 2);
+
+      const brassWasherMat = new THREE.MeshStandardMaterial({
+        color: 0xd9b355,
+        roughness: 0.28,
+        metalness: 0.88,
+      });
+      materials.m3ShimWasher = brassWasherMat;
+
+      [true, false].forEach((isLeft) => {
+        const wWrap = new THREE.Group();
+        // Bottom washer: seated flush on outer face of bottom F683ZZ, explodes coaxially -20 mm down pivot axis
+        const wBot = new THREE.Mesh(washerGeo, brassWasherMat);
+        wBot.position.set(0, -3.40, 0);
+        wWrap.add(wBot);
+        registerExplode(wBot, -20);
+        // Top washer: seated flush on outer face of top F683ZZ, explodes coaxially +20 mm up pivot axis
+        const wTop = new THREE.Mesh(washerGeo, brassWasherMat);
+        wTop.position.set(0, 24.90, 0);
+        wWrap.add(wTop);
+        registerExplode(wTop, 20);
+        // Keep wrapper aligned with Shifter_Body in CAD Y (deltaY = 84)
+        placeOnShifter(wWrap, isLeft, partGroups.shifterWashers, 84);
+      });
+    }
+    createShifterMechanics();
+
+    // --- Procedural Structural Hardware: 9x M3x22 Hex Standoffs + 34x Brass Heat Inserts ---
+    function createHardwareStandoffsAndInserts() {
+      const steelMat = new THREE.MeshStandardMaterial({
+        color: 0xcfd6de,
+        roughness: 0.24,
+        metalness: 0.90,
+      });
+      const brassMat = new THREE.MeshStandardMaterial({
+        color: 0xd9a83e,
+        roughness: 0.26,
+        metalness: 0.90,
+      });
+      const boreDarkMat = new THREE.MeshStandardMaterial({
+        color: 0x1a1d22,
+        roughness: 0.85,
+        metalness: 0.15,
+      });
+      materials.standoffSteel = steelMat;
+      materials.heatInsertBrass = brassMat;
+
+      // 1. 9x Hex Standoffs M3 x 22.0 mm (5.5 mm AF -> R = 3.18 mm, Y = 5.00..27.00)
+      const hexShape = new THREE.Shape();
+      const hexR = 3.18;
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const hx = Math.cos(a) * hexR;
+        const hy = Math.sin(a) * hexR;
+        if (i === 0) hexShape.moveTo(hx, hy);
+        else hexShape.lineTo(hx, hy);
+      }
+      hexShape.closePath();
+      const hexHole = new THREE.Path();
+      hexHole.absarc(0, 0, 1.35, 0, Math.PI * 2, true);
+      hexShape.holes.push(hexHole);
+      const standoffGeo = new THREE.ExtrudeGeometry(hexShape, {
+        depth: 21.6,
+        bevelEnabled: true,
+        bevelThickness: 0.2,
+        bevelSize: 0.15,
+        bevelSegments: 1,
+        curveSegments: 16,
+      });
+      // Extrude runs along +Z (-0.2..21.8); rotateX(-PI/2) maps +Z -> +Y (so spans y = -0.2..21.8 -> shift +0.2 => 0..22.0)
+      standoffGeo.rotateX(-Math.PI / 2);
+      standoffGeo.translate(0, 0.2, 0);
+
+      const standoffCoords = [
+        // 7x inside Enclosure hex pockets
+        [-78.00,  60.50], [-69.77,  26.48], [-32.00, -61.50],
+        [  0.00,  43.50], [ 32.00, -61.50], [ 69.77,  26.48], [ 78.00,  60.50],
+        // 2x free-standing between FrontPlate and RearPlate
+        [-57.75, -10.87], [ 57.75, -10.87],
+      ];
+      standoffCoords.forEach(([x, z]) => {
+        const m = new THREE.Mesh(standoffGeo, steelMat);
+        m.position.set(x, 5.00, z);
+        m.castShadow = true;
+        m.receiveShadow = true;
+        partGroups.standoffsM3.add(m);
+        registerExplode(m, 56);
+      });
+
+      // Helper: realistic knurled brass Heat-Set Insert geometry (axis along +Y, spans y = 0..length)
+      function buildHeatInsertGeo(od, id, length) {
+        const rOut = od / 2;
+        const rMid = rOut * 0.86;
+        const rLead = rOut * 0.80;
+        const rIn = id / 2;
+        const pts = [
+          new THREE.Vector2(rIn,   0.0),
+          new THREE.Vector2(rOut,  0.0),
+          new THREE.Vector2(rOut,  length * 0.36),
+          new THREE.Vector2(rMid,  length * 0.42),
+          new THREE.Vector2(rMid,  length * 0.54),
+          new THREE.Vector2(rOut,  length * 0.60),
+          new THREE.Vector2(rOut,  length * 0.84),
+          new THREE.Vector2(rLead, length * 0.90),
+          new THREE.Vector2(rLead, length),
+          new THREE.Vector2(rIn,   length),
+          new THREE.Vector2(rIn,   0.0),
+        ];
+        return new THREE.LatheGeometry(pts, 28);
+      }
+
+      const hiM3LGeo  = buildHeatInsertGeo(4.2, 2.5, 6.0); // M3 x 4.2 OD x 6.0 mm
+      const hiM3SGeo  = buildHeatInsertGeo(4.2, 2.5, 4.0); // M3 x 4.2 OD x 4.0 mm
+      const hiM25Geo  = buildHeatInsertGeo(4.0, 2.1, 6.0); // M2.5 x 4.0 OD x 6.0 mm
+      const hiM4Geo   = buildHeatInsertGeo(6.0, 3.3, 6.0); // M4 x 6.0 OD x 6.0 mm
+
+      // 2. 14x Heat Inserts M3 x 6 mm (6x Enclosure + 8x Shifter Body)
+      // 6x in Enclosure (Y = 5.00 -> 11.00, facing FrontPlate)
+      const encInsertCoords = [
+        [-128.45,  58.72], [ 128.45,  58.72],
+        [ -65.69, -61.98], [  65.69, -61.98],
+        [ -84.00, -76.82], [  84.00, -76.82],
+      ];
+      encInsertCoords.forEach(([x, z]) => {
+        const m = new THREE.Mesh(hiM3LGeo, brassMat);
+        m.position.set(x, 5.00, z);
+        m.castShadow = true;
+        partGroups.heatInsertsM3L.add(m);
+        registerExplode(m, 34);
+      });
+
+      // 8x in Left & Right Shifter Bodies (Y = 31.00 -> 37.00, facing RearPlate)
+      const shifterBodyInsertCoords = [
+        [-71.59,  15.35], [-69.37,  -1.51], [-57.71,  17.17], [-55.49,   0.32],
+        [ 71.59,  15.35], [ 69.37,  -1.51], [ 57.71,  17.17], [ 55.49,   0.32],
+      ];
+      shifterBodyInsertCoords.forEach(([x, z]) => {
+        const m = new THREE.Mesh(hiM3LGeo, brassMat);
+        m.position.set(x, 31.00, z);
+        m.castShadow = true;
+        partGroups.heatInsertsM3L.add(m);
+        registerExplode(m, 79);
+      });
+
+      // 3. 12x Heat Inserts M3 x 4 mm in Left & Right Shifter Levers (8x paddle + 4x pivot)
+      const tilt = THREE.MathUtils.degToRad(7.511);
+      function placeInShifterLocal(obj, isLeft, targetGroup, explodeVal) {
+        if (isLeft) {
+          obj.rotation.set(-Math.PI / 2, -tilt, 0, 'YXZ');
+          obj.scale.x = -1;
+          obj.position.set(-75.818, 51.250, 16.805);
+        } else {
+          obj.rotation.set(-Math.PI / 2, tilt, 0, 'YXZ');
+          obj.position.set(75.818, 51.250, 16.805);
+        }
+        targetGroup.add(obj);
+        registerExplode(obj, explodeVal);
+      }
+
+      // Paddle inserts (4x per lever, axis along -Z from Z = +2.25 down to -1.75)
+      const hiM3SPaddleGeo = hiM3SGeo.clone();
+      hiM3SPaddleGeo.rotateX(-Math.PI / 2); // maps +Y -> -Z
+      const paddleHoleLocal = [[6.60, 5.50], [6.60, 15.50], [14.35, 5.50], [14.35, 15.50]];
+
+      [true, false].forEach((isLeft) => {
+        const padWrap = new THREE.Group();
+        paddleHoleLocal.forEach(([lx, ly]) => {
+          const m = new THREE.Mesh(hiM3SPaddleGeo, brassMat);
+          m.position.set(lx, ly, 2.25);
+          m.castShadow = true;
+          padWrap.add(m);
+        });
+        placeInShifterLocal(padWrap, isLeft, partGroups.heatInsertsM3S, 105);
+
+        // Pivot inserts (2x per lever at X=0, Z=0: Y = 0.0..4.0 and Y = 21.0..17.0)
+        const pivWrap = new THREE.Group();
+        const pivBot = new THREE.Mesh(hiM3SGeo, brassMat);
+        pivBot.position.set(0, 0.0, 0);
+        pivWrap.add(pivBot);
+        registerExplode(pivBot, -6);
+
+        const pivTop = new THREE.Mesh(hiM3SGeo, brassMat);
+        pivTop.position.set(0, 21.0, 0);
+        pivTop.scale.y = -1;
+        pivWrap.add(pivTop);
+        registerExplode(pivTop, 6);
+
+        placeInShifterLocal(pivWrap, isLeft, partGroups.heatInsertsM3S, 98);
+      });
+
+      // 4. 4x Heat Inserts M2.5 x 6 mm in Front Corners (CornerFL / CornerFR, Y = 0.00 -> -6.00)
+      const hiM25FrontGeo = hiM25Geo.clone();
+      hiM25FrontGeo.rotateX(Math.PI); // points into front Corner (-Y) keeping outward normals
+      [[-117.14, -75.50], [-107.69, -89.00], [117.14, -75.50], [107.69, -89.00]].forEach(([x, z]) => {
+        const m = new THREE.Mesh(hiM25FrontGeo, brassMat);
+        m.position.set(x, 0.00, z);
+        m.castShadow = true;
+        partGroups.heatInsertsM25.add(m);
+        registerExplode(m, -16);
+      });
+
+      // 5. 4x Heat Inserts M4 x 6 mm in Front Grips (GripFL / GripFR, Y = 0.00 -> -6.00)
+      const hiM4FrontGeo = hiM4Geo.clone();
+      hiM4FrontGeo.rotateX(Math.PI); // points into front Grip (-Y) keeping outward normals
+      [[-134.92, 23.00], [-130.44, -47.00], [134.92, 23.00], [130.44, -47.00]].forEach(([x, z]) => {
+        const m = new THREE.Mesh(hiM4FrontGeo, brassMat);
+        m.position.set(x, 0.00, z);
+        m.castShadow = true;
+        partGroups.heatInsertsM4.add(m);
+        registerExplode(m, -16);
+      });
+    }
+    createHardwareStandoffsAndInserts();
+
+    // --- Procedural Black-Oxide Allen Screws (66x total, 100% standard easy-to-find metric sizes) ---
+    // ISO 7380 Button Head, DIN 7991 Countersunk, DIN 912 Socket Cap Head, DIN 916 Set/Grub Screw.
+    // All lengths verified 1:1 against real STL seats (M4x20 & M2.5x20 replace rare 22mm sizes!).
+    function createAllScrews() {
+      const screwMat = new THREE.MeshStandardMaterial({
+        color: 0x262a30,
+        roughness: 0.34,
+        metalness: 0.86,
+      });
+      const socketDarkMat = new THREE.MeshStandardMaterial({
+        color: 0x0d0f12,
+        roughness: 0.85,
+        metalness: 0.2,
+      });
+      materials.allenScrew = screwMat;
+
+      // Helper: build screw LatheGeometry where y=0 is the seating plane and shaft extends along +Y (0..length),
+      // while head sits on -Y (or flush for countersunk: y=0 is top of countersunk head, shaft goes 0..length).
+      function buildScrewGeo(type, d, length) {
+        const r = d / 2;
+        const pts = [];
+        if (type === 'button') {
+          // ISO 7380 Button Head: headDia ~ 1.9*d, headH ~ 0.55*d on y = -headH..0
+          const rH = d * 0.95;
+          const hH = d * 0.55;
+          const rHex = d * 0.38;
+          pts.push(new THREE.Vector2(0.0, -hH + hH * 0.45));
+          pts.push(new THREE.Vector2(rHex, -hH + hH * 0.45));
+          pts.push(new THREE.Vector2(rHex, -hH));
+          // Domed profile from (rHex, -hH) to (rH, 0)
+          for (let i = 1; i <= 6; i++) {
+            const t = i / 6;
+            const ang = (Math.PI / 2) * t;
+            pts.push(new THREE.Vector2(rHex + (rH - rHex) * Math.sin(ang), -hH * Math.cos(ang)));
+          }
+          pts.push(new THREE.Vector2(rH, 0.0));
+          pts.push(new THREE.Vector2(r, 0.0));
+        } else if (type === 'countersunk') {
+          // DIN 7991 Countersunk: top flush at y=0 (headDia ~ 2.0*d), tapers at 45° down to shaft r at y = rH - r
+          const rH = d * 1.0;
+          const rHex = d * 0.38;
+          const taperH = rH - r;
+          pts.push(new THREE.Vector2(0.0, taperH * 0.55));
+          pts.push(new THREE.Vector2(rHex, taperH * 0.55));
+          pts.push(new THREE.Vector2(rHex, 0.0));
+          pts.push(new THREE.Vector2(rH, 0.0));
+          pts.push(new THREE.Vector2(r, taperH));
+        } else if (type === 'cap') {
+          // DIN 912 Socket Cap Head: headDia ~ 1.65*d, headH = d on y = -d..0
+          const rH = d * 0.82;
+          const hH = d * 0.95;
+          const rHex = d * 0.44;
+          pts.push(new THREE.Vector2(0.0, -hH * 0.35));
+          pts.push(new THREE.Vector2(rHex, -hH * 0.35));
+          pts.push(new THREE.Vector2(rHex, -hH));
+          pts.push(new THREE.Vector2(rH - 0.15, -hH));
+          pts.push(new THREE.Vector2(rH, -hH + 0.15));
+          pts.push(new THREE.Vector2(rH, 0.0));
+          pts.push(new THREE.Vector2(r, 0.0));
+        } else {
+          // DIN 916 Grub / Set Screw: headless cylinder y = 0..length with hex socket at y = 0
+          const rHex = d * 0.32;
+          pts.push(new THREE.Vector2(0.0, length * 0.35));
+          pts.push(new THREE.Vector2(rHex, length * 0.35));
+          pts.push(new THREE.Vector2(rHex, 0.0));
+          pts.push(new THREE.Vector2(r, 0.0));
+        }
+        // Shaft down to y = length with chamfered tip
+        pts.push(new THREE.Vector2(r, length - 0.3));
+        pts.push(new THREE.Vector2(r * 0.72, length));
+        pts.push(new THREE.Vector2(0.0, length));
+        return new THREE.LatheGeometry(pts, 20);
+      }
+
+      const geoM3x8Btn   = buildScrewGeo('button',      3.0,  8.0);
+      const geoM3x10Csk  = buildScrewGeo('countersunk', 3.0, 10.0);
+      const geoM3x10Btn  = buildScrewGeo('button',      3.0, 10.0);
+      const geoM3x16Csk  = buildScrewGeo('countersunk', 3.0, 16.0);
+      const geoM2x10Cap  = buildScrewGeo('cap',         2.0, 10.0);
+      const geoM2x6Cap   = buildScrewGeo('cap',         2.0,  6.0);
+      const geoM25x20Cap = buildScrewGeo('cap',         2.5, 20.0);
+      const geoM4x20Cap  = buildScrewGeo('cap',         4.0, 20.0);
+      const geoM5x12Btn  = buildScrewGeo('button',      5.0, 12.0);
+      const geoM3x4Grub  = buildScrewGeo('grub',        3.0,  4.0);
+
+      // Helper to add a CAD-Y-aligned screw (dirY = +1 points toward +Y back, -1 points toward -Y front)
+      function addYScrew(geo, x, y, z, dirY, targetGroup, explodeVal) {
+        const m = new THREE.Mesh(geo, screwMat);
+        m.position.set(x, y, z);
+        if (dirY < 0) m.rotation.x = Math.PI;
+        m.castShadow = true;
+        targetGroup.add(m);
+        registerExplode(m, explodeVal);
+      }
+
+      const tilt = THREE.MathUtils.degToRad(7.511);
+      function placeInShifterLocal(obj, isLeft, targetGroup, explodeVal) {
+        if (isLeft) {
+          obj.rotation.set(-Math.PI / 2, -tilt, 0, 'YXZ');
+          obj.scale.x = -1;
+          obj.position.set(-75.818, 51.250, 16.805);
+        } else {
+          obj.rotation.set(-Math.PI / 2, tilt, 0, 'YXZ');
+          obj.position.set(75.818, 51.250, 16.805);
+        }
+        targetGroup.add(obj);
+        registerExplode(obj, explodeVal);
+      }
+
+      // === 1. M3 x 8 mm Button Head (18x) ===
+      // 1a) 2x on FrontPlate recessed face (Y=1.0 -> +Y) fastening the 2 free-standing standoffs
+      [[-57.75, -10.87], [57.75, -10.87]].forEach(([x, z]) => {
+        addYScrew(geoM3x8Btn, x, 1.0, z, +1, partGroups.screwsM3, -10);
+      });
+      // 1b) 8x from inside RearPlate (Y=27.0 -> +Y) into the 2 Shifter Bodies
+      [
+        [-71.59,  15.35], [-69.37,  -1.51], [-57.71,  17.17], [-55.49,   0.32],
+        [ 71.59,  15.35], [ 69.37,  -1.51], [ 57.71,  17.17], [ 55.49,   0.32],
+      ].forEach(([x, z]) => {
+        addYScrew(geoM3x8Btn, x, 27.0, z, +1, partGroups.screwsM3, 64);
+      });
+      // 1c) 8x on Paddles (4x per paddle, entering from outer paddle face Z=+7.25 -> -Z into Lever heat inserts)
+      const paddleHoleLocal = [[6.60, 5.50], [6.60, 15.50], [14.35, 5.50], [14.35, 15.50]];
+      const geoM3x8Paddle = geoM3x8Btn.clone();
+      geoM3x8Paddle.rotateX(-Math.PI / 2); // +Y -> -Z (into lever)
+      [true, false].forEach((isLeft) => {
+        const w = new THREE.Group();
+        paddleHoleLocal.forEach(([lx, ly]) => {
+          const m = new THREE.Mesh(geoM3x8Paddle, screwMat);
+          m.position.set(lx, ly, 7.25); // outer face of 4 mm paddle (Z = 3.25..7.25)
+          m.castShadow = true;
+          w.add(m);
+        });
+        placeInShifterLocal(w, isLeft, partGroups.screwsM3, 126);
+      });
+
+      // === 2. M3 x 10 mm Countersunk (16x) ===
+      // 2a) 9x on outer RearPlate (Y=31.0 -> -Y) into all 9 M3x22 standoffs
+      [
+        [-78.00,  60.50], [-69.77,  26.48], [-32.00, -61.50],
+        [  0.00,  43.50], [ 32.00, -61.50], [ 69.77,  26.48], [ 78.00,  60.50],
+        [-57.75, -10.87], [ 57.75, -10.87],
+      ].forEach(([x, z]) => {
+        addYScrew(geoM3x10Csk, x, 31.0, z, -1, partGroups.screwsM3, 82);
+      });
+      // 2b) 7x on outer FrontPlate (Y=0.0 -> +Y): 5x standoffs + 2x lower Enclosure inserts
+      [
+        [-78.00,  60.50], [ 78.00,  60.50], [  0.00,  43.50],
+        [-32.00, -61.50], [ 32.00, -61.50],
+        [-84.00, -76.82], [ 84.00, -76.82],
+      ].forEach(([x, z]) => {
+        addYScrew(geoM3x10Csk, x, 0.0, z, +1, partGroups.screwsM3, -12);
+      });
+
+      // === 3. M3 x 10 mm Button Head (4x — Shifter Pivot Screws, coaxial explode ±28 mm) ===
+      [true, false].forEach((isLeft) => {
+        const w = new THREE.Group();
+        const sBot = new THREE.Mesh(geoM3x10Btn, screwMat);
+        sBot.position.set(0, -3.90, 0); // seats against bottom M3 shim washer (-3.90 -> +6.10)
+        w.add(sBot);
+        registerExplode(sBot, -28);
+
+        const sTop = new THREE.Mesh(geoM3x10Btn, screwMat);
+        sTop.position.set(0, 24.90, 0); // seats against top M3 shim washer (+24.90 -> +14.90)
+        sTop.rotation.x = Math.PI;
+        w.add(sTop);
+        registerExplode(sTop, 28);
+
+        placeInShifterLocal(w, isLeft, partGroups.screwsM3, 84);
+      });
+
+      // === 4. M3 x 16 mm Countersunk (6x — SurroundL/R + FrontStepL/R -> FrontPlate -> Enclosure/Standoff) ===
+      [
+        [-128.45,  58.72], [-69.77,  26.48], [-65.69, -61.98],
+        [ 128.45,  58.72], [ 69.77,  26.48], [ 65.69, -61.98],
+      ].forEach(([x, z]) => {
+        addYScrew(geoM3x16Csk, x, -4.50, z, +1, partGroups.screwsM3, -48);
+      });
+
+      // === 5. M2 x 10 mm Socket Cap Head (4x — 2x per Omron SS-5 microswitch) ===
+      const geoM2x10Sw = geoM2x10Cap.clone();
+      geoM2x10Sw.rotateZ(Math.PI / 2); // maps +Y -> -X (from X=12.90 into Shifter_Body wall)
+      [true, false].forEach((isLeft) => {
+        const w = new THREE.Group();
+        [5.75, 15.25].forEach((hy) => {
+          const m = new THREE.Mesh(geoM2x10Sw, screwMat);
+          m.position.set(12.90, hy, -11.40);
+          w.add(m);
+        });
+        placeInShifterLocal(w, isLeft, partGroups.screwsM2, 95);
+      });
+
+      // === 6. M2 x 6 mm Socket Cap Head (4x — Raspberry Pi Pico on Pico_Cradle standoffs) ===
+      [-23.5, 23.5].forEach((px) => {
+        [-5.7, 5.7].forEach((pz) => {
+          // Seated on top of 1.0 mm Pi Pico PCB (Y = 11.50 -> -Y into cradle standoff)
+          addYScrew(geoM2x6Cap, px, 11.50, -15.0 + pz, -1, partGroups.screwsM2, 34);
+        });
+      });
+
+      // === 7. M2.5 x 20 mm Socket Cap Head (4x — Rear Corners -> FrontPlate -> Front Corner M2.5 inserts) ===
+      [[-117.14, -75.50], [-107.69, -89.00], [117.14, -75.50], [107.69, -89.00]].forEach(([x, z]) => {
+        // Seated on CornerBL/BR internal counterbore floor at Y = 16.0 -> -Y into Y = -4.0
+        addYScrew(geoM25x20Cap, x, 16.0, z, -1, partGroups.screwsGrips, 38);
+      });
+
+      // === 8. M4 x 20 mm Socket Cap Head (4x — Rear Grips -> FrontPlate -> Front Grip M4 inserts) ===
+      [[-134.92, 23.00], [-130.44, -47.00], [134.92, 23.00], [130.44, -47.00]].forEach(([x, z]) => {
+        // Seated on GripBL/BR internal counterbore floor at Y = 16.0 -> -Y into Y = -4.0
+        addYScrew(geoM4x20Cap, x, 16.0, z, -1, partGroups.screwsGrips, 38);
+      });
+
+      // === 9. M5 x 12 mm Button Head (3x — 70 mm Quick Release / Hub pattern on RearPlate) ===
+      [[0.00, 31.50], [-30.31, -21.00], [30.31, -21.00]].forEach(([x, z]) => {
+        // Entering from inner RearPlate face (Y = 27.0 -> +Y through 4 mm plate into QR hub)
+        addYScrew(geoM5x12Btn, x, 27.0, z, +1, partGroups.screwsQRKnob, 62);
+      });
+
+      // === 10. M3 x 4 mm Grub / Set Screws (3x — Rotary Knobs clamping EC11 D-shaft flat at +Z) ===
+      const geoM3x4Radial = geoM3x4Grub.clone();
+      geoM3x4Radial.rotateX(-Math.PI / 2); // maps +Y -> -Z (pointing radially inward from +Z onto D-shaft flat!)
+      [[-33.0, 19.0], [33.0, 19.0], [0.0, -52.0]].forEach(([x, z]) => {
+        const m = new THREE.Mesh(geoM3x4Radial, screwMat);
+        // Knob sits at Y = -1.0; grub hole is at Z_stl = 6.0 -> CAD Y = -7.0, radial from z+5.5 inward to z+1.5
+        m.position.set(x, -7.0, z + 5.5);
+        partGroups.screwsQRKnob.add(m);
+        registerExplode(m, -52);
+      });
+    }
+    createAllScrews();
+
     // --- Load all STLs in parallel ---
     async function initModels() {
       const mainPromises = stlSpecs.map(async (spec) => {
@@ -1186,11 +2397,13 @@
 
       const instPromises = Promise.all(instanceFiles.map(loadSTL)).then(([rotGeo, paddleGeo, shifterBodyGeo, shifterLeverGeo]) => {
         // 3 Rotary Knobs (in STL: Z is height [0..15], so rotate X by +90° to point towards -Y front)
+        // Seated at Y = -1.0 (1.0 mm gap to FrontPlate for EC11 0.4 mm push-switch travel;
+        // bottom Ø12.4 x 2.0 mm recess completely hides the M7 hex nut at Y = 0..-2.0)
         if (rotGeo) {
           const rotPositions = [
-            [-33.0, -0.5,  19.0],
-            [ 33.0, -0.5,  19.0],
-            [  0.0, -0.5, -52.0],
+            [-33.0, -1.0,  19.0],
+            [ 33.0, -1.0,  19.0],
+            [  0.0, -1.0, -52.0],
           ];
           rotPositions.forEach(([x, y, z]) => {
             const m = new THREE.Mesh(rotGeo, materials.knob);
@@ -1378,6 +2591,7 @@
         cb.checked = true;
         if (partGroups[cb.dataset.group]) partGroups[cb.dataset.group].visible = true;
       });
+      categorySyncFns.forEach(fn => fn());
     });
 
     document.getElementById('btn-none-parts').addEventListener('click', () => {
@@ -1385,6 +2599,7 @@
         cb.checked = false;
         if (partGroups[cb.dataset.group]) partGroups[cb.dataset.group].visible = false;
       });
+      categorySyncFns.forEach(fn => fn());
     });
 
     // Resize handling

@@ -110,8 +110,9 @@
 | [ ] | **M3 × 10 mm** | Abaulada Allen (*Button Head*) | **4** | 8 | 2x por shifter — pivô dos rolamentos `F683zz` |
 | [ ] | **M3 × 16 mm** | Chata/Escareada Allen (*Countersunk*) | **6** | 10 | 3x cada lado — fixação dos `Surrounds` + `FrontSteps` no `Front Plate` |
 | [ ] | **M2 × 10 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 10 | 2x por shifter — fixação dos microswitches `Omron SS-5` |
-| [ ] | **M2.5 × 22 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 8 | 2x cada lado — fixação dos `Corners` no `Front Plate` |
-| [ ] | **M4 × 22 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 8 | 2x cada lado — fixação dos `Grips` no `Front Plate` |
+| [ ] | **M2 × 6 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 10 | Fixação da Raspberry Pi Pico nas 4 torrezinhas do `Pico_Cradle.stl` |
+| [ ] | **M2.5 × 20 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 8 | 2x cada lado — fixação dos `Corners` no `Front Plate` *(medida padrão comercial; engata 4 mm no inserto)* |
+| [ ] | **M4 × 20 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 8 | 2x cada lado — fixação dos `Grips` no `Front Plate` *(medida padrão comercial; engata 4 mm no inserto)* |
 | [ ] | **M5 × 12 mm** | Abaulada Allen (*Button Head*) | **3** | 6 | Fixação do Hub / Quick Release 70 mm na `Rear Plate` *(usar 6 se seu QR usar 6 furos)* |
 | [ ] | **M3 × 4 mm** | Sem cabeça (*Grub / Set Screw*) | **3** | 6 | Fixação dos 3 `Rotary Knobs` nos encoders EC11 |
 
