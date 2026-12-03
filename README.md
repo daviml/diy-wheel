@@ -11,7 +11,7 @@ Repositório com todos os arquivos de fabricação, eletrônica, firmware, manua
   - `AMR_RearPlate.step` (espessura: **4 mm**)
   - *(Também incluídos em `.stl` na mesma pasta caso a oficina prefira, além dos `.step` opcionais de `FrontStep`, `Paddle` e Knobs CNC)*
 - **Demais peças estruturais, grips, surrounds, cantos, knobs e shifters**: **impressão 3D em plástico rígido preto** (`manufacturing/impressao-3d/`)
-  - **Volante (`Wheel/`)**: `Enclosure` (FDM-MJF ou SLA), `Grips` (No Suede / Yes Suede — FDM, MJF, SLA), `Corners`, `Lightguards`, `SurroundL/R`, `FrontStepL/R`, `AMR Cap Sprue`, `Rotary Knob`, `Funky Knob`, `Thumb Knob`, `AMR Paddle`
+  - **Volante (`Wheel/`)**: `Enclosure` (FDM-MJF ou SLA), `Grips` (No Suede / Yes Suede — FDM, MJF, SLA), `Corners`, `Lightguards`, `SurroundL/R`, `FrontStepL/R`, `AMR Cap Sprue`, `Rotary Knob`, `Funky Knob`, `AMR Paddle`
   - **Shifter Magnético (`Shifter/`)**: `Body.stl` e `Lever.stl` (2 unidades de cada — esquerda e direita)
 
 ## Estrutura do Repositório

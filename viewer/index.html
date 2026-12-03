@@ -583,10 +583,9 @@
       { id: 'cornerBL',    label: 'Canto Esq. Traseiro' },
       { id: 'cornerFR',    label: 'Canto Dir. Frontal' },
       { id: 'cornerBR',    label: 'Canto Dir. Traseiro' },
-      { id: 'buttons',     label: 'Botões & Etiquetas' },
+      { id: 'buttons',     label: 'Botões' },
       { id: 'rotaryKnobs', label: 'Knobs Rotativos (3x)' },
       { id: 'funkyKnobs',  label: 'Funky Switches (2x)' },
-      { id: 'thumbKnobs',  label: 'Thumb Encoders (2x)' },
       { id: 'shifterBodyL',  label: 'Shifter Corpo Esq.' },
       { id: 'shifterLeverL', label: 'Shifter Alavanca Esq.' },
       { id: 'paddleL',       label: 'Borboleta Esquerda' },
@@ -657,7 +656,6 @@
     const instanceFiles = [
       'Rotary Knob.stl',
       'Funky Knob.stl',
-      'Thumb Knob.stl',
       'AMR Paddle.stl',
       'Shifter_Body.stl',
       'Shifter_Lever.stl',
@@ -679,7 +677,7 @@
     function loadSTL(filename) {
       return new Promise((resolve, reject) => {
         loader.load(
-          `./models/${encodeURIComponent(filename)}`,
+          `./models/${encodeURIComponent(filename)}?v=${Date.now()}`,
           (geo) => {
             geo.computeVertexNormals();
             updateProgress(filename);
@@ -695,10 +693,10 @@
       });
     }
 
-    // --- Decals & LEDs (matching amr_1.webp) ---
+    // --- Buttons & LEDs ---
     const ledMaterials = [];
 
-    function createButtonCap(label, x, z, ledColor = 0xffffff) {
+    function createButtonCap(x, z, ledColor = 0xffffff) {
       const group = new THREE.Group();
       group.position.set(x, -7.8, z);
 
@@ -725,122 +723,24 @@
       cap.position.y = 0.8;
       group.add(cap);
 
-      // Decal label disc on top of button
-      const c = document.createElement('canvas');
-      c.width = 128;
-      c.height = 128;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#14171c';
-      ctx.beginPath();
-      ctx.arc(64, 64, 62, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#f2f5f9';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = label.length > 4 ? 'bold 26px sans-serif' : 'bold 31px sans-serif';
-      ctx.fillText(label, 64, 66);
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      const topGeo = new THREE.CircleGeometry(4.8, 32);
-      const topMat = new THREE.MeshBasicMaterial({ map: tex });
-      const topMesh = new THREE.Mesh(topGeo, topMat);
-      topMesh.rotation.x = Math.PI / 2;
-      topMesh.position.y = -0.85;
-      group.add(topMesh);
-
       partGroups.buttons.add(group);
       registerExplode(group, -44);
     }
 
-    function createRotaryArc(label, x, z, colorHex) {
-      const group = new THREE.Group();
-      group.position.set(x, -0.5, z);
-
-      const c = document.createElement('canvas');
-      c.width = 256;
-      c.height = 256;
-      const ctx = c.getContext('2d');
-      ctx.clearRect(0, 0, 256, 256);
-
-      // Draw glowing curved pill arc on top
-      ctx.beginPath();
-      ctx.arc(128, 128, 100, -Math.PI * 0.74, -Math.PI * 0.26);
-      ctx.strokeStyle = colorHex;
-      ctx.lineWidth = 28;
-      ctx.lineCap = 'round';
-      ctx.stroke();
-
-      // Label text along top
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 22px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, 128, 28);
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      const mat = new THREE.MeshBasicMaterial({
-        map: tex,
-        transparent: true,
-        side: THREE.DoubleSide,
-      });
-      ledMaterials.push(mat);
-
-      const plane = new THREE.Mesh(new THREE.PlaneGeometry(46, 46), mat);
-      plane.rotation.x = Math.PI / 2;
-      group.add(plane);
-
-      partGroups.buttons.add(group);
-      registerExplode(group, -4);
-    }
-
-    function createRectBadge(label, x, z) {
-      const c = document.createElement('canvas');
-      c.width = 160;
-      c.height = 64;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#20242b';
-      ctx.fillRect(0, 0, 160, 64);
-      ctx.fillStyle = '#d8dee9';
-      ctx.font = 'bold 30px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, 80, 34);
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      const mat = new THREE.MeshBasicMaterial({ map: tex });
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(16, 6.4), mat);
-      mesh.rotation.x = Math.PI / 2;
-      mesh.position.set(x, -8.2, z);
-      partGroups.buttons.add(mesh);
-      registerExplode(mesh, -34);
-    }
-
-    createRectBadge('ERS',  -68.6, -6.2);
-    createRectBadge('BIAS',  68.6, -6.2);
-
     // Build all 10 pushbuttons at exact STL hole coordinates
     const buttons = [
-      { label: 'DELTA', x: -113.79, z: 56.62 },
-      { label: 'RAD',   x: -96.47,  z: 46.62 },
-      { label: 'DASH',  x: -79.15,  z: 36.62 },
-      { label: 'NEXT',  x: -70.82,  z: 11.47 },
-      { label: 'FCY',   x: -63.43,  z: -44.69 },
-      { label: 'PIT',   x: 113.79,  z: 56.62 },
-      { label: 'PAGE',  x: 96.47,   z: 46.62 },
-      { label: 'MUTE',  x: 79.15,   z: 36.62 },
-      { label: 'FLASH', x: 70.82,   z: 11.47 },
-      { label: 'BEAM',  x: 63.43,   z: -44.69 },
+      { x: -113.79, z: 56.62 },
+      { x: -96.47,  z: 46.62 },
+      { x: -79.15,  z: 36.62 },
+      { x: -70.82,  z: 11.47 },
+      { x: -63.43,  z: -44.69 },
+      { x: 113.79,  z: 56.62 },
+      { x: 96.47,   z: 46.62 },
+      { x: 79.15,   z: 36.62 },
+      { x: 70.82,   z: 11.47 },
+      { x: 63.43,   z: -44.69 },
     ];
-    buttons.forEach(b => createButtonCap(b.label, b.x, b.z));
-
-    // Build the 3 rotary LED arcs at exact FrontPlate hole centers
-    createRotaryArc('MODE', -33.0,  19.0, '#ff2d3b');
-    createRotaryArc('TC-R',  33.0,  19.0, '#00c853');
-    createRotaryArc('MAP',    0.0, -52.0, '#2b59ff');
+    buttons.forEach(b => createButtonCap(b.x, b.z));
 
     // --- Load all STLs in parallel ---
     async function initModels() {
@@ -855,7 +755,7 @@
         registerExplode(mesh, spec.explode);
       });
 
-      const instPromises = Promise.all(instanceFiles.map(loadSTL)).then(([rotGeo, funkyGeo, thumbGeo, paddleGeo, shifterBodyGeo, shifterLeverGeo]) => {
+      const instPromises = Promise.all(instanceFiles.map(loadSTL)).then(([rotGeo, funkyGeo, paddleGeo, shifterBodyGeo, shifterLeverGeo]) => {
         // 3 Rotary Knobs (in STL: Z is height [0..15], so rotate X by +90° to point towards -Y front)
         if (rotGeo) {
           const rotPositions = [
@@ -884,21 +784,6 @@
             partGroups.funkyKnobs.add(m);
             registerExplode(m, -52);
           });
-        }
-
-        // 2 Thumb Encoder Knobs (sticking horizontally into the grip cutouts)
-        if (thumbGeo) {
-          const leftThumb = new THREE.Mesh(thumbGeo, materials.knob);
-          leftThumb.rotation.y = -Math.PI / 2;
-          leftThumb.position.set(-80.0, 11.0, -10.0);
-          partGroups.thumbKnobs.add(leftThumb);
-          registerExplode(leftThumb, -20);
-
-          const rightThumb = new THREE.Mesh(thumbGeo, materials.knob);
-          rightThumb.rotation.y = Math.PI / 2;
-          rightThumb.position.set(80.0, 11.0, -10.0);
-          partGroups.thumbKnobs.add(rightThumb);
-          registerExplode(rightThumb, -20);
         }
 
         // 2 Magnetic Shifter Assemblies (Body + Lever + Paddle) mounted on RearPlate (Y=31)
@@ -935,13 +820,14 @@
         }
 
         if (paddleGeo) {
-          const leftPaddle = new THREE.Mesh(paddleGeo, materials.paddle);
+          computePlanarUVs(paddleGeo);
+          const leftPaddle = new THREE.Mesh(paddleGeo, materials.aluminum);
           leftPaddle.scale.x = -1;
           leftPaddle.position.set(-96, 48, 2);
           partGroups.paddleL.add(leftPaddle);
           registerExplode(leftPaddle, 108);
 
-          const rightPaddle = new THREE.Mesh(paddleGeo, materials.paddle);
+          const rightPaddle = new THREE.Mesh(paddleGeo, materials.aluminum);
           rightPaddle.position.set(96, 48, 2);
           partGroups.paddleR.add(rightPaddle);
           registerExplode(rightPaddle, 108);
@@ -1003,9 +889,9 @@
       wheelSteerGroup.rotation.z = THREE.MathUtils.degToRad(-deg);
     });
 
-    // Plate material switcher (FrontPlate & RearPlate)
+    // Plate material switcher (FrontPlate, RearPlate & Paddles)
     function setPlateMaterial(matKey, btnId) {
-      ['frontplate', 'rearplate'].forEach(groupId => {
+      ['frontplate', 'rearplate', 'paddleL', 'paddleR'].forEach(groupId => {
         partGroups[groupId].traverse(child => {
           if (child.isMesh) child.material = materials[matKey];
         });

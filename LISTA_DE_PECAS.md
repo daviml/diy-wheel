@@ -1,0 +1,142 @@
+# Lista Completa de Peças e Materiais (BOM) — Volante AMR GT3 DIY Econômico
+
+> **Uso deste documento:** Checklist completo de compras e orçamentos (Alumínio, Impressão 3D, Eletrônica, Shifters, Parafusos, Insertos e Consumíveis).
+> Para as alterações planejadas no CAD e o manual de montagem passo a passo, consulte [PLANO_CUSTOMIZACAO.md](PLANO_CUSTOMIZACAO.md).
+
+### Resumo das Decisões Fechadas
+- **Alumínio:** `Front Plate` (5 mm), `Rear Plate` (4 mm) e `2x Paddles` (4 mm — apenas as abas) — corte e furação próprios.
+- **Impressão 3D:** **FDM** em plástico rígido preto (**PETG ou ABS** — melhor equilíbrio entre resistência e baixo custo).
+- **Grips:** **No Suede / FDM** (tamanho padrão, será aplicada fita de borracha tipo guidão de moto por cima).
+- **Placa eletrônica:** **Raspberry Pi Pico (RP2040)** — ligação **direta** de todos os botões/encoders nos 26 GPIOs (sem matriz, sem diodos, com 4 furos M2 de fixação).
+- **Controles finais (tudo sem LED):**
+  - **12x** botões frontais de rosca `PBS-33B` 12 mm sem LED (10 originais + 2 no lugar dos funky switches)
+  - **2x** botões traseiros de rosca `PBS-33B` 12 mm sem LED
+  - **3x** rotativos frontais (**EC11** barato, com push)
+  - **2x** shifters magnéticos
+  - ❌ **Removidos:** 2x thumb encoders, 2x funky switches, todos os LEDs, Lightguards e Button Caps SLA.
+
+---
+
+## 1. Peças em Alumínio (Corte e Furação Próprios)
+
+| Status | Peça | Arquivo Base | Material / Espessura | Qtd | Observações |
+| :---: | --- | --- | --- | :---: | --- |
+| [ ] | **Chapa Frontal (`Front Plate`)** | `manufacturing/cnc-aluminio/AMR_FrontPlate.step` | Alumínio natural — **5 mm** | **1** | **Aguardar edição CAD:** fechar furos de LED e adaptar os **12 furos** (10 botões + 2 ex-funky) para botões de rosca |
+| [ ] | **Placa Traseira (`Rear Plate`)** | `manufacturing/cnc-aluminio/AMR_RearPlate.step` | Alumínio natural — **4 mm** | **1** | Furação padrão 70 mm (Quick Release) + furos dos shifters + recorte conector USB |
+| [ ] | **Abas dos Shifters (`Paddle`)** | `manufacturing/cnc-aluminio/AMR_Paddle.step` | Alumínio natural — **4 mm** | **2** | Apenas a borboleta/aba onde os dedos encostam (1 esquerda + 1 direita) |
+
+> **Nota:** escarear os furos M3 dos parafusos cabeça chata (`M3 × 10 mm` e `M3 × 16 mm`) com escareador manual.
+
+---
+
+## 2. Peças para Impressão 3D — FDM (PETG ou ABS Preto)
+
+> **Recomendação para a empresa de impressão 3D:**
+> - **Material:** **PETG** ou **ABS** preto (mais resistente que PLA comum e muito mais barato que MJF Nylon).
+> - **Shifters (`Body.stl` e `Lever.stl`):** camada `≤ 0,20 mm` (ideal `0,12–0,16 mm`), preenchimento `≥ 50–60%`, `4+` perímetros, `4+` camadas topo/base. **Nunca imprimir em resina SLA.**
+> - **Demais peças do volante:** camada `0,16–0,20 mm`, preenchimento `30–40%`, `3–4` perímetros.
+
+### 2.1. Lista Exata de Arquivos para Enviar (20 peças no total)
+| Status | Peça | Arquivo Base | Qtd | Observações |
+| :---: | --- | --- | :---: | --- |
+| [ ] | **Carcaça (`Enclosure`)** | `manufacturing/impressao-3d/Wheel/Enclosure/FDM-MJF/AMR Enclosure.stl` | **1** | **Aguardar edição CAD:** suporte interno p/ placa barata, suporte dos 3 EC11 e fechamento dos 2 furos de thumb encoder |
+| [ ] | **Grip Dianteiro Esquerdo** | `Wheel/Grips/No Suede/FDM/GripLF FDM.stl` | **1** | Tamanho padrão (vai fita de borracha por cima) |
+| [ ] | **Grip Traseiro Esquerdo** | `Wheel/Grips/No Suede/FDM/GripLB FDM.stl` | **1** | Tamanho padrão |
+| [ ] | **Grip Dianteiro Direito** | `Wheel/Grips/No Suede/FDM/GripRF FDM.stl` | **1** | Tamanho padrão |
+| [ ] | **Grip Traseiro Direito** | `Wheel/Grips/No Suede/FDM/GripRB FDM.stl` | **1** | Tamanho padrão |
+| [ ] | **Canto Dianteiro Esquerdo** | `Wheel/Corners/FDM/CornerFL FDM.stl` | **1** | *(Ou versão `Vinyl Wrap` se for envelopar)* |
+| [ ] | **Canto Traseiro Esquerdo** | `Wheel/Corners/FDM/CornerBL FDM.stl` | **1** | Mesma variante acima |
+| [ ] | **Canto Dianteiro Direito** | `Wheel/Corners/FDM/CornerFR FDM.stl` | **1** | Mesma variante acima |
+| [ ] | **Canto Traseiro Direito** | `Wheel/Corners/FDM/CornerBR FDM.stl` | **1** | Mesma variante acima |
+| [ ] | **FrontStep Esquerdo** | `Wheel/FrontStepL 3D.stl` | **1** | *(Ou `FrontStepL Vinyl.stl` se for envelopar)* |
+| [ ] | **FrontStep Direito** | `Wheel/FrontStepR 3D.stl` | **1** | Mesma variante acima |
+| [ ] | **Surround Esquerdo** | `Wheel/SurroundL.stl` | **1** | Conferir folga com os novos botões de rosca antes de imprimir |
+| [ ] | **Surround Direito** | `Wheel/SurroundR.stl` | **1** | Conferir folga com os novos botões de rosca antes de imprimir |
+| [ ] | **Rotary Knob** | `Wheel/Rotary Knob.stl` *(ou `Rotary Knob Alternate.stl`)* | **3** | Para os 3 encoders rotativos frontais EC11 (escolher 1 estilo) |
+| [ ] | **Corpo do Shifter** | `manufacturing/impressao-3d/Shifter/Body.stl` | **2** | **Obrigatório FDM (nunca SLA)** |
+| [ ] | **Alavanca do Shifter** | `manufacturing/impressao-3d/Shifter/Lever.stl` | **2** | **Obrigatório FDM (nunca SLA)** |
+
+### 2.2. Peças 3D DESCARTADAS (NÃO enviar para orçamento!)
+- ❌ `AMR FrontPlate.stl`, `AMR RearPlate.stl`, `AMR Paddle.stl` → serão em **alumínio**.
+- ❌ `AMR Cap Sprue.stl` e `AMR Cap Sprue FLAT.stl` → substituídos por **botões de rosca**.
+- ❌ Toda a pasta `Lightguards/` (9 arquivos) → **sem LEDs indicadores**.
+- ❌ `Thumb Knob.stl` → **thumb encoders removidos**.
+- ❌ `Funky Knob.stl` → **funky switches substituídos por botões de rosca**.
+- ❌ Todas as variantes não escolhidas (`SLA/`, `MJF/`, `Yes Suede/`, `Split L/R`).
+
+---
+
+## 3. Eletrônica (Placa, Botões, Encoders, Switches e Cabos)
+
+### Contagem de Entradas (Total: 22 pinos, ou 25 com clique dos 3 EC11)
+- `12x` botões frontais + `2x` botões traseiros + `2x` shifters = **16 pinos**
+- `3x` encoders rotativos EC11 (`A` + `B` de cada) = **6 pinos** *(+ 3 pinos se usar o botão push `SW` de cada EC11)*
+
+### 3.1. Placa / Microcontrolador (Definida)
+| Status | Componente | GPIOs | Conexão PC | Qtd | Estimativa | Observações |
+| :---: | --- | :---: | --- | :---: | :---: | --- |
+| [ ] | **Raspberry Pi Pico (RP2040)** *(versão USB-C ou Micro-USB)* | **26 livres** | USB-HID nativo | **1** | R$ 20 – 35 | **Mais fácil de instalar e soldar:** tem 4 furos M2 nos cantos, fileira simples de pinos, vários pinos GND espalhados e lê todas as 25 entradas **direto sem matriz e sem diodos** |
+
+### 3.2. Botões, Encoders, Switches e Conexão USB
+| Status | Componente | Especificação | Qtd Exata | Sugestão Compra | Observações |
+| :---: | --- | --- | :---: | :---: | --- |
+| [ ] | **Botões de Rosca (Frontais + Traseiros)** | **`PBS-33B` 12 mm** momentâneo NA (sem LED, 2 terminais) | **14** *(12 frontais + 2 traseiros)* | **20** *(2 pacotes c/ 10 un.)* | ~R$ 15–30 os 2 pacotes no AliExpress; sobram 6 de reserva |
+| [ ] | **Rotativos Frontais** | Encoder rotativo **EC11** (eixo D 6 mm, 20 pulsos, com push) | **3** | 4 | Baratos (~R$ 5 cada); dispensam os módulos PCB 12Pos |
+| [ ] | **Microswitches dos Shifters** | **Omron SS-5** (ou genérico com passo de furação **9,5 mm**) | **2** | 4 | Remover haste se houver; usar pinos `C` e `NO` |
+| [ ] | **Conector USB de Painel** | **GX12-4 pinos** (macho + fêmea) | **1** | 1 | Encaixa no recorte da `Rear Plate` |
+| [ ] | **Cabo USB Espiralado** | Cabo USB-A 4 vias (dados + energia) | **1** | 1 | Precisa ter os 4 fios (`5V`, `GND`, `D+`, `D−`) |
+| [ ] | **Fios Flexíveis** | Fio cabinho **24 AWG ou 26 AWG** (cores variadas) | ~3 m | 5 m | Ligação direta: 1 fio por entrada + 1 fio GND comum em cadeia (sem diodos!) |
+
+---
+
+## 4. Mecânica dos Shifters Magnéticos (Par Completo — 2x)
+
+| Status | Componente | Especificação | Qtd (Par) | Sugestão Compra | Onde vai |
+| :---: | --- | --- | :---: | :---: | --- |
+| [ ] | **Ímã de Neodímio** | Disco **Ø 15 × 5 mm N52** | **4** | 6 | 2 por shifter (corpo + alavanca) |
+| [ ] | **Rolamento com Flange** | **F683zz** (`3 × 7 × 3 mm`) | **4** | 6 | 2 por shifter (pivô/eixo da alavanca) |
+| [ ] | **Arruela Fina M3** | **M3 × 5 mm OD × 0,5 mm** (máx. 6 mm OD — latão ou aço) | **4** | 10 | 2 por shifter (entre parafuso e rolamento) |
+
+---
+
+## 5. Lista Completa de Parafusos (Volante + Par de Shifters)
+
+> Todos recomendados em **aço carbono preto (oxidado)** ou **inox**, cabeça Allen (sextavado interno).
+
+| Status | Medida | Tipo de Cabeça | Qtd Exata | Sugestão Compra | Onde vai |
+| :---: | --- | --- | :---: | :---: | --- |
+| [ ] | **M3 × 8 mm** | Abaulada Allen (*Button Head*) | **18** | 25–30 | 8x paddles nas alavancas + 8x shifters na `Rear Plate` + 2x espaçadores no `Front Plate` |
+| [ ] | **M3 × 10 mm** | Chata/Escareada Allen (*Countersunk*) | **16** | 25 | 7x `Rear Plate` + 7x `Front Plate` + 2x fechamento dos espaçadores centrais |
+| [ ] | **M3 × 10 mm** | Abaulada Allen (*Button Head*) | **4** | 8 | 2x por shifter — pivô dos rolamentos `F683zz` |
+| [ ] | **M3 × 16 mm** | Chata/Escareada Allen (*Countersunk*) | **6** | 10 | 3x cada lado — fixação dos `Surrounds` + `FrontSteps` no `Front Plate` |
+| [ ] | **M2 × 10 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 10 | 2x por shifter — fixação dos microswitches `Omron SS-5` |
+| [ ] | **M2.5 × 22 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 8 | 2x cada lado — fixação dos `Corners` no `Front Plate` |
+| [ ] | **M4 × 22 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 8 | 2x cada lado — fixação dos `Grips` no `Front Plate` |
+| [ ] | **M5 × 12 mm** | Abaulada Allen (*Button Head*) | **3** | 6 | Fixação do Hub / Quick Release 70 mm na `Rear Plate` *(usar 6 se seu QR usar 6 furos)* |
+| [ ] | **M3 × 4 mm** | Sem cabeça (*Grub / Set Screw*) | **3** | 6 | Fixação dos 3 `Rotary Knobs` nos encoders EC11 |
+
+---
+
+## 6. Insertos Metálicos e Espaçadores Estruturais (Para FDM)
+
+| Status | Item | Especificação | Qtd Exata | Sugestão Compra | Onde vai |
+| :---: | --- | --- | :---: | :---: | --- |
+| [ ] | **Espaçador Sextavado M3** | **M3 × 22 mm** rosca interna (aço) | **9** | 10 | Estrutura interna entre `Front Plate` e `Rear Plate` (rigidez do volante) |
+| [ ] | **Heat Insert M3 longo** | **M3 × 4,2 mm OD × 6 mm L** (latão) | **30** | 40 | Até 22x no `Enclosure` + 8x nos 2 `Shifter Body` (4 por shifter) |
+| [ ] | **Heat Insert M3 curto** | **M3 × 4,2 mm OD × 4 mm L** (latão) | **12** | 20 | 6x por `Shifter Lever` (2 pivô + 4 fixação do paddle) |
+| [ ] | **Heat Insert M2.5** | **M2.5 × 4,0 mm OD × 6 mm L** (latão) | **4** | 10 | 2x em cada `Corner` frontal (FL e FR) |
+| [ ] | **Heat Insert M4** | **M4 × 6,0 mm OD × 6 mm L** (latão) | **4** | 10 | 2x em cada `Grip` frontal (FL e FR) |
+
+---
+
+## 7. Consumíveis e Acabamento
+
+| Status | Item | Observações |
+| :---: | --- | --- |
+| [ ] | **Fita de borracha / overgrip para guidão** | Para enrolar nos `Grips` (tamanho padrão `No Suede`) |
+| [ ] | **Estanho para solda + fluxo** | Soldagem dos botões, encoders, microswitches, placa e conector USB |
+| [ ] | **Espaguete termo-retrátil** (2 mm e 4 mm) | Isolação de todos os terminais e pinos USB |
+| [ ] | **Trava-rosca azul** (média resistência) | Para travar os parafusos dos espaçadores M3×22 mm após testes finais |
+| [ ] | **Cola quente ou fita dupla-face espuma** | Fixação interna do microcontrolador e organização dos fios |
+| [ ] | **Quick Release / Hub 70 mm** | Compatível com a sua base de volante |
+| [ ] | *(Opcional)* **Adesivos dos botões/rotativos** | Arquivos prontos em `decals/` (SVG e PDF) |
