@@ -155,6 +155,7 @@ Está no documento dedicado: ➡️ **[LISTA_DE_PECAS.md](LISTA_DE_PECAS.md)**
 ### Ferramentas
 - Ferro de solda com controle de temperatura (cerca de 240 °C para insertos em PETG) + estanho.
 - Chaves Allen métricas (1,5 / 2 / 2,5 / 3 mm), sendo a de 2 mm **com ponta esférica** (parafusos do capô GT3).
+- Brocas para alumínio `Ø 2,7 / 3,2 / 4,3 / 5,2 / 7,2 mm` e broca escalonada até 13 mm (furos dos botões e do GX12), se as chapas forem furadas em casa.
 - Broca escareadora 90° para M3 e macho M3 (rosca do parafuso de trava dos knobs).
 - Serrinha de metal e lima (corte do eixo dos EC11).
 - Alicate de corte, descascador de fios e multímetro.
@@ -208,6 +209,6 @@ Está no documento dedicado: ➡️ **[LISTA_DE_PECAS.md](LISTA_DE_PECAS.md)**
 ### Fase 6 — Fechamento
 1. **Acomodar os fios** dos shifters e do USB sem esmagar nenhum contra os espaçadores.
 2. **Fechar a placa traseira** com 9x `M3 × 10 mm` chatos, um em cada espaçador.
-3. **Knobs:** abrir rosca M3 no furo lateral de cada knob, alinhar o furo em D com a face plana do eixo, encaixar deixando **2 mm de folga até a chapa** e travar com o parafuso `M3 × 6 mm` sem cabeça sobre a face plana do eixo.
+3. **Knobs:** abrir rosca M3 no furo lateral de cada knob, alinhar o furo em D com a face plana do eixo, encaixar até o eixo bater no fundo do furo (fica **2,5 mm de folga até a chapa** com o eixo de 17 mm) e travar com o parafuso `M3 × 6 mm` sem cabeça sobre a face plana do eixo.
 4. **Enrolar a fita de borracha** nos grips.
 5. **Teste final** de todas as entradas depois do aperto. Só então aplicar trava-rosca azul nos parafusos dos espaçadores.

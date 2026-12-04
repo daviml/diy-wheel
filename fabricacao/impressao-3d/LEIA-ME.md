@@ -1,4 +1,4 @@
-# Impressão 3D — volante AMR GT3 (19 arquivos, 28 peças)
+# Impressão 3D — volante AMR GT3 (19 arquivos, 28 peças + 3 letras de reserva = 31)
 
 Todos os arquivos estão em milímetros, escala 1:1. O número depois do `_x` no nome é a quantidade a imprimir.
 

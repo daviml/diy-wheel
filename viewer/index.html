@@ -788,11 +788,12 @@
       { file: 'FrontCoverL Metal.stl', group: 'frontCoverL', mat: 'surround', explode: -46 },
       { file: 'FrontCoverR Metal.stl', group: 'frontCoverR', mat: 'surround', explode: -46 },
 
-      // Grips (MJF high-res, exact CAD positions)
-      { file: 'GripFL MJF.stl', group: 'gripFL', mat: 'grip', explode: -24 },
-      { file: 'GripFR MJF.stl', group: 'gripFR', mat: 'grip', explode: -24 },
-      { file: 'GripBL MJF.stl', group: 'gripBL', mat: 'grip', explode: 26 },
-      { file: 'GripBR MJF.stl', group: 'gripBR', mat: 'grip', explode: 26 },
+      // Grips FDM: os mesmos arquivos que vao para impressao (08..11 em fabricacao/impressao-3d).
+      // Os 2 dianteiros foram exportados deslocados (+125; +104; +63,52) da posicao de montagem: o pos desfaz isso.
+      { file: 'GripLF FDM.stl', group: 'gripFL', mat: 'grip', explode: -24, pos: [-125.0, -104.0, -63.52] },
+      { file: 'GripRF FDM.stl', group: 'gripFR', mat: 'grip', explode: -24, pos: [-125.0, -104.0, -63.52] },
+      { file: 'GripLB FDM.stl', group: 'gripBL', mat: 'grip', explode: 26 },
+      { file: 'GripRB FDM.stl', group: 'gripBR', mat: 'grip', explode: 26 },
 
       // Bottom Corners (plástico rígido preto impresso em 3D)
       { file: 'CornerFL FDM.stl', group: 'cornerFL', mat: 'printedPlastic', explode: -24 },
@@ -1396,12 +1397,12 @@
     }
     createRaspberryPiPico();
 
-    // --- Procedural EC11 Rotary Encoders (3x, 20 mm Half Shaft cut to 16 mm, 7 mm M7x0.75 thread, 5-pin w/ push) ---
+    // --- Procedural EC11 Rotary Encoders (3x, 20 mm Half Shaft serrado 3 mm -> 17 mm, 7 mm M7x0.75 thread, 5-pin w/ push) ---
     // Exact datasheet dimensions (from AliExpress 15mm Half-Shaft 7mm-thread drawing):
     // - Body: 11.8 x 12.0 x 6.5 mm (metal frame + teal plastic base), seated flush at Y = 5.0 (back of FrontPlate)
     // - Thread: M7x0.75, 7.0 mm long (passes through 4.0 mm FrontPlate, Y = 5.0 -> 1.0, + 3.0 mm exposed on front for M7 hex nut)
     // - M7 Hex Nut: 9.8 mm across flats (R = 5.66 mm), 2.0 mm thick, seated at Y = +1.0..-1.0 (in the 2.0 mm gap under the Rotary Knob)
-    // - D-Shaft: Ø 6.0 mm with 4.5 mm flat, 20 mm version sawn 4 mm shorter -> L = 16.0 mm from body face (Y = 5.0 -> -11.0)
+    // - D-Shaft: Ø 6.0 mm with 4.5 mm flat, 20 mm version sawn 3 mm shorter -> L = 17.0 mm from body face (Y = 5.0 -> -12.0)
     // - 5 solder pins (3.5 mm) + 2 side mounting lugs (14.35 mm span)
     const ec11Assets = (() => {
       // 1. M7x0.75 threaded bushing (local y = 0.0 -> -7.0)
@@ -1426,7 +1427,7 @@
       const neckGeo = new THREE.CylinderGeometry(3.0, 3.0, 1.05, 28);
       neckGeo.translate(0, -7.5, 0);
 
-      // 3. D-cut Half Shaft (Ø 6.0 mm shaved flat at +Z = +1.5 mm -> 4.5 mm thickness, y = -8.0 -> -15.7)
+      // 3. D-cut Half Shaft (Ø 6.0 mm shaved flat at +Z = +1.5 mm -> 4.5 mm thickness, y = -8.0 -> -16.7)
       const dShape = new THREE.Shape();
       const rShaft = 3.0;
       const flatDist = 1.5; // 3.0 + 1.5 = 4.5 mm across flat
@@ -1435,7 +1436,7 @@
       dShape.absarc(0, 0, rShaft, Math.PI / 2 + flatAng, Math.PI * 2 + Math.PI / 2 - flatAng, false);
       dShape.closePath();
       const dShaftGeo = new THREE.ExtrudeGeometry(dShape, {
-        depth: 7.7,
+        depth: 8.7,
         bevelEnabled: true,
         bevelThickness: 0.3,
         bevelSize: 0.25,
@@ -2473,8 +2474,8 @@
       geoM3x4Radial.rotateX(Math.PI / 2); // maps +Y -> +Z (entra por baixo, de -Z, ate a face plana do eixo)
       [[-33.0, 11.5], [33.0, 11.5], [0.0, -52.0]].forEach(([x, z]) => {
         const m = new THREE.Mesh(geoM3x4Radial, screwMat);
-        // Knob sits at Y = -1.0; grub hole is at Z_stl = 6.0 -> CAD Y = -7.0, no lado -Z: de z-7.5 ate z-1.5
-        m.position.set(x, -7.0, z - 7.5);
+        // Knob sits at Y = -1.5; grub hole is at Z_stl = 6.0 -> CAD Y = -7.5, no lado -Z: de z-7.5 ate z-1.5
+        m.position.set(x, -7.5, z - 7.5);
         partGroups.screwsQRKnob.add(m);
         registerExplode(m, -72);
       });
@@ -2655,13 +2656,14 @@
 
       const instPromises = Promise.all(instanceFiles.map(loadSTL)).then(([rotGeo, paddleGeo, shifterBodyGeo, shifterLeverGeo]) => {
         // 3 Rotary Knobs (in STL: Z is height [0..15], so rotate X by +90° to point towards -Y front)
-        // Seated at Y = -1.0 (2.0 mm gap to the 4 mm FrontPlate face at Y = +1.0: room for the M7 nut + push-switch travel;
-        // bottom Ø12.4 x 2.0 mm recess clears the M7 bushing tip at Y = -2.0 by 1.0 mm)
+        // Seated at Y = -1.5: o eixo de 17 mm (ponta em Y = -12) bate no fundo do furo de 10,5 mm do knob,
+        // deixando 2,5 mm ate a face da chapa (Y = +1.0) para a porca M7 (Y = +1..-1); o rebaixo Ø12,4 x 2 (Y = -1,5..-3,5)
+        // cobre a ponta da bucha M7 (Y = -2,0)
         if (rotGeo) {
           const rotPositions = [
-            [-33.0, -1.0,  11.5],
-            [ 33.0, -1.0,  11.5],
-            [  0.0, -1.0, -52.0],
+            [-33.0, -1.5,  11.5],
+            [ 33.0, -1.5,  11.5],
+            [  0.0, -1.5, -52.0],
           ];
           rotPositions.forEach(([x, y, z]) => {
             const m = new THREE.Mesh(rotGeo, materials.knob);
