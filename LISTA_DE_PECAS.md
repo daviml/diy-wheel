@@ -20,9 +20,9 @@
 
 | Status | Peça | Arquivo Base | Material / Espessura | Qtd | Observações |
 | :---: | --- | --- | --- | :---: | --- |
-| [ ] | **Chapa Frontal (`Front Plate`)** | `manufacturing/cnc-aluminio/AMR_FrontPlate.step` | Alumínio natural **5052 ou 6061 — 4 mm** | **1** | **Não usar o `.step` original:** a versão adaptada (4 mm lisa, 12 furos `Ø 12,2`, 3 furos `Ø 7,2`, 9 escareados M3 na frente) está pronta para corte em `fabricacao/aluminio/` (DXF, SVG e gabaritos A4/A3) |
-| [ ] | **Placa Traseira (`Rear Plate`)** | `manufacturing/cnc-aluminio/AMR_RearPlate.step` | Alumínio natural — **4 mm** | **1** | Furação padrão 70 mm (Quick Release) + furos dos shifters + recorte conector USB |
-| [ ] | **Abas dos Shifters (`Paddle`)** | `manufacturing/cnc-aluminio/AMR_Paddle.step` | Alumínio natural — **4 mm** | **2** | Apenas a borboleta/aba onde os dedos encostam (1 esquerda + 1 direita) |
+| [ ] | **Chapa Frontal (`Front Plate`)** | `fabricacao/aluminio/chapa-frontal.dxf` | Alumínio natural **5052 ou 6061 — 4 mm** | **1** | Versão adaptada: 4 mm lisa, 12 furos `Ø 12,2`, 3 furos `Ø 7,2`, 9 escareados M3 na frente (feitos à mão, fora do DXF). Também em SVG e gabaritos A4/A3. **Não usar o `.step` original** de `manufacturing/` (5 mm, com rebaixo e furação antiga) |
+| [ ] | **Placa Traseira (`Rear Plate`)** | `fabricacao/aluminio/placa-traseira.dxf` | Alumínio natural — **4 mm** | **1** | Furação padrão 70 mm (Quick Release) + furos dos shifters + recorte conector USB |
+| [ ] | **Abas dos Shifters (`Paddle`)** | `fabricacao/aluminio/aba-do-shifter.dxf` | Alumínio natural — **4 mm** | **2** | Apenas a borboleta/aba onde os dedos encostam (1 esquerda + 1 direita) |
 
 > **Nota:** escarear os furos M3 dos parafusos cabeça chata (`M3 × 10 mm` e `M3 × 16 mm`) com escareador manual.
 
@@ -36,27 +36,29 @@
 > - **Demais peças do volante:** camada `0,16–0,20 mm`, preenchimento `30–40%`, `3–4` perímetros.
 
 ### 2.1. Lista Exata de Arquivos para Enviar (28 peças no total)
+> Todos os arquivos estão em `fabricacao/impressao-3d/` (19 arquivos, com a quantidade no nome). O zip `fabricacao/volante-amr-gt3_impressao-3d.zip` tem a mesma pasta.
+
 | Status | Peça | Arquivo Base | Qtd | Observações |
 | :---: | --- | --- | :---: | --- |
-| [ ] | **Carcaça, metade esquerda** | `viewer/models/AMR Enclosure L.stl` | **1** | `139 × 173 mm`, cabe em mesa comum. Imprimir com a face da frente na mesa |
-| [ ] | **Carcaça, metade direita** | `viewer/models/AMR Enclosure R.stl` | **1** | Idem. As duas metades são coladas com super bonder |
-| [ ] | **Pino de emenda da carcaça** | `viewer/models/Enclosure Pin.stl` | **4** | `Ø 5 × 12 mm`, alinham as duas metades |
-| [ ] | **Capô GT3** | `viewer/models/GT3 Hood.stl` | **1** | Rebaixo das letras para cima; suporte só sob a aba de baixo. Recebe 2 insertos `M3 × 4 mm` |
-| [ ] | **Letras GT3 (brancas)** | `viewer/models/GT3 Letters.stl` (deitadas em `fabricacao/impressao-3d/19_letras-gt3-brancas_x1.stl`) | **3** (1 jogo) | **Branco.** `13,65 × 8,0 × 1,6 mm` cada, traço `1,6 mm`; coladas no rebaixo de `0,8 mm` do capô (folga `0,1` por lado), ficam `0,8 mm` em relevo. Pedir 2 jogos |
-| [ ] | **Berço da Pi Pico** | `viewer/models/Pico_Cradle.stl` | **1** | Torres M2 em `47 × 11,4 mm`; colado na face interna do `Front Plate` com fita 3M VHB |
-| [ ] | **Grip Dianteiro Esquerdo** | `viewer/models/GripLF FDM.stl` | **1** | Versão com lábio de 4 mm para a chapa de 4 mm (vai fita de borracha por cima) |
-| [ ] | **Grip Traseiro Esquerdo** | `Wheel/Grips/No Suede/FDM/GripLB FDM.stl` | **1** | Tamanho padrão |
-| [ ] | **Grip Dianteiro Direito** | `viewer/models/GripRF FDM.stl` | **1** | Versão com lábio de 4 mm para a chapa de 4 mm |
-| [ ] | **Grip Traseiro Direito** | `Wheel/Grips/No Suede/FDM/GripRB FDM.stl` | **1** | Tamanho padrão |
-| [ ] | **Canto Dianteiro Esquerdo** | `Wheel/Corners/FDM/CornerFL FDM.stl` | **1** | *(Ou versão `Vinyl Wrap` se for envelopar)* |
-| [ ] | **Canto Traseiro Esquerdo** | `Wheel/Corners/FDM/CornerBL FDM.stl` | **1** | Mesma variante acima |
-| [ ] | **Canto Dianteiro Direito** | `Wheel/Corners/FDM/CornerFR FDM.stl` | **1** | Mesma variante acima |
-| [ ] | **Canto Traseiro Direito** | `Wheel/Corners/FDM/CornerBR FDM.stl` | **1** | Mesma variante acima |
-| [ ] | **Moldura Frontal Esquerda** | `viewer/models/FrontCoverL Metal.stl` | **1** | `FrontStep` + `Surround` unidos em uma peça, com 6 furos `Ø 12,2` e rebaixo `Ø 14 × 2 mm` para o flange do botão de metal; imprimir com a face de trás na mesa |
-| [ ] | **Moldura Frontal Direita** | `viewer/models/FrontCoverR Metal.stl` | **1** | Idem |
-| [ ] | **Rotary Knob** | `viewer/models/Rotary Knob.stl` | **3** | Rebaixo `Ø 12,4 × 2 mm` na base para a bucha M7 e **furo em D** no fundo (chaveta de 3,3 mm que encaixa na face plana do eixo do EC11) |
-| [ ] | **Corpo do Shifter** | `manufacturing/impressao-3d/Shifter/Body.stl` | **2** | **Obrigatório FDM (nunca SLA)** |
-| [ ] | **Alavanca do Shifter** | `manufacturing/impressao-3d/Shifter/Lever.stl` | **2** | **Obrigatório FDM (nunca SLA)** |
+| [ ] | **Carcaça, metade esquerda** | `01_carcaca-esquerda_x1.stl` | **1** | `139 × 173 mm`, cabe em mesa comum. Imprimir com a face da frente na mesa |
+| [ ] | **Carcaça, metade direita** | `02_carcaca-direita_x1.stl` | **1** | Idem. As duas metades são coladas com super bonder |
+| [ ] | **Pino de emenda da carcaça** | `03_pino-da-carcaca_x4.stl` | **4** | `Ø 5 × 12 mm`, alinham as duas metades |
+| [ ] | **Capô GT3** | `04_capo-gt3_x1.stl` | **1** | Rebaixo das letras para cima; suporte só sob a aba de baixo. Recebe 2 insertos `M3 × 4 mm` |
+| [ ] | **Letras GT3 (brancas)** | `19_letras-gt3-brancas_x1.stl` | **3** (1 jogo) | **Branco.** `13,65 × 8,0 × 1,6 mm` cada, traço `1,6 mm`; coladas no rebaixo de `0,8 mm` do capô (folga `0,1` por lado), ficam `0,8 mm` em relevo. Pedir 2 jogos |
+| [ ] | **Berço da Pi Pico** | `05_berco-da-pico_x1.stl` | **1** | Torres M2 em `47 × 11,4 mm`; colado na face interna do `Front Plate` com fita 3M VHB |
+| [ ] | **Grip Dianteiro Esquerdo** | `08_punho-frente-esquerdo_x1.stl` | **1** | Versão com lábio de 4 mm para a chapa de 4 mm (vai fita de borracha por cima) |
+| [ ] | **Grip Traseiro Esquerdo** | `10_punho-tras-esquerdo_x1.stl` | **1** | Tamanho padrão |
+| [ ] | **Grip Dianteiro Direito** | `09_punho-frente-direito_x1.stl` | **1** | Versão com lábio de 4 mm para a chapa de 4 mm |
+| [ ] | **Grip Traseiro Direito** | `11_punho-tras-direito_x1.stl` | **1** | Tamanho padrão |
+| [ ] | **Canto Dianteiro Esquerdo** | `12_canto-frente-esquerdo_x1.stl` | **1** | Versão FDM recuada 1 mm para a chapa de 4 mm |
+| [ ] | **Canto Traseiro Esquerdo** | `14_canto-tras-esquerdo_x1.stl` | **1** | Igual ao original |
+| [ ] | **Canto Dianteiro Direito** | `13_canto-frente-direito_x1.stl` | **1** | Versão FDM recuada 1 mm para a chapa de 4 mm |
+| [ ] | **Canto Traseiro Direito** | `15_canto-tras-direito_x1.stl` | **1** | Igual ao original |
+| [ ] | **Moldura Frontal Esquerda** | `06_moldura-frontal-esquerda_x1.stl` | **1** | `FrontStep` + `Surround` unidos em uma peça, com 6 furos `Ø 12,2` e rebaixo `Ø 14 × 2 mm` para o flange do botão de metal; imprimir com a face de trás na mesa |
+| [ ] | **Moldura Frontal Direita** | `07_moldura-frontal-direita_x1.stl` | **1** | Idem |
+| [ ] | **Rotary Knob** | `16_knob-do-seletor_x3.stl` | **3** | Rebaixo `Ø 12,4 × 2 mm` na base para a bucha M7 e **furo em D** no fundo (chaveta de 3,3 mm que encaixa na face plana do eixo do EC11) |
+| [ ] | **Corpo do Shifter** | `17_shifter-corpo_x2.stl` | **2** | **Obrigatório FDM (nunca SLA)** |
+| [ ] | **Alavanca do Shifter** | `18_shifter-alavanca_x2.stl` | **2** | **Obrigatório FDM (nunca SLA)** |
 
 ### 2.2. Peças 3D DESCARTADAS (NÃO enviar para orçamento!)
 - ❌ `AMR FrontPlate.stl`, `AMR RearPlate.stl`, `AMR Paddle.stl` → serão em **alumínio**.
@@ -84,7 +86,7 @@
 | Status | Componente | Especificação | Qtd Exata | Sugestão Compra | Observações |
 | :---: | --- | --- | :---: | :---: | --- |
 | [ ] | **Botões de Metal (Frontais)** | **Metal 12 mm, cabeça alta (*High Head*), pino de solda (*Welding Foot*)**, momentâneo NA, sem LED, 2 terminais. Medidas do anúncio: flange `Ø 13,2 × 2`, atuador `Ø 10`, rosca M12 de `11 mm`, pinos de `4,5 mm` | **12** | **14** | ~R$ 3,14 a unidade no AliExpress em 04/12/2026 (+ imposto). **Comprar 2 ou 3 primeiro** para medir (flange, rosca, altura da cabeça) e sentir o clique antes de imprimir as molduras |
-| [ ] | **Rotativos Frontais** | Encoder rotativo **EC11 eixo 20 mm half shaft** (eixo D 6 mm, **rosca M7 de 7 mm**, 20 pulsos, com push) | **3** | 4 | Serrar **4 mm** da ponta do eixo (fica com 16 mm). O de 15 mm tem rosca de 5 mm e **não prende** na chapa de 4 mm. **Conferir no desenho do anúncio que a bucha roscada tem 7 mm**: existe EC11 genérico de 20 mm com bucha de 5 mm |
+| [ ] | **Rotativos Frontais** | Encoder rotativo **EC11 eixo 20 mm half shaft** (eixo D 6 mm, **rosca M7 de 7 mm**, 20 pulsos, com push) | **3** | 4 | Serrar **3 mm** da ponta do eixo (fica com 17 mm) e testar com o knob: ele deve ficar a uns `2,5 mm` da chapa, livre da porca M7. Só tirar mais 1 mm se o knob ficar alto demais (com 16 mm ele fica a `1,5 mm` da chapa e a porca entra `0,5 mm` no rebaixo `Ø 12,4` do knob; só serve porca de até `10,7 mm` entre faces). O de 15 mm tem rosca de 5 mm e **não prende** na chapa de 4 mm. **Conferir no desenho do anúncio que a bucha roscada tem 7 mm**: existe EC11 genérico de 20 mm com bucha de 5 mm |
 | [ ] | **Microswitches dos Shifters** | **Omron SS-5** (ou genérico com passo de furação **9,5 mm**) | **2** | 4 | Remover haste se houver; usar pinos `C` e `NO` |
 | [ ] | **Conector USB de Painel** | **GX12-4 pinos** (macho + fêmea) | **1** | 1 | Encaixa no recorte da `Rear Plate` |
 | [ ] | **Cabo USB Espiralado** | Cabo USB-A 4 vias (dados + energia) | **1** | 1 | Precisa ter os 4 fios (`5V`, `GND`, `D+`, `D−`) |

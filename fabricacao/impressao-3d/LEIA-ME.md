@@ -31,7 +31,7 @@ Todos os arquivos estão em milímetros, escala 1:1. O número depois do `_x` no
 | `18_shifter-alavanca` | 2 | 41 × 21 × 7 | Idem |
 | `19_letras-gt3-brancas` | 1 jogo (3 letras) | 51 × 8 × 1,6 | **Branco.** Deitadas, como estão no arquivo (face de trás na mesa); sem suporte. Imprimir 2 jogos (peças pequenas, um fica de reserva) |
 
-Volume somado das 28 peças, se fossem maciças: 467 cm³.
+Volume somado das 28 peças, se fossem maciças: 463 cm³.
 
 **Pedir à empresa:** não alterar a escala, não espelhar e não lixar os furos. Vários furos recebem inserto metálico a quente e dependem do diâmetro original.
 

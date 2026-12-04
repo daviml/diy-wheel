@@ -15,7 +15,7 @@
 
 ## 2. Peças em Impressão 3D — FDM (PETG / ABS Preto)
 
-- [x] **2x Metades da Carcaça (`AMR Enclosure L.stl` / `AMR Enclosure R.stl`)** — cortada em `X = 0`, `139 × 173 mm` cada, coladas com super bonder; laterais dos thumb encoders lisas, 2 furos traseiros fechados e apoios sem uso removidos
+- [x] **2x Metades da Carcaça (`AMR Enclosure L.stl` / `AMR Enclosure R.stl`)** — cortada em `X = 0`, `139 × 173 mm` cada, coladas com super bonder; laterais dos thumb encoders lisas por fora e por dentro (bloco interno de reforço removido, parede com 3 mm), 2 furos traseiros fechados e apoios sem uso removidos
 - [x] **4x Pinos de Emenda (`Enclosure Pin.stl`)** — `Ø 5 × 12 mm`, em furos `Ø 5,3 × 6,5 mm` nos blocos de cima e de baixo
 - [x] **1x Capô GT3 (`GT3 Hood.stl`)** — encaixa no entalhe da chapa, preso por 2x `M3 × 8 mm` por trás da aba da carcaça em 2 insertos `M3 × 4 mm`
 - [x] **3x Letras GT3 brancas (`GT3 Letters.stl`)** — `13,65 × 8,0 × 1,6 mm` cada, coladas no rebaixo de `0,8 mm` do painel do capô (folga `0,1` por lado), `0,8 mm` em relevo
@@ -33,7 +33,7 @@
 
 - [x] **12x Botões de metal 12 mm, cabeça alta, pino de solda (frontais, sem LED)** — flange `Ø 13,2 × 2`, rosca de `11 mm`; presos por cima das molduras, com a porca atrás do `FrontPlate` *(os 2 traseiros foram removidos do projeto)*
 - [x] **1x Raspberry Pi Pico (RP2040)** — `51 × 21 mm`, 4 furos M2 (`47 × 11,4 mm`), encaixada no `Pico_Cradle.stl`
-- [x] **3x Encoders Rotativos EC11 (eixo `20 mm` Half Shaft **serrado em 4 mm** → 16 mm, rosca M7 de `7 mm`, 5 pinos c/ push)** — corpo `11,8 × 12,0 × 6,5 mm` + rosca M7×0,75 + porca M7 + eixo D 6 mm encaixados na `FrontPlate` atrás dos 3 `Rotary Knobs`
+- [x] **3x Encoders Rotativos EC11 (eixo `20 mm` Half Shaft **serrado em 3 mm** → 17 mm; o 3D ainda desenha 16 mm, rosca M7 de `7 mm`, 5 pinos c/ push)** — corpo `11,8 × 12,0 × 6,5 mm` + rosca M7×0,75 + porca M7 + eixo D 6 mm encaixados na `FrontPlate` atrás dos 3 `Rotary Knobs`
 - [x] **2x Microswitches Omron SS-5** — `19,8 × 6,4 × 10,2 mm` (furação `9,5 mm`, pin plunger + 3 terminais de solda), encaixados nos 2 `Shifter Body`
 - [x] **1x Conector USB de Painel GX12-4** — corpo metálico `M12 × 1,0` + flange `Ø 15 mm` + isolador baquelite + 4 pinos/copos de solda + arruela/porca M12 no recorte da `Rear Plate`
 
@@ -67,5 +67,5 @@
 - [x] **4x `M2 × 6 mm` Cilíndrica (*Cap Head*)** — fixação da Raspberry Pi Pico nas 4 torrezinhas do `Pico_Cradle.stl`
 - [x] **4x `M2.5 × 20 mm` Cilíndrica (*Cap Head*)** — 2x cada lado (`Corners` no `Front Plate` — *ajustado de 22 mm p/ 20 mm padrão comercial*)
 - [x] **4x `M4 × 20 mm` Cilíndrica (*Cap Head*)** — 2x cada lado (`Grips` no `Front Plate` — *ajustado de 22 mm p/ 20 mm padrão comercial*)
-- [x] **3x `M5 × 12 mm` Abaulada (*Button Head*)** — fixação do Hub / Quick Release 70 mm na `Rear Plate` *(ou 6x conforme o QR)*
+- [x] **3x `M5 × 12 mm` Abaulada (*Button Head*)** — fixação do Hub / Quick Release 70 mm na `Rear Plate` *(a placa só tem 3 furos, a 120° em círculo de 70 mm)*
 - [x] **3x `M3 × 6 mm` Sem cabeça (*Grub / Set Screw*)** — fixação dos 3 `Rotary Knobs` nos encoders EC11
