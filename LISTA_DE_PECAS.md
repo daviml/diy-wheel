@@ -35,13 +35,14 @@
 > - **Shifters (`Body.stl` e `Lever.stl`):** camada `≤ 0,20 mm` (ideal `0,12–0,16 mm`), preenchimento `≥ 50–60%`, `4+` perímetros, `4+` camadas topo/base. **Nunca imprimir em resina SLA.**
 > - **Demais peças do volante:** camada `0,16–0,20 mm`, preenchimento `30–40%`, `3–4` perímetros.
 
-### 2.1. Lista Exata de Arquivos para Enviar (26 peças no total)
+### 2.1. Lista Exata de Arquivos para Enviar (28 peças no total)
 | Status | Peça | Arquivo Base | Qtd | Observações |
 | :---: | --- | --- | :---: | --- |
 | [ ] | **Carcaça, metade esquerda** | `viewer/models/AMR Enclosure L.stl` | **1** | `139 × 173 mm`, cabe em mesa comum. Imprimir com a face da frente na mesa |
 | [ ] | **Carcaça, metade direita** | `viewer/models/AMR Enclosure R.stl` | **1** | Idem. As duas metades são coladas com super bonder |
 | [ ] | **Pino de emenda da carcaça** | `viewer/models/Enclosure Pin.stl` | **4** | `Ø 5 × 12 mm`, alinham as duas metades |
-| [ ] | **Capô GT3** | `viewer/models/GT3 Hood.stl` | **1** | Letras para cima; suporte só sob a aba de baixo. Recebe 2 insertos `M3 × 4 mm` |
+| [ ] | **Capô GT3** | `viewer/models/GT3 Hood.stl` | **1** | Rebaixo das letras para cima; suporte só sob a aba de baixo. Recebe 2 insertos `M3 × 4 mm` |
+| [ ] | **Letras GT3 (brancas)** | `viewer/models/GT3 Letters.stl` (deitadas em `fabricacao/impressao-3d/19_letras-gt3-brancas_x1.stl`) | **3** (1 jogo) | **Branco.** `13,65 × 8,0 × 1,6 mm` cada, traço `1,6 mm`; coladas no rebaixo de `0,8 mm` do capô (folga `0,1` por lado), ficam `0,8 mm` em relevo. Pedir 2 jogos |
 | [ ] | **Berço da Pi Pico** | `viewer/models/Pico_Cradle.stl` | **1** | Torres M2 em `47 × 11,4 mm`; colado na face interna do `Front Plate` com fita 3M VHB |
 | [ ] | **Grip Dianteiro Esquerdo** | `viewer/models/GripLF FDM.stl` | **1** | Versão com lábio de 4 mm para a chapa de 4 mm (vai fita de borracha por cima) |
 | [ ] | **Grip Traseiro Esquerdo** | `Wheel/Grips/No Suede/FDM/GripLB FDM.stl` | **1** | Tamanho padrão |
@@ -64,7 +65,7 @@
 - ❌ `Thumb Knob.stl` → **thumb encoders removidos**.
 - ❌ `Funky Knob.stl` → **funky switches substituídos por botões de rosca**.
 - ❌ Todas as variantes não escolhidas (`SLA/`, `MJF/`, `Yes Suede/`) e as carcaças originais de `manufacturing/` (`AMR Enclosure.stl` e `AMR EnclosureSplit L/R.stl`).
-- ❌ Arquivos sem uso em `viewer/models/`: `FrontCoverL/R.stl` (molduras da versão com `PBS-33B`), `FrontStepL/R 3D`, `SurroundL/R`, `Lightguards`, `Funky Knob`, `Thumb Knob`, `GT3 Inlay` (só tinta no visualizador) e os punhos `MJF` (só visual).
+- ❌ Arquivos sem uso em `viewer/models/`: `FrontCoverL/R.stl` (molduras da versão com `PBS-33B`), `FrontStepL/R 3D`, `SurroundL/R`, `Lightguards`, `Funky Knob`, `Thumb Knob`, `GT3 Inlay` (tinta da versão antiga do capô) e os punhos `MJF` (só visual).
 
 ---
 
@@ -143,8 +144,7 @@
 | [ ] | **Espaguete termo-retrátil** (2 mm e 4 mm) | Isolação de todos os terminais e pinos USB |
 | [ ] | **Trava-rosca azul** (média resistência) | Para travar os parafusos dos espaçadores M3×22 mm após testes finais |
 | [ ] | **Fita 3M VHB** | Colar o berço da Pico na face de trás da chapa frontal |
-| [ ] | **Super bonder (cianoacrilato)** | Colar as duas metades da carcaça e os 4 pinos |
-| [ ] | **Tinta clara (esmalte ou acrílica) + pincel fino** | Preencher as letras `GT3` do capô |
+| [ ] | **Super bonder (cianoacrilato)** | Colar as duas metades da carcaça, os 4 pinos e as 3 letras `GT3` no capô (nas letras, de preferência em gel, uma gota no fundo do rebaixo) |
 | [ ] | **Cola quente** | Organização e alívio de tensão dos fios |
 | [ ] | **Cubo / espaçador 70 mm** *(comprar junto com a base, não agora)* | Precisa de **rosca M5** em 3 furos a 120° num círculo de 70 mm, diâmetro de até `~94 mm` junto à placa e uns 60 mm de comprimento |
 | [ ] | *(Opcional)* **Adesivos dos botões/rotativos** | Arquivos prontos em `decals/` (SVG e PDF) |

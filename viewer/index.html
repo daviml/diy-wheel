@@ -595,7 +595,7 @@
       }),
       // Pinos de encaixe impressos (cor clara so para aparecerem no visualizador)
       pinPlastic: new THREE.MeshStandardMaterial({ color: 0xe0a030, roughness: 0.55, metalness: 0.0 }),
-      // Tinta clara no fundo das letras GT3 rebaixadas no capo da carcaca
+      // Letras GT3 impressas a parte em branco (1,6 mm), coladas no rebaixo do capo
       gt3Paint: new THREE.MeshStandardMaterial({
         color: 0xd9dde3,
         roughness: 0.55,
@@ -681,7 +681,7 @@
         title: 'Impressão 3D (FDM)',
         parts: [
           { id: 'enclosure',     label: 'Carcaça (2 metades + 4 pinos)' },
-          { id: 'gt3Hood',       label: 'Capô GT3 (2 parafusos M3 por trás)' },
+          { id: 'gt3Hood',       label: 'Capô GT3 (2 parafusos M3 por trás) + letras coladas' },
           { id: 'picoCradle',    label: 'Berço Pi Pico (3D)' },
           { id: 'frontCoverL',   label: 'Moldura Frontal Esq. (FrontStep+Surround)' },
           { id: 'frontCoverR',   label: 'Moldura Frontal Dir. (FrontStep+Surround)' },
@@ -813,8 +813,9 @@
       // desce ate Z = 38 por cima do parafuso central e e preso por 2 parafusos M3 x 8 que entram por tras da aba
       // da carcaca (Y = 9) em 2 insertos M3 x 4 no capo, em (±25; 53,8). Sem cola, sem pinos.
       { file: 'GT3 Hood.stl', group: 'gt3Hood', mat: 'enclosure', explode: -34 },
-      // Tinta das letras GT3 (0,25 mm no fundo do rebaixo das letras: painel 0,6 mm + letras 0,8 mm) - so no visualizador
-      { file: 'GT3 Inlay.stl', group: 'gt3Hood', mat: 'gt3Paint', explode: -34 },
+      // Letras GT3 brancas impressas a parte (8,0 de altura, traco 1,6, 1,6 mm de espessura), coladas no rebaixo de 0,8 mm
+      // do painel (folga 0,1 por lado): Y -3,1..-4,7, saltam 0,8 do painel e 0,2 alem da face do capo
+      { file: 'GT3 Letters.stl', group: 'gt3Hood', mat: 'gt3Paint', explode: -40 },
       { file: 'AMR RearPlate.stl', group: 'rearplate', mat: 'aluminum', explode: 72, uv: true },
     ];
 
