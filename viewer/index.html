@@ -667,13 +667,12 @@
         title: 'Ferragens',
         parts: [
           { id: 'standoffsM3',     label: 'Espaçadores M3×22 mm (9x)' },
-          { id: 'heatInsertsM3L',  label: 'Heat Inserts M3×6 mm (14x)' },
+          { id: 'heatInsertsM3L',  label: 'Heat Inserts M3×6 mm (18x)' },
           { id: 'heatInsertsM3S',  label: 'Heat Inserts M3×4 mm (14x)' },
-          { id: 'heatInsertsM25',  label: 'Heat Inserts M2.5×6 mm (4x)' },
           { id: 'heatInsertsM4',   label: 'Heat Inserts M4×6 mm (4x)' },
           { id: 'screwsM3',        label: 'Parafusos Allen M3 (46x)' },
           { id: 'screwsM2',        label: 'Parafusos Allen M2 (8x)' },
-          { id: 'screwsGrips',     label: 'Parafusos M4 & M2.5 (8x)' },
+          { id: 'screwsGrips',     label: 'Parafusos M4 & M3×20 (8x)' },
           { id: 'screwsQRKnob',    label: 'Parafusos M5 QR & M3 Knob (6x)' },
         ],
       },
@@ -2136,10 +2135,9 @@
 
       const hiM3LGeo  = buildHeatInsertGeo(4.2, 2.5, 6.0); // M3 x 4.2 OD x 6.0 mm
       const hiM3SGeo  = buildHeatInsertGeo(4.2, 2.5, 4.0); // M3 x 4.2 OD x 4.0 mm
-      const hiM25Geo  = buildHeatInsertGeo(4.0, 2.1, 6.0); // M2.5 x 4.0 OD x 6.0 mm
       const hiM4Geo   = buildHeatInsertGeo(6.0, 3.3, 6.0); // M4 x 6.0 OD x 6.0 mm
 
-      // 2. 14x Heat Inserts M3 x 6 mm (6x Enclosure + 8x Shifter Body)
+      // 2. 18x Heat Inserts M3 x 6 mm (6x Enclosure + 8x Shifter Body + 4x Front Corners, ver 4)
       // 6x in Enclosure (Y = 5.00 -> 11.00, facing FrontPlate)
       const encInsertCoords = [
         [-128.45,  58.72], [ 128.45,  58.72],
@@ -2223,14 +2221,14 @@
         registerExplode(m, -26);
       });
 
-      // 4. 4x Heat Inserts M2.5 x 6 mm in Front Corners (CornerFL / CornerFR, Y = +1.00 -> -5.00)
-      const hiM25FrontGeo = hiM25Geo.clone();
-      hiM25FrontGeo.rotateX(Math.PI); // points into front Corner (-Y) keeping outward normals
+      // 4. 4x Heat Inserts M3 x 4.2 OD x 6 mm in Front Corners (CornerFL / CornerFR, Y = +1.00 -> -5.00)
+      const hiM3CornerGeo = hiM3LGeo.clone();
+      hiM3CornerGeo.rotateX(Math.PI); // points into front Corner (-Y) keeping outward normals
       [[-117.14, -75.50], [-107.69, -89.00], [117.14, -75.50], [107.69, -89.00]].forEach(([x, z]) => {
-        const m = new THREE.Mesh(hiM25FrontGeo, brassMat);
+        const m = new THREE.Mesh(hiM3CornerGeo, brassMat);
         m.position.set(x, 1.00, z);
         m.castShadow = true;
-        partGroups.heatInsertsM25.add(m);
+        partGroups.heatInsertsM3L.add(m);
         registerExplode(m, -16);
       });
 
@@ -2249,7 +2247,7 @@
 
     // --- Procedural Black-Oxide Allen Screws (66x total, 100% standard easy-to-find metric sizes) ---
     // ISO 7380 Button Head, DIN 7991 Countersunk, DIN 912 Socket Cap Head, DIN 916 Set/Grub Screw.
-    // All lengths verified 1:1 against real STL seats (M4x20 & M2.5x20 replace rare 22mm sizes!).
+    // All lengths verified 1:1 against real STL seats (M4x20 & M3x20 replace rare 22mm sizes!).
     function createAllScrews() {
       const screwMat = new THREE.MeshStandardMaterial({
         color: 0x262a30,
@@ -2327,7 +2325,7 @@
       const geoM3x16Csk  = buildScrewGeo('countersunk', 3.0, 16.0);
       const geoM2x10Cap  = buildScrewGeo('cap',         2.0, 10.0);
       const geoM2x6Cap   = buildScrewGeo('cap',         2.0,  6.0);
-      const geoM25x20Cap = buildScrewGeo('cap',         2.5, 20.0);
+      const geoM3x20Cap  = buildScrewGeo('cap',         3.0, 20.0);
       const geoM4x20Cap  = buildScrewGeo('cap',         4.0, 20.0);
       const geoM5x12Btn  = buildScrewGeo('button',      5.0, 12.0);
       const geoM3x4Grub  = buildScrewGeo('grub',        3.0,  6.0); // M3 x 6 (trava de reserva do knob)
@@ -2451,10 +2449,10 @@
         });
       });
 
-      // === 7. M2.5 x 20 mm Socket Cap Head (4x — Rear Corners -> FrontPlate -> Front Corner M2.5 inserts) ===
+      // === 7. M3 x 20 mm Socket Cap Head DIN 912 (4x — Rear Corners -> FrontPlate -> Front Corner M3 inserts) ===
       [[-117.14, -75.50], [-107.69, -89.00], [117.14, -75.50], [107.69, -89.00]].forEach(([x, z]) => {
         // Seated on CornerBL/BR internal counterbore floor at Y = 16.0 -> -Y into Y = -4.0
-        addYScrew(geoM25x20Cap, x, 16.0, z, -1, partGroups.screwsGrips, 50);
+        addYScrew(geoM3x20Cap, x, 16.0, z, -1, partGroups.screwsGrips, 50);
       });
 
       // === 8. M4 x 20 mm Socket Cap Head (4x — Rear Grips -> FrontPlate -> Front Grip M4 inserts) ===

@@ -50,10 +50,10 @@
 | [ ] | **Grip Traseiro Esquerdo** | `10_punho-tras-esquerdo_x1.stl` | **1** | Tamanho padrão |
 | [ ] | **Grip Dianteiro Direito** | `09_punho-frente-direito_x1.stl` | **1** | Versão com lábio de 4 mm para a chapa de 4 mm |
 | [ ] | **Grip Traseiro Direito** | `11_punho-tras-direito_x1.stl` | **1** | Tamanho padrão |
-| [ ] | **Canto Dianteiro Esquerdo** | `12_canto-frente-esquerdo_x1.stl` | **1** | Versão FDM recuada 1 mm para a chapa de 4 mm |
-| [ ] | **Canto Traseiro Esquerdo** | `14_canto-tras-esquerdo_x1.stl` | **1** | Igual ao original |
-| [ ] | **Canto Dianteiro Direito** | `13_canto-frente-direito_x1.stl` | **1** | Versão FDM recuada 1 mm para a chapa de 4 mm |
-| [ ] | **Canto Traseiro Direito** | `15_canto-tras-direito_x1.stl` | **1** | Igual ao original |
+| [ ] | **Canto Dianteiro Esquerdo** | `12_canto-frente-esquerdo_x1.stl` | **1** | Versão FDM recuada 1 mm para a chapa de 4 mm. Recebe 2 insertos `M3 × 6 mm` (furo `Ø 4,1 → 3,45`) |
+| [ ] | **Canto Traseiro Esquerdo** | `14_canto-tras-esquerdo_x1.stl` | **1** | Igual ao original, com os 2 furos abertos para M3: passante `Ø 3,4` e rebaixo da cabeça `Ø 6,2` |
+| [ ] | **Canto Dianteiro Direito** | `13_canto-frente-direito_x1.stl` | **1** | Versão FDM recuada 1 mm para a chapa de 4 mm. Recebe 2 insertos `M3 × 6 mm` (furo `Ø 4,1 → 3,45`) |
+| [ ] | **Canto Traseiro Direito** | `15_canto-tras-direito_x1.stl` | **1** | Igual ao original, com os 2 furos abertos para M3: passante `Ø 3,4` e rebaixo da cabeça `Ø 6,2` |
 | [ ] | **Moldura Frontal Esquerda** | `06_moldura-frontal-esquerda_x1.stl` | **1** | `FrontStep` + `Surround` unidos em uma peça, com 6 furos `Ø 12,2` e rebaixo `Ø 14 × 2 mm` para o flange do botão de metal; imprimir com a face de trás na mesa |
 | [ ] | **Moldura Frontal Direita** | `07_moldura-frontal-direita_x1.stl` | **1** | Idem |
 | [ ] | **Rotary Knob** | `16_knob-do-seletor_x3.stl` | **3** | Rebaixo `Ø 12,4 × 2 mm` na base para a bucha M7 e **furo em D** no fundo (chaveta de 3,3 mm que encaixa na face plana do eixo do EC11) |
@@ -118,7 +118,7 @@
 | [ ] | **M3 × 16 mm** | Chata/Escareada Allen (*Countersunk*) | **6** | 10 | 3x cada lado — atravessam a `Moldura Frontal` e o `Front Plate`: 2 pegam em insertos da carcaça, em `(±128,5; 58,7)` e `(±65,7; −62,0)`, e 1 no espaçador de `(±69,8; 26,5)`. O escareado fica na moldura, não na chapa |
 | [ ] | **M2 × 10 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 10 | 2x por shifter — fixação dos microswitches `Omron SS-5` |
 | [ ] | **M2 × 6 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 10 | Fixação da Raspberry Pi Pico nas 4 torrezinhas do `Pico_Cradle.stl` |
-| [ ] | **M2.5 × 20 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 8 | 2x cada lado — entram pelo canto traseiro, atravessam a chapa e prendem no inserto do canto dianteiro *(medida padrão comercial; engata 4 mm no inserto)* |
+| [ ] | **M3 × 20 mm** | Cilíndrica Allen (*Cap Head*, DIN 912) | **4** | 8 | 2x cada lado — entram pelo canto traseiro, atravessam a chapa e prendem no inserto do canto dianteiro *(medida padrão comercial; engata 4 mm no inserto)* |
 | [ ] | **M4 × 20 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 8 | 2x cada lado — entram pelo punho traseiro, atravessam a chapa e prendem no inserto do punho dianteiro *(medida padrão comercial; engata 4 mm no inserto)* |
 | [ ] | **M5 × 12 mm** | Abaulada Allen (*Button Head*) | **3** | 6 | Fixação do cubo na `Rear Plate`, por dentro do volante. A placa tem só 3 furos (a 120°, círculo de 70 mm) |
 | [ ] | **M3 × 6 mm** | Sem cabeça (*Grub / Set Screw*) | **3** | 6 | Reserva dos 3 `Rotary Knobs`: quem trava o giro é o furo em D do knob; o parafuso só impede o knob de sair do eixo |
@@ -130,9 +130,8 @@
 | Status | Item | Especificação | Qtd Exata | Sugestão Compra | Onde vai |
 | :---: | --- | --- | :---: | :---: | --- |
 | [ ] | **Espaçador Sextavado M3** | **M3 × 22 mm** fêmea-fêmea, inox 304, sextavado de **4,6 mm entre faces / 5,2 mm entre cantos** (o do link do BOM original: `aliexpress.com/item/1005006060540257.html`, variação `M3` + `22mm (10Pcs)`) | **9** | 10 | Estrutura interna entre `Front Plate` e `Rear Plate`. O alojamento da carcaça tem `5,26 mm` entre faces: entra o de 4,6 (justo nos cantos) e o de 5,0; **o de 5,5 mm não entra** |
-| [ ] | **Heat Insert M3 longo** | **M3 × 4,2 mm OD × 6 mm L** (latão) | **14** | 20 | 6x no `Enclosure` (4 dos parafusos das molduras + 2 dos parafusos de baixo da chapa frontal) + 8x nos 2 `Shifter Body` (4 por shifter) |
+| [ ] | **Heat Insert M3 longo** | **M3 × 4,2 mm OD × 6 mm L** (latão) | **18** | 20 | 6x no `Enclosure` (4 dos parafusos das molduras + 2 dos parafusos de baixo da chapa frontal) + 8x nos 2 `Shifter Body` (4 por shifter) + 4x nos `Corner` frontais (2 em cada, FL e FR) |
 | [ ] | **Heat Insert M3 curto** | **M3 × 4,2 mm OD × 4 mm L** (latão) | **14** | 20 | 6x por `Shifter Lever` (2 pivô + 4 fixação do paddle) + 2x no capô GT3 |
-| [ ] | **Heat Insert M2.5** | **M2.5 × 4,0 mm OD × 6 mm L** (latão) | **4** | 10 | 2x em cada `Corner` frontal (FL e FR) |
 | [ ] | **Heat Insert M4** | **M4 × 6,0 mm OD × 6 mm L** (latão) | **4** | 10 | 2x em cada `Grip` frontal (FL e FR) |
 
 ---
@@ -159,7 +158,7 @@
 
 | Status | Ferramenta | Para quê |
 | :---: | --- | --- |
-| [ ] | **Brocas para alumínio `Ø 2,7 / 3,2 / 4,3 / 5,2 / 7,2 mm`** | Furos das chapas, se a furação for feita em casa com os gabaritos A4/A3 |
+| [ ] | **Brocas para alumínio `Ø 3,2 / 3,4 / 4,3 / 5,2 / 7,2 mm`** | Furos das chapas, se a furação for feita em casa com os gabaritos A4/A3 |
 | [ ] | **Broca escalonada até 13 mm** (ou broca de `12,2 mm`) | Os 12 furos dos botões e o furo em D do conector GX12 (lima para acertar a face reta) |
 | [ ] | **Broca escareadora 90°** | Os 18 escareados `Ø 6,6` das duas chapas |
 | [ ] | **Macho M3** | Rosca do furo lateral dos 3 knobs (parafuso de reserva) |

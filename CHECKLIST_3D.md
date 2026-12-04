@@ -22,7 +22,7 @@
 - [x] **1x Berço Isolante da Pi Pico (`Pico_Cradle.stl`)** — centralizado em `X = 0, Z = -15 mm` na face interna do `FrontPlate` (fita 3M VHB + 4 torrezinhas M2 em `47 × 11,4 mm`, furo `Ø 1,8` passante de 5,5 mm)
 - [x] **2x Molduras Frontais (`FrontCoverL Metal.stl` / `FrontCoverR Metal.stl`)** — `FrontStep` + `Surround` unidos em uma peça só por lado (`Y = -8..+1`, imprime com a face de trás na mesa), 6 furos `Ø 12,2 mm` por lado com rebaixo `Ø 14 × 2 mm` (fundo em `Y = −2,5`) para o flange do botão de metal
 - [x] **4x Grips FDM (`GripLF/LB/RF/RB FDM.stl`, os mesmos da impressão)** — esquerdo/direito, dianteiro/traseiro *(os 2 dianteiros com o lábio que abraça a chapa reduzido de 5 para 4 mm)*
-- [x] **4x Cantos (`CornerFL/BL/FR/BR FDM.stl`)** — esquerdo/direito, dianteiro/traseiro
+- [x] **4x Cantos (`CornerFL/BL/FR/BR FDM.stl`)** — esquerdo/direito, dianteiro/traseiro; furos para `M3 × 20 mm` (traseiros `Ø 3,4` com rebaixo `Ø 6,2`, dianteiros com furo de inserto `M3 × 6 mm`)
 - [x] **3x Rotary Knobs (`Rotary Knob.stl`)** — knobs dos 3 encoders rotativos frontais *(com rebaixo inferior `Ø 12,4 × 2,0 mm` sobre a bucha M7 e furo em D; base a `2,5 mm` da chapa, com o eixo de 17 mm batendo no fundo do furo)*
 - [x] **2x Corpos dos Shifters (`Shifter_Body.stl`)** — esquerdo e direito
 - [x] **2x Alavancas dos Shifters (`Shifter_Lever.stl`)** — esquerda e direita
@@ -50,9 +50,8 @@
 ## 5. Espaçadores Estruturais e Insertos Metálicos
 
 - [x] **9x Espaçadores Sextavados `M3 × 22 mm`** — inox, `4,6 mm` entre faces, entre `Front Plate` e `Rear Plate` (7x nos alojamentos da `Enclosure` + 2x livres em `±57,75, -10,87`)
-- [x] **14x Heat Inserts M3 longos (`M3 × 4,2 OD × 6 mm`)** — latão (6x nos pontos reais usados da `Enclosure` + 8x nos 2 `Shifter Body`)
+- [x] **18x Heat Inserts M3 longos (`M3 × 4,2 OD × 6 mm`)** — latão (6x nos pontos reais usados da `Enclosure` + 8x nos 2 `Shifter Body` + 4x nos `Corner` frontais FL/FR, 2 em cada)
 - [x] **14x Heat Inserts M3 curtos (`M3 × 4,2 OD × 4 mm`)** — latão (6x por `Shifter Lever`: 2 pivô + 4 paddle + 2x no capô GT3)
-- [x] **4x Heat Inserts M2.5 (`M2.5 × 4,0 OD × 6 mm`)** — latão (2x em cada `Corner` frontal FL/FR)
 - [x] **4x Heat Inserts M4 (`M4 × 6,0 OD × 6 mm`)** — latão (2x em cada `Grip` frontal FL/FR)
 
 ---
@@ -65,7 +64,7 @@
 - [x] **6x `M3 × 16 mm` Chata/Escareada (*Countersunk*)** — 3x cada lado (`FrontCover` + `Front Plate` → 2 insertos da carcaça + 1 espaçador)
 - [x] **4x `M2 × 10 mm` Cilíndrica (*Cap Head*)** — 2x por shifter (microswitches `Omron SS-5`)
 - [x] **4x `M2 × 6 mm` Cilíndrica (*Cap Head*)** — fixação da Raspberry Pi Pico nas 4 torrezinhas do `Pico_Cradle.stl`
-- [x] **4x `M2.5 × 20 mm` Cilíndrica (*Cap Head*)** — 2x cada lado (`Corners` no `Front Plate` — *ajustado de 22 mm p/ 20 mm padrão comercial*)
+- [x] **4x `M3 × 20 mm` Cilíndrica (*Cap Head*, DIN 912)** — 2x cada lado (`Corners` no `Front Plate`: furo `Ø 3,4` na chapa e no canto traseiro, inserto `M3 × 6 mm` no canto dianteiro)
 - [x] **4x `M4 × 20 mm` Cilíndrica (*Cap Head*)** — 2x cada lado (`Grips` no `Front Plate` — *ajustado de 22 mm p/ 20 mm padrão comercial*)
 - [x] **3x `M5 × 12 mm` Abaulada (*Button Head*)** — fixação do Hub / Quick Release 70 mm na `Rear Plate` *(a placa só tem 3 furos, a 120° em círculo de 70 mm)*
 - [x] **3x `M3 × 6 mm` Sem cabeça (*Grub / Set Screw*)** — reserva dos 3 `Rotary Knobs` (o giro é travado pelo furo em D)

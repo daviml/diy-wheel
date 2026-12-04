@@ -33,6 +33,10 @@ manteve o preço promo. O resto aparece no preço cheio ou com um desconto menor
 | **Total sem impressão 3D** | **≈ R$ 847** |
 
 > A tabela de resumo abaixo foi feita com os preços das páginas dos produtos. Ela é otimista: vale o carrinho.
+>
+> **Troca de 04/12/2026, depois do carrinho:** os parafusos dos cantos passaram de `M2.5 × 20` para `M3 × 20` cilíndrico,
+> e o inserto dos cantos passou a ser o `M3 × 6` (item 25). No carrinho, trocar o `M2.5 × 20` pelo `M3 × 20` e tirar o
+> inserto M2.5. Os valores do carrinho acima ainda contam os dois itens antigos. A lista passou de 32 para 31 itens.
 
 ### Carrinho enxuto (04/12/2026, o Davi tirou os itens pequenos)
 
@@ -43,8 +47,8 @@ O que saiu e como resolver:
 
 | Saiu | Como resolver |
 | --- | --- |
-| Parafusos M3, M4 e M5 | Ferragista daí |
-| Parafusos M2 × 6, M2 × 10 e M2.5 × 20 | São difíceis de achar em ferragista. Tentar loja de eletrônica ou de modelismo; se não achar, Mercado Livre |
+| Parafusos M3, M4 e M5 (o M3 × 20 cilíndrico é medida comum) | Ferragista daí |
+| Parafusos M2 × 6 e M2 × 10 | São difíceis de achar em ferragista. Tentar loja de eletrônica ou de modelismo; se não achar, Mercado Livre |
 | Sem cabeça M3 × 6 | Não precisa (só reserva) |
 | **Arruela M3 × 5 × 0,5** | **Voltar com ela.** A arruela M3 comum tem diâmetro externo de 7 mm, o mesmo do F683ZZ, e raspa na blindagem do rolamento. A do pivô tem que ter no máximo 6 mm |
 | Plugue micro-USB | Dispensável: soldar os fios do USB direto nos pontos de teste da Pico (TP2 = D−, TP3 = D+, TP1 = GND, pino 40 = VBUS). Sobram 6 mm entre a Pico e o berço para passar os fios. Conferir se o clone tem esses pontos |
@@ -52,7 +56,7 @@ O que saiu e como resolver:
 | Fio 26 AWG | Cabo de rede velho: tem 8 fios coloridos de 24 AWG |
 | Termo-retrátil, estanho | Usar o que já tem |
 | Fita VHB | Fita dupla face de espuma da ferragista, ou cola quente no berço |
-| **Insertos** (4 tipos, 36 peças) | Ver a análise das porcas na conversa de 04/12: o melhor é pedir ao maker da impressão, ou comprar só 3 pacotes |
+| **Insertos** (3 tipos, 36 peças) | Ver a análise das porcas na conversa de 04/12: o melhor é pedir ao maker da impressão, ou comprar os 3 pacotes (um por tipo) |
 
 ## Resumo
 
@@ -62,13 +66,16 @@ O que saiu e como resolver:
 | Impressão 3D (28 peças, 31 com as letras reserva) | *aguardando orçamento* | — | — |
 | Eletrônica (com o frete dos botões) | R$ 150,83 | R$ 329,50 | R$ 27,09 |
 | Mecânica dos shifters | R$ 36,61 | R$ 71,60 | R$ 7,65 |
-| Parafusos | R$ 69,90 | R$ 140,44 | R$ 14,80 |
-| Espaçadores e insertos | R$ 47,23 | R$ 86,86 | R$ 9,84 |
+| Parafusos (sem o M3 × 20, a cotar) | R$ 62,91 | R$ 122,02 | ≈ R$ 13,32 |
+| Espaçadores e insertos | R$ 40,24 | R$ 70,74 | ≈ R$ 8,38 |
 | Consumíveis (AliExpress) | R$ 38,36 | R$ 136,19 | R$ 8,02 |
-| **Subtotal AliExpress** | **R$ 342,93** | **R$ 764,59** | **R$ 67,40** |
-| **Total sem impressão 3D** (AliExpress + imposto + alumínio) | **≈ R$ 530** | **≈ R$ 1.000** | |
+| **Subtotal AliExpress** (sem o M3 × 20) | **R$ 328,95** | **R$ 730,05** | **≈ R$ 64,46** |
+| **Total sem impressão 3D** (AliExpress + imposto + alumínio, sem o M3 × 20) | **≈ R$ 515** | **≈ R$ 1.000** | |
 
-> Faltam ainda: o **orçamento da impressão 3D**; **super bonder, trava-rosca e cola quente**, que valem mais a pena
+> O imposto dos dois itens que saíram (M2.5 × 20 e inserto M2.5) não aparece item a item. Foi tirado na mesma
+> proporção do grupo (cerca de 21 %), por isso o "≈".
+
+> Faltam ainda: o **preço do M3 × 20 cilíndrico** (item 21); o **orçamento da impressão 3D**; **super bonder, trava-rosca e cola quente**, que valem mais a pena
 > numa loja daqui (não foram cotados); e o **cubo**, que entra na etapa da base.
 
 ---
@@ -151,11 +158,13 @@ Todos em **aço preto grau 10.9 ou 12.9**, menos onde está escrito.
 | 18 | [ ] | **M3 × 16** escareado (DIN 7991) | mesmo anúncio, `M3 (50 peças)` + `16mm` | 50 | 6 | R$ 6,99 | R$ 14,22 |
 | 19 | [ ] | **M2 × 10** cilíndrico (DIN 912) | [1005008304550709](https://pt.aliexpress.com/item/1005008304550709.html) `M2 (65set)` + `10mm` | 65 | 4 | R$ 6,99 | R$ 16,03 |
 | 20 | [ ] | **M2 × 6** cilíndrico (DIN 912) | mesmo anúncio, `M2 (65set)` + `6mm` | 65 | 4 | R$ 6,99 | R$ 15,65 |
-| 21 | [ ] | **M2.5 × 20** cilíndrico (DIN 912) | mesmo anúncio, `M2.5 (55set)` + `20mm` | 55 | 4 | R$ 6,99 | R$ 18,42 |
+| 21 | [ ] | **M3 × 20** cilíndrico (DIN 912) | mesmo anúncio, variação `M3` + `20mm` (conferir o tamanho do pacote) | a conferir | 4 | *a cotar* | *a cotar* |
 | 22 | [ ] | **M4 × 20** cilíndrico (DIN 912) | mesmo anúncio, `M4 (25set)` + `20mm` | 25 | 4 | R$ 6,99 | R$ 19,44 |
 | 23 | [ ] | **M3 × 6** sem cabeça (DIN 916), reserva dos knobs | [1005008575430678](https://pt.aliexpress.com/item/1005008575430678.html) `M3 (60pcs)` + `6mm` + `12.9 Carbon Steel` | 60 | 3 | R$ 6,99 | R$ 13,90 |
 
 - O anúncio dos cilíndricos (19 a 22) diz "set": vem **parafuso + porca + arruela**. As porcas sobram.
+- **Item 21 a cotar:** o M3 × 20 entrou no lugar do M2.5 × 20 depois do levantamento. Os vizinhos do mesmo anúncio
+  custam R$ 6,99 o pacote no promo. Também é medida comum de ferragista.
 - Os pacotes são grandes (50–65 peças) porque é o menor que esses anúncios vendem; mesmo assim o pacote custa menos
   que 10 unidades em loja.
 - O item 23 é opcional: a trava do knob é o furo em D; o parafuso é só reserva.
@@ -165,28 +174,28 @@ Todos em **aço preto grau 10.9 ou 12.9**, menos onde está escrito.
 | # | Status | Item | Anúncio e variação | Compra | Precisa | Promo | Cheio |
 | :---: | :---: | --- | --- | :---: | :---: | ---: | ---: |
 | 24 | [ ] | **Espaçador sextavado M3 × 22** inox, fêmea-fêmea | [1005006060540257](https://pt.aliexpress.com/item/1005006060540257.html) `M3` + `22mm (10Pcs)` | 10 | 9 | R$ 18,81 | R$ 18,81 |
-| 25 | [ ] | **Inserto M3, Ø 4,2 × 6 mm** | [1005003582355741](https://pt.aliexpress.com/item/1005003582355741.html) `M3(OD4.2mm)` + `Length 6mm 30pcs` | 30 | 14 | R$ 6,99 | R$ 16,25 |
+| 25 | [ ] | **Inserto M3, Ø 4,2 × 6 mm** | [1005003582355741](https://pt.aliexpress.com/item/1005003582355741.html) `M3(OD4.2mm)` + `Length 6mm 30pcs` | 30 | 18 | R$ 6,99 | R$ 16,25 |
 | 26 | [ ] | **Inserto M3, Ø 4,2 × 4 mm** | mesmo anúncio, `M3(OD4.2mm)` + `Length 4mm 50pcs` | 50 | 14 | R$ 6,99 | R$ 16,00 |
-| 27 | [ ] | **Inserto M2.5, Ø 4 × 6 mm** | mesmo anúncio, `M2.5(OD4mm)` + `Length 6mm 30pcs` | 30 | 4 | R$ 6,99 | R$ 16,12 |
-| 28 | [ ] | **Inserto M4, Ø 6 × 6 mm** | mesmo anúncio, `M4(OD 6mm)` + `Length 6mm 30pcs` | 30 | 4 | R$ 7,45 | R$ 19,68 |
+| 27 | [ ] | **Inserto M4, Ø 6 × 6 mm** | mesmo anúncio, `M4(OD 6mm)` + `Length 6mm 30pcs` | 30 | 4 | R$ 7,45 | R$ 19,68 |
 
 - O espaçador é o do BOM original, já conferido: 4,6 mm entre faces, entra no alojamento da carcaça.
+- O pacote de 30 insertos M3 × 6 cobre os 18 (6 da carcaça, 8 dos corpos dos shifters e 4 dos cantos dianteiros).
 
 ## 7. Consumíveis
 
 | # | Status | Item | Anúncio e variação | Promo | Cheio |
 | :---: | :---: | --- | --- | ---: | ---: |
-| 29 | [ ] | **Termo-retrátil sortido, 328 peças** | [1005008146302901](https://pt.aliexpress.com/item/1005008146302901.html) `328pcs (bags)` + `Mixed-size` | R$ 6,99 | R$ 18,59 |
-| 30 | [ ] | **Estanho 0,8 mm com fluxo, 100 g** | [1005006861860224](https://pt.aliexpress.com/item/1005006861860224.html) `0.8mm 100g 1pcs` | R$ 6,99 | R$ 37,58 |
-| 31 | [ ] | **Fita 3M VHB 4229P, 10 mm × 3 m × 1 mm** | [1005009972190961](https://pt.aliexpress.com/item/1005009972190961.html) `Width 10mm` + `3M` + `1mm` | R$ 6,99 | R$ 16,81 |
-| 32 | [ ] | **Overgrip preto (fita do punho), 6 peças** | [1005007791577870](https://pt.aliexpress.com/item/1005007791577870.html) `dry black` | R$ 17,39 | R$ 63,21 |
+| 28 | [ ] | **Termo-retrátil sortido, 328 peças** | [1005008146302901](https://pt.aliexpress.com/item/1005008146302901.html) `328pcs (bags)` + `Mixed-size` | R$ 6,99 | R$ 18,59 |
+| 29 | [ ] | **Estanho 0,8 mm com fluxo, 100 g** | [1005006861860224](https://pt.aliexpress.com/item/1005006861860224.html) `0.8mm 100g 1pcs` | R$ 6,99 | R$ 37,58 |
+| 30 | [ ] | **Fita 3M VHB 4229P, 10 mm × 3 m × 1 mm** | [1005009972190961](https://pt.aliexpress.com/item/1005009972190961.html) `Width 10mm` + `3M` + `1mm` | R$ 6,99 | R$ 16,81 |
+| 31 | [ ] | **Overgrip preto (fita do punho), 6 peças** | [1005007791577870](https://pt.aliexpress.com/item/1005007791577870.html) `dry black` | R$ 17,39 | R$ 63,21 |
 | — | [ ] | Super bonder (gel para as letras GT3) | loja local, não cotado | — | — |
 | — | [ ] | Trava-rosca azul (média) | loja local, não cotado | — | — |
 | — | [ ] | Cola quente | loja local, não cotado | — | — |
 
 - **Estanho:** com a oferta, 20 g, 50 g e 100 g custam o mesmo R$ 6,99; sem a oferta, o de 20 g sai R$ 18,72.
 - **Overgrip:** o título do anúncio é "6 Pcs"; conferir no carrinho se a cor `dry black` também vem com 6.
-- Se o Davi já tiver estanho e termo-retrátil em casa, tirar os itens 29 e 30.
+- Se o Davi já tiver estanho e termo-retrátil em casa, tirar os itens 28 e 29.
 
 ## 7b. Centro Eletrônico Uberlândia (04/12/2026)
 
@@ -218,22 +227,23 @@ Pesquisei no ML os itens em que o AliExpress parecia caro. **O AliExpress ganhou
 
 | Item | AliExpress (promo + imposto) | Mercado Livre |
 | --- | ---: | --- |
-| Parafusos (10 medidas exatas) | R$ 69,90 + ~R$ 15 | Kits de 400 a 700 peças por R$ 56 a R$ 113, sem escareado nem M2.5 × 20; avulso ~R$ 1 a unidade (Ciser M3 × 12, 20 un. por R$ 19,95) |
+| Parafusos (10 medidas exatas) | R$ 62,91 + ~R$ 13, mais o M3 × 20 a cotar | Kits de 400 a 700 peças por R$ 56 a R$ 113, sem escareado (o M3 × 20 não foi conferido nesses kits); avulso ~R$ 1 a unidade (Ciser M3 × 12, 20 un. por R$ 19,95) |
 | Insertos M3 | R$ 6,99 (30 ou 50 un.) | R$ 19,90 (30 un.), R$ 29,90 (50 un.), sem medida de diâmetro |
 | Ímã 15 × 5 | R$ 21,99 (5 un., **N52**) | R$ 40 (5 ou 10 un., só **N35**, mais fraco que o do projeto) |
 | Espaçador M3 × 22 | R$ 18,81 (10 un.) | R$ 65,90 (20 un.) e só em sextavado de 1/4" (6,35 mm), que **não entra** no alojamento de 5,26 mm |
 
 Kits sortidos do próprio AliExpress (por exemplo [1005007278965396](https://pt.aliexpress.com/item/1005007278965396.html),
 R$ 17,17 por bitola) vêm por bitola e só com cabeça abaulada. Seriam 3 kits (abaulado, escareado e cilíndrico), e o
-M2.5 × 20 e o M4 × 20 provavelmente não vêm. Não compensa.
+M3 × 20 e o M4 × 20 provavelmente não vêm. Não compensa.
 
 **O que ainda dá para cortar:**
 - Parafuso sem cabeça M3 × 6 (item 23), que é só reserva: −R$ 8,50 com imposto.
 - Estanho e termo-retrátil, se já tiver em casa: −R$ 17.
-- Ferragista em Uberlândia, só para as medidas comuns (M3 × 8, M3 × 10, M3 × 16, M4 × 20 e M5 × 12, 53 parafusos),
-  no lugar de 6 pacotes (~R$ 51 com imposto): economia estimada de R$ 10 a R$ 30, **não cotada**. M2 e M2.5 ficam no AliExpress.
+- Ferragista em Uberlândia, só para as medidas comuns (M3 × 8, M3 × 10, M3 × 16, M3 × 20, M4 × 20 e M5 × 12, 57 parafusos),
+  no lugar de 7 pacotes (~R$ 51 com imposto nos 6 já cotados, mais o M3 × 20): economia estimada de R$ 10 a R$ 30, **não cotada**.
+  Só o M2 fica no AliExpress.
 
-Com tudo isso, o total sem a impressão 3D fica perto de **R$ 480 a R$ 500**.
+Com tudo isso, o total sem a impressão 3D fica perto de **R$ 460 a R$ 480**.
 
 ## 9. Fora deste orçamento
 

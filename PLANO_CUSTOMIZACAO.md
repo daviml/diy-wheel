@@ -28,7 +28,8 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 - **9 escareados M3** na face da frente (`Ø 6,6 mm × 90°`, 1,7 mm de profundidade), feitos à mão com broca escareadora.
 - Furos de LED e os 2 rasgos dos thumb encoders **fechados**.
 - **Recorte do capô GT3 no topo (04/12/2026):** entalhe aberto para cima, centrado em `X = 0`, com fundo em `Z = 48,4`, `74,4 mm` de largura no fundo abrindo para cerca de `80 mm` na borda, cantos de `R 3,2 mm`. Sobram `1,6 mm` de alumínio entre o entalhe e o escareado do parafuso `(0; 43,50)`, que continua igual.
-- Mantidos: 2 janelas dos polegares, 4 furos `Ø 4,3` (grips), 4 furos `Ø 2,7` (cantos), 6 furos `Ø 3,2` passantes das molduras.
+- **Furos dos cantos (04/12/2026):** os 4 passaram de `Ø 2,7` para **`Ø 3,4 mm`**, para o parafuso `M3 × 20` (era `M2.5 × 20`). Posições: `(±117,14; −75,50)` e `(±107,69; −89,00)`.
+- Mantidos: 2 janelas dos polegares, 4 furos `Ø 4,3` (grips), 6 furos `Ø 3,2` passantes das molduras.
 
 **Placa traseira (original):** 9 furos M3 escareados por fora (espaçadores), 8 furos M3 dos shifters, 2 rasgos de passagem dos fios, recorte em D `11,4 × 12,2 mm` do conector GX12 e **3 furos `Ø 5,2 mm` em círculo de 70 mm** para o cubo.
 
@@ -47,7 +48,8 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 - **Grips dianteiros (`GripLF FDM.stl` / `GripRF FDM.stl`):** lábio que abraça a chapa reduzido de 5 para 4 mm.
 - **Knob dos rotativos (`Rotary Knob.stl`):** rebaixo `Ø 12,4 × 2 mm` na base para a bucha M7 do EC11. **Furo em D (04/12/2026):** chaveta no fundo do furo, dos `7,2` aos `10,5 mm` de profundidade, com a face plana a `1,6 mm` do centro, do mesmo lado do furo do parafuso. Trava o giro na face plana do eixo; o parafuso `M3 × 6` fica só de reserva.
 - **Berço da Pi Pico (`Pico_Cradle.stl`):** peça nova. Torres M2 em `47 × 11,4 mm`, furo `Ø 1,8 mm` passante.
-- **Sem alteração de geometria:** grips traseiros, 4 cantos, corpos e alavancas dos shifters.
+- **Cantos (04/12/2026), parafuso trocado de `M2.5 × 20` para `M3 × 20` cilíndrico:** nos traseiros (`CornerBL/BR FDM.stl`) o furo passante foi de `Ø 2,7` para `Ø 3,4` e o rebaixo da cabeça de `Ø 5,75` para `Ø 6,2`, com o assento no mesmo lugar (`Y = 16`). Nos dianteiros (`CornerFL/FR FDM.stl`) o furo do inserto passou a ser o do `M3 × 6 mm` (cônico `Ø 4,1 → 3,45 mm` de `Y = 1` a `−5`, igual ao do capô), com piloto `Ø 3,0` até o mesmo fundo de antes (`Y = −6`). Paredes de pelo menos `5,3 mm` em volta dos furos; só na saída do rebaixo, onde a borda de trás é arredondada, a parede fica fina (`0,7 mm`, era `0,9`).
+- **Sem alteração de geometria:** grips traseiros, corpos e alavancas dos shifters.
 
 ### 1.4. Controles e eletrônica
 - **12x botões de metal 12 mm**, cabeça alta, pino de solda, sem LED (trocados em 04/12/2026 no lugar dos `PBS-33B`). Presos por cima das molduras: a rosca de `11 mm` atravessa a moldura (`3,5 mm`) e a chapa (`4 mm`) e sobram `3,5 mm` para a porca.
@@ -73,7 +75,8 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 | Knob dos rotativos | `viewer/models/Rotary Knob.stl` |
 | Berço da Pico | `viewer/models/Pico_Cradle.stl` |
 | Placa traseira e paddles | `manufacturing/cnc-aluminio/` (originais) |
-| Grips traseiros, cantos e shifters | `manufacturing/impressao-3d/` (originais) |
+| Cantos | `viewer/models/CornerFL FDM.stl` / `CornerFR FDM.stl` / `CornerBL FDM.stl` / `CornerBR FDM.stl` |
+| Grips traseiros e shifters | `manufacturing/impressao-3d/` (originais) |
 
 Os arquivos `FrontStepL/R 3D.stl` e `SurroundL/R.stl` de `viewer/models/` ficaram sem uso depois da união.
 
@@ -155,7 +158,7 @@ Está no documento dedicado: ➡️ **[LISTA_DE_PECAS.md](LISTA_DE_PECAS.md)**
 ### Ferramentas
 - Ferro de solda com controle de temperatura (cerca de 240 °C para insertos em PETG) + estanho.
 - Chaves Allen métricas (1,5 / 2 / 2,5 / 3 mm), sendo a de 2 mm **com ponta esférica** (parafusos do capô GT3).
-- Brocas para alumínio `Ø 2,7 / 3,2 / 4,3 / 5,2 / 7,2 mm` e broca escalonada até 13 mm (furos dos botões e do GX12), se as chapas forem furadas em casa.
+- Brocas para alumínio `Ø 3,2 / 3,4 / 4,3 / 5,2 / 7,2 mm` e broca escalonada até 13 mm (furos dos botões e do GX12), se as chapas forem furadas em casa.
 - Broca escareadora 90° para M3 e macho M3 (rosca do parafuso de trava dos knobs).
 - Serrinha de metal e lima (corte do eixo dos EC11).
 - Alicate de corte, descascador de fios e multímetro.
@@ -169,8 +172,8 @@ Está no documento dedicado: ➡️ **[LISTA_DE_PECAS.md](LISTA_DE_PECAS.md)**
 5. **Instalar os insertos a quente** (empurrar reto e segurar rente até esfriar):
    - **Carcaça:** 6x `M3 × 6 mm` na face que encosta na chapa frontal, em `(±128,45; 58,72)`, `(±65,69; −61,98)` e `(±84,00; −76,82)`.
    - **Grips dianteiros:** 2x `M4 × 6 mm` em cada (4 no total).
-   - **Cantos dianteiros:** 2x `M2.5 × 6 mm` em cada (4 no total).
-   - **Corpo do shifter:** 4x `M3 × 6 mm` na base de cada (8 no total).
+   - **Cantos dianteiros:** 2x `M3 × 6 mm` em cada (4 no total), na face que encosta na chapa.
+   - **Corpo do shifter:** 4x `M3 × 6 mm` na base de cada (8 no total; 18 insertos `M3 × 6 mm` somando carcaça e cantos).
    - **Alavanca do shifter:** 6x `M3 × 4 mm` em cada: 2 no pivô + 4 da aba (12 no total).
    - **Capô GT3:** 2x `M3 × 4 mm` na face de trás, em `(±25; 53,8)` (14 insertos `M3 × 4 mm` no total).
 6. **Encaixar 7 espaçadores `M3 × 22 mm`** nos alojamentos sextavados da carcaça.
@@ -191,7 +194,7 @@ Está no documento dedicado: ➡️ **[LISTA_DE_PECAS.md](LISTA_DE_PECAS.md)**
 1. **Fixar os 2 espaçadores livres** em `(±57,75; −10,87)` com 2x `M3 × 10 mm` chatos, pela frente. **Fazer antes das molduras, porque elas cobrem esses parafusos.**
 2. **Colar o berço da Pico** com fita VHB na face de trás da chapa, centrado em `X = 0`, `Z = −15 mm`.
 3. **Grips:** montar as metades dianteira e traseira abraçando a chapa, com 2x `M4 × 20 mm` por lado, entrando pelo grip traseiro.
-4. **Cantos:** montar da mesma forma, com 2x `M2.5 × 20 mm` por lado, entrando pelo canto traseiro.
+4. **Cantos:** montar da mesma forma, com 2x `M3 × 20 mm` cilíndricos por lado, entrando pelo canto traseiro.
 5. **Posicionar a carcaça** contra a face de trás da chapa e prender com 7x `M3 × 10 mm` chatos pela frente: 5 nos espaçadores e 2 nos insertos de baixo.
 6. **Molduras frontais:** prender cada `FrontCover` com 3x `M3 × 16 mm` chatos, que atravessam a chapa e pegam em 2 insertos da carcaça e 1 espaçador.
 7. **Botões:** passar os 12 botões de metal pela frente (o flange assenta no rebaixo da moldura) e apertar as porcas por trás da chapa. Os botões passam a prender também as molduras: para tirar uma moldura é preciso soltar as porcas. A porca do 3º botão de cima `(±79,15; 36,61)` fica a cerca de 1 mm da parede da carcaça: ali usar alicate de bico ou chave fina.

@@ -4,7 +4,7 @@
 
 | Peça | Qtd. | Tamanho (mm) | Furos redondos | Recortes |
 | --- | :---: | --- | --- | --- |
-| Chapa frontal | 1 | 291,0 × 180,9 | 4 × Ø2,7 · 15 × Ø3,2 · 4 × Ø4,3 · 3 × Ø7,2 · 12 × Ø12,2 | 2 janelas dos polegares + entalhe do capô no topo |
+| Chapa frontal | 1 | 291,0 × 180,9 | 15 × Ø3,2 · 4 × Ø3,4 · 4 × Ø4,3 · 3 × Ø7,2 · 12 × Ø12,2 | 2 janelas dos polegares + entalhe do capô no topo |
 | Placa traseira | 1 | 204,9 × 140,8 | 17 × Ø3,2 · 3 × Ø5,2 | 2 rasgos dos fios + furo em D do conector |
 | Aba do shifter | 2 | 41,4 × 73,2 | nenhum | 2 rasgos de 3,1 mm + 2 janelas |
 
