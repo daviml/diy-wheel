@@ -105,7 +105,7 @@
 
 | Status | Medida | Tipo de Cabeça | Qtd Exata | Sugestão Compra | Onde vai |
 | :---: | --- | --- | :---: | :---: | --- |
-| [ ] | **M3 × 8 mm** | Abaulada Allen (*Button Head*) | **16** | 25 | 8x paddles nas alavancas + 8x shifters na `Rear Plate` |
+| [ ] | **M3 × 8 mm** | Abaulada Allen (*Button Head*) | **18** | 25 | 8x paddles nas alavancas + 8x shifters na `Rear Plate` + 2x capô GT3 (por trás da aba da carcaça) |
 | [ ] | **M3 × 10 mm** | Chata/Escareada Allen (*Countersunk*) | **18** | 25 | 9x `Rear Plate` + 9x `Front Plate` (todos em escareado `Ø 6,6 × 90°` feito à mão) |
 | [ ] | **M3 × 10 mm** | Abaulada Allen (*Button Head*) | **4** | 8 | 2x por shifter — pivô dos rolamentos `F683zz` |
 | [ ] | **M3 × 16 mm** | Chata/Escareada Allen (*Countersunk*) | **6** | 10 | 3x cada lado — fixação das `Molduras Frontais` (`FrontCover`) no `Front Plate` |
@@ -124,7 +124,7 @@
 | :---: | --- | --- | :---: | :---: | --- |
 | [ ] | **Espaçador Sextavado M3** | **M3 × 22 mm** rosca interna (aço) | **9** | 10 | Estrutura interna entre `Front Plate` e `Rear Plate` (rigidez do volante) |
 | [ ] | **Heat Insert M3 longo** | **M3 × 4,2 mm OD × 6 mm L** (latão) | **14** | 20 | 6x no `Enclosure` (pontos realmente usados) + 8x nos 2 `Shifter Body` (4 por shifter) |
-| [ ] | **Heat Insert M3 curto** | **M3 × 4,2 mm OD × 4 mm L** (latão) | **12** | 20 | 6x por `Shifter Lever` (2 pivô + 4 fixação do paddle) |
+| [ ] | **Heat Insert M3 curto** | **M3 × 4,2 mm OD × 4 mm L** (latão) | **14** | 20 | 6x por `Shifter Lever` (2 pivô + 4 fixação do paddle) + 2x no capô GT3 |
 | [ ] | **Heat Insert M2.5** | **M2.5 × 4,0 mm OD × 6 mm L** (latão) | **4** | 10 | 2x em cada `Corner` frontal (FL e FR) |
 | [ ] | **Heat Insert M4** | **M4 × 6,0 mm OD × 6 mm L** (latão) | **4** | 10 | 2x em cada `Grip` frontal (FL e FR) |
 

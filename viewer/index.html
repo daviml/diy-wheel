@@ -668,10 +668,10 @@
         parts: [
           { id: 'standoffsM3',     label: 'Espaçadores M3×22 mm (9x)' },
           { id: 'heatInsertsM3L',  label: 'Heat Inserts M3×6 mm (14x)' },
-          { id: 'heatInsertsM3S',  label: 'Heat Inserts M3×4 mm (12x)' },
+          { id: 'heatInsertsM3S',  label: 'Heat Inserts M3×4 mm (14x)' },
           { id: 'heatInsertsM25',  label: 'Heat Inserts M2.5×6 mm (4x)' },
           { id: 'heatInsertsM4',   label: 'Heat Inserts M4×6 mm (4x)' },
-          { id: 'screwsM3',        label: 'Parafusos Allen M3 (44x)' },
+          { id: 'screwsM3',        label: 'Parafusos Allen M3 (46x)' },
           { id: 'screwsM2',        label: 'Parafusos Allen M2 (8x)' },
           { id: 'screwsGrips',     label: 'Parafusos M4 & M2.5 (8x)' },
           { id: 'screwsQRKnob',    label: 'Parafusos M5 QR & M3 Knob (6x)' },
@@ -681,7 +681,7 @@
         title: 'Impressão 3D (FDM)',
         parts: [
           { id: 'enclosure',     label: 'Carcaça (2 metades + 4 pinos)' },
-          { id: 'gt3Hood',       label: 'Capô GT3 + 2 pinos (colado)' },
+          { id: 'gt3Hood',       label: 'Capô GT3 (2 parafusos M3 por trás)' },
           { id: 'picoCradle',    label: 'Berço Pi Pico (3D)' },
           { id: 'frontCoverL',   label: 'Moldura Frontal Esq. (FrontStep+Surround)' },
           { id: 'frontCoverR',   label: 'Moldura Frontal Dir. (FrontStep+Surround)' },
@@ -808,12 +808,12 @@
       { file: 'Enclosure Pin.stl', group: 'enclosure', mat: 'pinPlastic', explode: 42, pos: [0, 20.0,  51.2] },
       { file: 'Enclosure Pin.stl', group: 'enclosure', mat: 'pinPlastic', explode: 42, pos: [0, 13.0, -72.6] },
       { file: 'Enclosure Pin.stl', group: 'enclosure', mat: 'pinPlastic', explode: 42, pos: [0, 20.0, -72.6] },
-      // Capo GT3: peca separada, encaixa no entalhe da chapa e cola na aba da carcaca (2 pinos Ø5 x 7,6 mm)
+      // Capo GT3: peca separada; a chave (Y 1..4,85) encaixa no entalhe da chapa, o corpo da frente (Y 1..-4,5)
+      // desce ate Z = 38 por cima do parafuso central e e preso por 2 parafusos M3 x 8 que entram por tras da aba
+      // da carcaca (Y = 9) em 2 insertos M3 x 4 no capo, em (±25; 53,8). Sem cola, sem pinos.
       { file: 'GT3 Hood.stl', group: 'gt3Hood', mat: 'enclosure', explode: -34 },
-      // Tinta das letras GT3 (0,25 mm no fundo do rebaixo de 0,8 mm) - so no visualizador
+      // Tinta das letras GT3 (0,25 mm no fundo do rebaixo das letras: painel 0,6 mm + letras 0,8 mm) - so no visualizador
       { file: 'GT3 Inlay.stl', group: 'gt3Hood', mat: 'gt3Paint', explode: -34 },
-      { file: 'GT3 Pin.stl', group: 'gt3Hood', mat: 'pinPlastic', explode: -16, pos: [-25.0, 1.2, 53.8] },
-      { file: 'GT3 Pin.stl', group: 'gt3Hood', mat: 'pinPlastic', explode: -16, pos: [ 25.0, 1.2, 53.8] },
       { file: 'AMR RearPlate.stl', group: 'rearplate', mat: 'aluminum', explode: 72, uv: true },
     ];
 
@@ -1509,7 +1509,7 @@
     }
 
     // Place all 3 EC11 encoders at exact FrontPlate rotary hole coordinates
-    [[-33.0, 19.0], [33.0, 19.0], [0.0, -52.0]].forEach(([x, z]) => createEC11Encoder(x, z));
+    [[-33.0, 11.5], [33.0, 11.5], [0.0, -52.0]].forEach(([x, z]) => createEC11Encoder(x, z));
 
     // --- Procedural GX12-4 Panel-Mount Aviation Connector (1x on RearPlate cutout) ---
     // Exact RearPlate cutout: center (X = 43.00, Z = -49.91), Ø 12.20 mm D-hole, Y = 27.00..31.00 (4 mm plate)
@@ -2102,7 +2102,7 @@
         registerExplode(m, 79);
       });
 
-      // 3. 12x Heat Inserts M3 x 4 mm in Left & Right Shifter Levers (8x paddle + 4x pivot)
+      // 3. 12x Heat Inserts M3 x 4 mm in Left & Right Shifter Levers (8x paddle + 4x pivot) (+2 no capo GT3, ver 3b = 14x)
       const tilt = THREE.MathUtils.degToRad(7.511);
       function placeInShifterLocal(obj, isLeft, targetGroup, explodeVal) {
         if (isLeft) {
@@ -2146,6 +2146,16 @@
         registerExplode(pivTop, 6);
 
         placeInShifterLocal(pivWrap, isLeft, partGroups.heatInsertsM3S, 110);
+      });
+
+      // 3b. 2x Heat Inserts M3 x 4 mm no Capo GT3 (boca na face de tras Y = 4,85 -> fundo em Y = 0,85), em (±25; 53,8)
+      [-25.0, 25.0].forEach((x) => {
+        const m = new THREE.Mesh(hiM3SGeo, brassMat);
+        m.position.set(x, 4.85, 53.8);
+        m.scale.y = -1; // boca em Y = 4,85, entra no sentido -Y
+        m.castShadow = true;
+        partGroups.heatInsertsM3S.add(m);
+        registerExplode(m, -26);
       });
 
       // 4. 4x Heat Inserts M2.5 x 6 mm in Front Corners (CornerFL / CornerFR, Y = +1.00 -> -5.00)
@@ -2281,7 +2291,12 @@
         registerExplode(obj, explodeVal);
       }
 
-      // === 1. M3 x 8 mm Button Head (16x) ===
+      // === 1. M3 x 8 mm Button Head (18x) ===
+      // 1a) 2x do capo GT3: entram por tras da aba da carcaca (cabeca em Y = 9,0, rosca no sentido -Y)
+      //     nos 2 insertos M3 x 4 do capo, em (±25; 53,8); explodem para tras junto com a carcaca
+      [[-25.0, 53.8], [25.0, 53.8]].forEach(([x, z]) => {
+        addYScrew(geoM3x8Btn, x, 9.0, z, -1, partGroups.screwsM3, 56);
+      });
       // (os 2 dos espacadores livres viraram M3 x 10 escareados, ver 2b: a chapa nao tem mais rebaixos)
       // 1b) 8x from inside RearPlate (Y=27.0 -> +Y) into the 2 Shifter Bodies
       [
@@ -2392,7 +2407,7 @@
       // === 10. M3 x 4 mm Grub / Set Screws (3x — Rotary Knobs clamping EC11 D-shaft flat at +Z) ===
       const geoM3x4Radial = geoM3x4Grub.clone();
       geoM3x4Radial.rotateX(-Math.PI / 2); // maps +Y -> -Z (pointing radially inward from +Z onto D-shaft flat!)
-      [[-33.0, 19.0], [33.0, 19.0], [0.0, -52.0]].forEach(([x, z]) => {
+      [[-33.0, 11.5], [33.0, 11.5], [0.0, -52.0]].forEach(([x, z]) => {
         const m = new THREE.Mesh(geoM3x4Radial, screwMat);
         // Knob sits at Y = -1.0; grub hole is at Z_stl = 6.0 -> CAD Y = -7.0, radial from z+5.5 inward to z+1.5
         m.position.set(x, -7.0, z + 5.5);
@@ -2482,8 +2497,8 @@
 
       // 3 encoders EC11: pinos A, C (GND), B em Z-5 do centro
       const enc = [
-        { n: 'direito', x: 33, z: 19, a: PIN.GP6, b: PIN.GP7, g: PIN.GND8, via: [[36, 0, 4], [38, 0, -30], [12, 0, -31]] },
-        { n: 'esquerdo', x: -33, z: 19, a: PIN.GP9, b: PIN.GP8, g: PIN.GND13, via: [[-36, 0, 4], [-38, 0, -30], [-12, 0, -31]] },
+        { n: 'direito', x: 33, z: 11.5, a: PIN.GP6, b: PIN.GP7, g: PIN.GND8, via: [[36, 0, 4], [38, 0, -30], [12, 0, -31]] },
+        { n: 'esquerdo', x: -33, z: 11.5, a: PIN.GP9, b: PIN.GP8, g: PIN.GND13, via: [[-36, 0, 4], [-38, 0, -30], [-12, 0, -31]] },
         { n: 'central', x: 0, z: -52, a: PIN.GP16, b: PIN.GP17, g: PIN.GND23, via: [[-30, 0, -40], [-34, 0, -8], [-28, 0, 0]] },
       ];
       enc.forEach((e) => {
@@ -2580,8 +2595,8 @@
         // bottom Ø12.4 x 2.0 mm recess clears the M7 bushing tip at Y = -2.0 by 1.0 mm)
         if (rotGeo) {
           const rotPositions = [
-            [-33.0, -1.0,  19.0],
-            [ 33.0, -1.0,  19.0],
+            [-33.0, -1.0,  11.5],
+            [ 33.0, -1.0,  11.5],
             [  0.0, -1.0, -52.0],
           ];
           rotPositions.forEach(([x, y, z]) => {

@@ -7,7 +7,7 @@
 
 ## 1. Peças em Alumínio (Corte Próprio)
 
-- [x] **1x Chapa Frontal (`AMR FrontPlate.stl` — 4 mm, lisa, sem rebaixos)** — ocupa `Y = 1..5` (face de trás no mesmo lugar da original); 12 furos `Ø 12,2 mm` (botões `PBS-33B`), 3 furos `Ø 7,2 mm` (rosca M7 dos EC11), **9 escareados M3 feitos à mão na face da frente** (`Ø 6,6 × 90°`), rasgos dos thumb encoders e furos de LED fechados
+- [x] **1x Chapa Frontal (`AMR FrontPlate.stl` — 4 mm, lisa, sem rebaixos)** — ocupa `Y = 1..5` (face de trás no mesmo lugar da original); 12 furos `Ø 12,2 mm` (botões `PBS-33B`), 3 furos `Ø 7,2 mm` (rosca M7 dos EC11, em `(±33; 11,5)` e `(0; −52)`), **9 escareados M3 feitos à mão na face da frente** (`Ø 6,6 × 90°`), rasgos dos thumb encoders e furos de LED fechados
 - [x] **1x Placa Traseira (`AMR RearPlate.stl` — 4 mm)** — furação 70 mm (QR), shifters e recorte GX12-4
 - [x] **2x Abas dos Shifters (`AMR Paddle.stl` — 4 mm)** — borboleta esquerda e direita
 
@@ -48,7 +48,7 @@
 
 - [x] **9x Espaçadores Sextavados `M3 × 22 mm`** — aço, entre `Front Plate` e `Rear Plate` (7x nos alojamentos da `Enclosure` + 2x livres em `±57,75, -10,87`)
 - [x] **14x Heat Inserts M3 longos (`M3 × 4,2 OD × 6 mm`)** — latão (6x nos pontos reais usados da `Enclosure` + 8x nos 2 `Shifter Body`)
-- [x] **12x Heat Inserts M3 curtos (`M3 × 4,2 OD × 4 mm`)** — latão (6x por `Shifter Lever`: 2 pivô + 4 paddle)
+- [x] **14x Heat Inserts M3 curtos (`M3 × 4,2 OD × 4 mm`)** — latão (6x por `Shifter Lever`: 2 pivô + 4 paddle + 2x no capô GT3)
 - [x] **4x Heat Inserts M2.5 (`M2.5 × 4,0 OD × 6 mm`)** — latão (2x em cada `Corner` frontal FL/FR)
 - [x] **4x Heat Inserts M4 (`M4 × 6,0 OD × 6 mm`)** — latão (2x em cada `Grip` frontal FL/FR)
 
@@ -56,7 +56,7 @@
 
 ## 6. Parafusos (Allen Preto Oxidado / Inox — 100% medidas comerciais padrão)
 
-- [x] **16x `M3 × 8 mm` Abaulada (*Button Head*)** — 8x paddles + 8x shifters na `Rear Plate`
+- [x] **18x `M3 × 8 mm` Abaulada (*Button Head*)** — 8x paddles + 8x shifters na `Rear Plate` + 2x capô GT3 (por trás da aba da carcaça)
 - [x] **18x `M3 × 10 mm` Chata/Escareada (*Countersunk*)** — 9x `Rear Plate` (todos os 9 espaçadores) + 9x `Front Plate` (7 espaçadores + 2 insertos inferiores da `Enclosure`)
 - [x] **4x `M3 × 10 mm` Abaulada (*Button Head*)** — 2x por shifter (pivô dos rolamentos `F683zz`)
 - [x] **6x `M3 × 16 mm` Chata/Escareada (*Countersunk*)** — 3x cada lado (`FrontCover` no `Front Plate`)

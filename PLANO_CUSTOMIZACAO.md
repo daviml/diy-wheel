@@ -24,7 +24,7 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 **Chapa frontal adaptada (`viewer/models/AMR FrontPlate.stl`):**
 - Passou de 5 mm com rebaixo fresado de 1 mm para **4 mm lisa**. A face de trás ficou no mesmo lugar, então nada atrás dela mudou de posição.
 - **12 furos `Ø 12,2 mm`** para os botões `PBS-33B` (10 originais + 2 no lugar dos funky switches).
-- **3 furos `Ø 7,2 mm`** para a rosca M7 dos encoders EC11 (eram `Ø 18 mm`).
+- **3 furos `Ø 7,2 mm`** para a rosca M7 dos encoders EC11 (eram `Ø 18 mm`): os 2 de cima em `(±33; 11,5)` e o central em `(0; −52)`. **Em 04/12/2026 os 2 de cima desceram `7,5 mm`** (estavam em `(±33; 19)`) e ficaram alinhados com a 4ª fileira de botões (`Z = 11,48`), para o capô GT3 maior caber acima dos knobs.
 - **9 escareados M3** na face da frente (`Ø 6,6 mm × 90°`, 1,7 mm de profundidade), feitos à mão com broca escareadora.
 - Furos de LED e os 2 rasgos dos thumb encoders **fechados**.
 - **Recorte do capô GT3 no topo (04/12/2026):** entalhe aberto para cima, centrado em `X = 0`, com fundo em `Z = 48,4`, `74,4 mm` de largura no fundo abrindo para cerca de `80 mm` na borda, cantos de `R 3,2 mm`. Sobram `1,6 mm` de alumínio entre o entalhe e o escareado do parafuso `(0; 43,50)`, que continua igual.
@@ -35,8 +35,15 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 ### 1.3. Peças impressas adaptadas
 - **Moldura frontal (`FrontCoverL.stl` / `FrontCoverR.stl`):** `FrontStep` + `Surround` unidos em **uma peça por lado**. Furos de `Ø 17,8–18,0 mm` para o bisel dos botões. Imprimir com a face de trás na mesa.
 - **Relevos das molduras iguais nos dois lados (04/12/2026):** a direita passou a ser o espelho da esquerda. Cada lado tem 2 elevações entre os 3 botões de cima, 1 elevação igual entre o 4º e o 5º botão (no lugar da antiga marquinha rebaixada), o 5º sem proteção e o 6º com meia proteção. Saíram os anéis de proteção do 1º e do 4º botão da direita. Todas as elevações vão até `Y = −8`.
-- **Capô GT3 (04/12/2026), peça separada colada:** `viewer/models/GT3 Hood.stl`. Entra no entalhe da chapa (folga de `0,2 mm`) e fica `5,5 mm` à frente dela (`Y = −4,5`), de `Z = 48,6` até a borda de cima. Letras `GT3` rebaixadas `0,8 mm` (cada uma `10,5 × 4,6 mm`, traço de `1,15 mm`), para preencher com tinta clara. Imprimir com as letras para cima. A **carcaça** ganhou só uma **aba plana de 4 mm** rente à face da frente (`Y = 5..9`), com **2 furos passantes `Ø 5,3 mm`** em `(±25; 53,8)`; o capô tem 2 furos cegos iguais, de `4 mm`. **2 pinos impressos `Ø 5 × 7,6 mm`** (`GT3 Pin.stl`) alinham as peças; colar com super bonder (lixar as faces se for PETG). `GT3 Inlay.stl` é só a tinta no visualizador, não é peça.
-- **Carcaça (`AMR Enclosure L.stl` + `AMR Enclosure R.stl`):** laterais dos thumb encoders lisas, 2 furos traseiros fechados e alívios na antiga moldura de apoio da PCB atrás dos botões (em 04/12/2026 o de `(±79,15; 36,61)` foi preenchido a pedido, deixando a nervura entre sextavados reta com `3,5 mm`; o de `(±66,25; −23,22)` saiu junto com a nervura removida). **Cortada ao meio em `X = 0` (04/12/2026): duas metades de `139 × 172 mm`, que cabem em mesa comum.** Por dentro, 2 blocos de emenda rentes à face da frente (em cima `Z = 46,5..56,5`, embaixo `Z = −77,5..−68`, `±9 mm` em X, `Y = 5..24`), com 4 furos `Ø 5,3 × 6,5 mm` por metade em `(Y; Z) = (13; 51,2)`, `(20; 51,2)`, `(13; −72,6)` e `(20; −72,6)`. **4 pinos impressos `Ø 5 × 12 mm`** (`Enclosure Pin.stl`) + super bonder. O corte passa pelo meio do alojamento sextavado do espaçador `(0; 43,50)`; o capô GT3, colado nas duas metades, serve de tala em cima. **Limpeza de 04/12/2026:** removidos os apoios da PCB e dos lightguards que ficaram sem uso — postes em `(±101,3; 58,2)`, `(±60,7; 57,5)`, `(±78,8; 22,8)`, `(±53,5; 17,5)`, `(±51,5; −21)`, `(±57,7; −56)` e `(±20,7; −52)` com suas nervuras, e as 2 orelhas do antigo thumb encoder em cada parede lateral. Ficam paredes, alojamentos sextavados, bossas dos insertos e blocos de emenda (`51,5 cm³` por metade). Sobrou no lugar do poste `(±78,8; 22,8)` uma **nervura reta de reforço** da parede ao sextavado `(±70; 26,5)`: `3 mm` de largura, `Y = 10,1..18,1` (`51,7 cm³` por metade).
+- **Capô GT3 (04/12/2026), peça separada, parafusada por trás (sem cola e sem pinos):** `viewer/models/GT3 Hood.stl` (gerado por script a partir do capô anterior).
+  - **Chave do entalhe** (`Y = 1..4,85`): mesmo contorno do entalhe da chapa (folga de `0,2 mm`), `0,15 mm` mais curta que a chapa, para os parafusos puxarem o corpo da frente contra a chapa e não a chave contra a carcaça.
+  - **Corpo da frente** (`Y = 1..−4,5`, `5,5 mm` à frente da chapa): mesmo topo e mesmos cantos de cima do capô anterior, laterais prolongadas na mesma inclinação (`0,208 mm` por mm) até **`Z = 38`**, cantos de baixo `R 5`. Desce por cima do parafuso central `(0; 43,5)`, com alívio `Ø 7,6 × 0,6 mm` atrás da cabeça. Borda com o **mesmo perfil das molduras** (parede reta, rampa, patamar e raio de `1,5 mm`).
+  - **Painel rebaixado `0,6 mm`** no topo plano (toque do Mustang GT3), com as **letras `GT3` 1,3× maiores** (`51,4 × 6,0 mm` no conjunto) rebaixadas mais `0,8 mm`, para preencher com tinta clara. Sobram `1,6 mm` entre as letras e a borda do painel.
+  - **Fixação:** 2 insertos `M3 × 4 mm` na face de trás em `(±25; 53,8)` (furo cônico `Ø 4,1 → 3,45 mm`, igual ao da alavanca do shifter, `5 mm` de fundo) e **2 parafusos `M3 × 8 mm` abaulados** que entram por trás da aba da carcaça.
+  - **Impressão:** letras para cima (face de trás da chave na mesa). Suporte só sob a aba de baixo do corpo da frente, que fica `~3,85 mm` acima da mesa.
+  - `GT3 Inlay.stl` é só a tinta no visualizador, não é peça.
+  - A **carcaça** tem uma **aba plana de 4 mm** rente à face da frente (`Y = 5..9`), agora com **2 furos passantes `Ø 3,4 mm`** em `(±25; 53,8)` para os M3 (eram `Ø 5,3` para pinos colados). Logo atrás da aba há um **alívio `Ø 6,4 mm`** (`Y = 9..12,1`) para a cabeça abaulada do parafuso, que sem ele encostava na prateleira da carcaça; sobram `2 mm` de parede no teto.
+- **Carcaça (`AMR Enclosure L.stl` + `AMR Enclosure R.stl`):** laterais dos thumb encoders lisas, 2 furos traseiros fechados e alívios na antiga moldura de apoio da PCB atrás dos botões (em 04/12/2026 o de `(±79,15; 36,61)` foi preenchido a pedido, deixando a nervura entre sextavados reta com `3,5 mm`; o de `(±66,25; −23,22)` saiu junto com a nervura removida). **Cortada ao meio em `X = 0` (04/12/2026): duas metades de `139 × 172 mm`, que cabem em mesa comum.** Por dentro, 2 blocos de emenda rentes à face da frente (em cima `Z = 46,5..56,5`, embaixo `Z = −77,5..−68`, `±9 mm` em X, `Y = 5..24`), com 4 furos `Ø 5,3 × 6,5 mm` por metade em `(Y; Z) = (13; 51,2)`, `(20; 51,2)`, `(13; −72,6)` e `(20; −72,6)`. **4 pinos impressos `Ø 5 × 12 mm`** (`Enclosure Pin.stl`) + super bonder. O corte passa pelo meio do alojamento sextavado do espaçador `(0; 43,50)`; o capô GT3, parafusado nas duas metades (1 M3 em cada), serve de tala em cima. **Limpeza de 04/12/2026:** removidos os apoios da PCB e dos lightguards que ficaram sem uso — postes em `(±101,3; 58,2)`, `(±60,7; 57,5)`, `(±78,8; 22,8)`, `(±53,5; 17,5)`, `(±51,5; −21)`, `(±57,7; −56)` e `(±20,7; −52)` com suas nervuras, e as 2 orelhas do antigo thumb encoder em cada parede lateral. Ficam paredes, alojamentos sextavados, bossas dos insertos e blocos de emenda (`51,5 cm³` por metade). Sobrou no lugar do poste `(±78,8; 22,8)` uma **nervura reta de reforço** da parede ao sextavado `(±70; 26,5)`: `3 mm` de largura, `Y = 10,1..18,1` (`51,7 cm³` por metade).
 - **Grips dianteiros (`GripLF FDM.stl` / `GripRF FDM.stl`):** lábio que abraça a chapa reduzido de 5 para 4 mm.
 - **Knob dos rotativos (`Rotary Knob.stl`):** rebaixo `Ø 12,4 × 2 mm` na base para a bucha M7 do EC11.
 - **Berço da Pi Pico (`Pico_Cradle.stl`):** peça nova. Torres M2 em `47 × 11,4 mm`, furo `Ø 1,8 mm` passante.
@@ -60,6 +67,7 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 | Chapa frontal | `viewer/models/AMR FrontPlate.stl` *(falta gerar DXF/STEP de corte)* |
 | Moldura frontal L/R | `viewer/models/FrontCoverL.stl` / `FrontCoverR.stl` |
 | Carcaça (2 metades) + 4 pinos | `viewer/models/AMR Enclosure L.stl` / `R.stl` + `Enclosure Pin.stl` |
+| Capô GT3 | `viewer/models/GT3 Hood.stl` |
 | Grips dianteiros | `viewer/models/GripLF FDM.stl` / `GripRF FDM.stl` |
 | Knob dos rotativos | `viewer/models/Rotary Knob.stl` |
 | Berço da Pico | `viewer/models/Pico_Cradle.stl` |
@@ -145,7 +153,7 @@ Está no documento dedicado: ➡️ **[LISTA_DE_PECAS.md](LISTA_DE_PECAS.md)**
 
 ### Ferramentas
 - Ferro de solda com controle de temperatura (cerca de 240 °C para insertos em PETG) + estanho.
-- Chaves Allen métricas (1,5 / 2 / 2,5 / 3 mm).
+- Chaves Allen métricas (1,5 / 2 / 2,5 / 3 mm), sendo a de 2 mm **com ponta esférica** (parafusos do capô GT3).
 - Broca escareadora 90° para M3 e macho M3 (rosca do parafuso de trava dos knobs).
 - Serrinha de metal e lima (corte do eixo dos EC11).
 - Alicate de corte, descascador de fios e multímetro.
@@ -162,6 +170,7 @@ Está no documento dedicado: ➡️ **[LISTA_DE_PECAS.md](LISTA_DE_PECAS.md)**
    - **Cantos dianteiros:** 2x `M2.5 × 6 mm` em cada (4 no total).
    - **Corpo do shifter:** 4x `M3 × 6 mm` na base de cada (8 no total).
    - **Alavanca do shifter:** 6x `M3 × 4 mm` em cada: 2 no pivô + 4 da aba (12 no total).
+   - **Capô GT3:** 2x `M3 × 4 mm` na face de trás, em `(±25; 53,8)` (14 insertos `M3 × 4 mm` no total).
 6. **Encaixar 7 espaçadores `M3 × 22 mm`** nos alojamentos sextavados da carcaça.
 
 ### Fase 2 — Shifters magnéticos (2x)
@@ -185,6 +194,8 @@ Está no documento dedicado: ➡️ **[LISTA_DE_PECAS.md](LISTA_DE_PECAS.md)**
 6. **Molduras frontais:** prender cada `FrontCover` com 3x `M3 × 16 mm` chatos, que atravessam a chapa e pegam em 2 insertos da carcaça e 1 espaçador.
 7. **Botões:** passar os 12 `PBS-33B` pela frente (pelo furo da moldura, assentando na chapa) e apertar as porcas por trás.
 8. **Encoders:** encaixar os 3 `EC11` por trás, com o corpo encostado na chapa, e apertar a porca M7 pela frente.
+9. **Capô GT3:** só depois de apertar o parafuso central da chapa `(0; 43,50)` (passo 5), porque o capô cobre a cabeça dele. Encaixar a chave do capô no entalhe da chapa e, por dentro da carcaça (placa traseira ainda fora), passar 2x `M3 × 8 mm` abaulados pelos furos da aba nos insertos do capô. Não dá para entrar reto por trás: a parede de trás da carcaça cobre esse ponto. Usar a chave Allen de 2 mm de ponta esférica, inclinada uns `18–25°` para baixo, entrando pela abertura da placa traseira.
+   - **Para tirar o capô:** tirar a placa traseira e soltar os 2 M3 por dentro.
 
 ### Fase 5 — Elétrica e testes (antes de fechar)
 1. **Parafusar a Pico no berço** com 4x `M2 × 6 mm`.
