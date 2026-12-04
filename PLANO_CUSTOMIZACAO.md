@@ -1,6 +1,6 @@
 # Plano de Customização e Manual de Montagem — Volante AMR GT3 (Versão DIY Econômica)
 
-> **Status (03/12/2026):** modelo adaptado e conferido no visualizador (`viewer/`), com interferência zero entre todas as peças e componentes.
+> **Status (04/12/2026):** modelo adaptado e conferido no visualizador (`viewer/`), com interferência zero entre todas as peças e componentes.
 > As peças adaptadas estão em `viewer/models/`. A pasta `manufacturing/` e os `.step` ainda são os **originais do Kodai AMR v1.03** e **não devem ser enviados para fabricação** nas peças listadas na seção 1.6.
 > Lista de compras: [LISTA_DE_PECAS.md](LISTA_DE_PECAS.md). Status de cada componente no modelo: [CHECKLIST_3D.md](CHECKLIST_3D.md).
 
@@ -27,20 +27,23 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 - **3 furos `Ø 7,2 mm`** para a rosca M7 dos encoders EC11 (eram `Ø 18 mm`).
 - **9 escareados M3** na face da frente (`Ø 6,6 mm × 90°`, 1,7 mm de profundidade), feitos à mão com broca escareadora.
 - Furos de LED e os 2 rasgos dos thumb encoders **fechados**.
+- **Recorte do capô GT3 no topo (04/12/2026):** entalhe aberto para cima, centrado em `X = 0`, com fundo em `Z = 48,4`, `74,4 mm` de largura no fundo abrindo para cerca de `80 mm` na borda, cantos de `R 3,2 mm`. Sobram `1,6 mm` de alumínio entre o entalhe e o escareado do parafuso `(0; 43,50)`, que continua igual.
 - Mantidos: 2 janelas dos polegares, 4 furos `Ø 4,3` (grips), 4 furos `Ø 2,7` (cantos), 6 furos `Ø 3,2` passantes das molduras.
 
 **Placa traseira (original):** 9 furos M3 escareados por fora (espaçadores), 8 furos M3 dos shifters, 2 rasgos de passagem dos fios, recorte em D `11,4 × 12,2 mm` do conector GX12 e **3 furos `Ø 5,2 mm` em círculo de 70 mm** para o cubo.
 
 ### 1.3. Peças impressas adaptadas
 - **Moldura frontal (`FrontCoverL.stl` / `FrontCoverR.stl`):** `FrontStep` + `Surround` unidos em **uma peça por lado**. Furos de `Ø 17,8–18,0 mm` para o bisel dos botões. Imprimir com a face de trás na mesa.
-- **Carcaça (`AMR Enclosure.stl`):** laterais dos thumb encoders lisas, 2 furos traseiros fechados e 4 alívios na antiga moldura de apoio da PCB, atrás dos botões em `(±66,25; −23,22)` e `(±79,15; 36,61)`. **Peça única de `277 × 172 mm`: exige impressora com mesa de 300 mm ou mais.**
+- **Relevos das molduras iguais nos dois lados (04/12/2026):** a direita passou a ser o espelho da esquerda. Cada lado tem 2 elevações entre os 3 botões de cima, 1 elevação igual entre o 4º e o 5º botão (no lugar da antiga marquinha rebaixada), o 5º sem proteção e o 6º com meia proteção. Saíram os anéis de proteção do 1º e do 4º botão da direita. Todas as elevações vão até `Y = −8`.
+- **Capô GT3 (04/12/2026), peça separada colada:** `viewer/models/GT3 Hood.stl`. Entra no entalhe da chapa (folga de `0,2 mm`) e fica `5,5 mm` à frente dela (`Y = −4,5`), de `Z = 48,6` até a borda de cima. Letras `GT3` rebaixadas `0,8 mm` (cada uma `10,5 × 4,6 mm`, traço de `1,15 mm`), para preencher com tinta clara. Imprimir com as letras para cima. A **carcaça** ganhou só uma **aba plana de 4 mm** rente à face da frente (`Y = 5..9`), com **2 furos passantes `Ø 5,3 mm`** em `(±25; 53,8)`; o capô tem 2 furos cegos iguais, de `4 mm`. **2 pinos impressos `Ø 5 × 7,6 mm`** (`GT3 Pin.stl`) alinham as peças; colar com super bonder (lixar as faces se for PETG). `GT3 Inlay.stl` é só a tinta no visualizador, não é peça.
+- **Carcaça (`AMR Enclosure L.stl` + `AMR Enclosure R.stl`):** laterais dos thumb encoders lisas, 2 furos traseiros fechados e alívios na antiga moldura de apoio da PCB atrás dos botões (em 04/12/2026 o de `(±79,15; 36,61)` foi preenchido a pedido, deixando a nervura entre sextavados reta com `3,5 mm`; o de `(±66,25; −23,22)` saiu junto com a nervura removida). **Cortada ao meio em `X = 0` (04/12/2026): duas metades de `139 × 172 mm`, que cabem em mesa comum.** Por dentro, 2 blocos de emenda rentes à face da frente (em cima `Z = 46,5..56,5`, embaixo `Z = −77,5..−68`, `±9 mm` em X, `Y = 5..24`), com 4 furos `Ø 5,3 × 6,5 mm` por metade em `(Y; Z) = (13; 51,2)`, `(20; 51,2)`, `(13; −72,6)` e `(20; −72,6)`. **4 pinos impressos `Ø 5 × 12 mm`** (`Enclosure Pin.stl`) + super bonder. O corte passa pelo meio do alojamento sextavado do espaçador `(0; 43,50)`; o capô GT3, colado nas duas metades, serve de tala em cima. **Limpeza de 04/12/2026:** removidos os apoios da PCB e dos lightguards que ficaram sem uso — postes em `(±101,3; 58,2)`, `(±60,7; 57,5)`, `(±78,8; 22,8)`, `(±53,5; 17,5)`, `(±51,5; −21)`, `(±57,7; −56)` e `(±20,7; −52)` com suas nervuras, e as 2 orelhas do antigo thumb encoder em cada parede lateral. Ficam paredes, alojamentos sextavados, bossas dos insertos e blocos de emenda (`51,5 cm³` por metade). Sobrou no lugar do poste `(±78,8; 22,8)` uma **nervura reta de reforço** da parede ao sextavado `(±70; 26,5)`: `3 mm` de largura, `Y = 10,1..18,1` (`51,7 cm³` por metade).
 - **Grips dianteiros (`GripLF FDM.stl` / `GripRF FDM.stl`):** lábio que abraça a chapa reduzido de 5 para 4 mm.
 - **Knob dos rotativos (`Rotary Knob.stl`):** rebaixo `Ø 12,4 × 2 mm` na base para a bucha M7 do EC11.
 - **Berço da Pi Pico (`Pico_Cradle.stl`):** peça nova. Torres M2 em `47 × 11,4 mm`, furo `Ø 1,8 mm` passante.
 - **Sem alteração de geometria:** grips traseiros, 4 cantos, corpos e alavancas dos shifters.
 
 ### 1.4. Controles e eletrônica
-- **12x botões `PBS-33B` 12 mm** de rosca, sem LED, presos direto na chapa frontal.
+- **12x botões `PBS-33B` 12 mm** de rosca, sem LED, presos direto na chapa frontal. **Todas as 12 tampas brancas.**
 - **3x encoders `EC11` de eixo 20 mm** (rosca M7 de 7 mm), com **4 mm serrados da ponta do eixo**. O de 15 mm tem rosca de 5 mm e não prende na chapa de 4 mm.
 - **2x shifters magnéticos** com microswitch `Omron SS-5`.
 - **Raspberry Pi Pico (RP2040)** com ligação direta: 1 fio por entrada + GND comum, sem matriz e sem diodos. São 20 entradas em 26 GPIOs (o clique dos encoders não é ligado). Mapa de pinos e fios na seção 1.8.
@@ -56,7 +59,7 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 | --- | --- |
 | Chapa frontal | `viewer/models/AMR FrontPlate.stl` *(falta gerar DXF/STEP de corte)* |
 | Moldura frontal L/R | `viewer/models/FrontCoverL.stl` / `FrontCoverR.stl` |
-| Carcaça | `viewer/models/AMR Enclosure.stl` |
+| Carcaça (2 metades) + 4 pinos | `viewer/models/AMR Enclosure L.stl` / `R.stl` + `Enclosure Pin.stl` |
 | Grips dianteiros | `viewer/models/GripLF FDM.stl` / `GripRF FDM.stl` |
 | Knob dos rotativos | `viewer/models/Rotary Knob.stl` |
 | Berço da Pico | `viewer/models/Pico_Cradle.stl` |
@@ -71,7 +74,7 @@ Os arquivos `FrontStepL/R 3D.stl` e `SurroundL/R.stl` de `viewer/models/` ficara
 - [ ] **Cubo / Quick Release:** definir o modelo. Os 3 parafusos M5 entram por dentro do volante, então o cubo precisa ter rosca M5.
 - [ ] **Firmware:** o que está em `firmware-simhub/` é o da PCB original (matriz e LEDs) e não serve para a Pico com fio direto.
 - [x] **Ligação do USB na Pico:** rabicho com plugue micro-USB de soldar (seção 1.8).
-- [ ] **Impressão da carcaça:** achar quem tenha impressora com mesa de 300 mm ou mais.
+- [x] **Impressão da carcaça:** resolvida com o corte em duas metades (`139 × 172 mm` cada), frente plana na mesa.
 
 ---
 
