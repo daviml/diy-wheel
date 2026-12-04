@@ -648,7 +648,7 @@
         title: 'Eletrônica',
         parts: [
           { id: 'piPico',        label: 'Raspberry Pi Pico (RP2040)' },
-          { id: 'buttons',       label: 'Botões PBS-33B (12x)' },
+          { id: 'buttons',       label: 'Botões de metal 12 mm (12x)' },
           { id: 'ec11Encoders',  label: 'Encoders EC11 (3x)' },
           { id: 'microswitches', label: 'Microswitches Omron SS-5 (2x)' },
           { id: 'gx12Connector', label: 'Conector USB GX12-4' },
@@ -784,8 +784,9 @@
       // Frontplate, FrontSteps & Surrounds
       { file: 'AMR FrontPlate.stl', group: 'frontplate', mat: 'aluminum', explode: 0, uv: true },
       // FrontStep + Surround unidos em uma peca so por lado (FrontCoverL/R, Y = -8.0..+1.0)
-      { file: 'FrontCoverL.stl', group: 'frontCoverL', mat: 'surround', explode: -46 },
-      { file: 'FrontCoverR.stl', group: 'frontCoverR', mat: 'surround', explode: -46 },
+      // TESTE: moldura esquerda para botao de metal (furo Ø12,2 + rebaixo Ø14 x 2). Original: 'FrontCoverL.stl'
+      { file: 'FrontCoverL Metal.stl', group: 'frontCoverL', mat: 'surround', explode: -46 },
+      { file: 'FrontCoverR Metal.stl', group: 'frontCoverR', mat: 'surround', explode: -46 },
 
       // Grips (MJF high-res, exact CAD positions)
       { file: 'GripFL MJF.stl', group: 'gripFL', mat: 'grip', explode: -24 },
@@ -1074,7 +1075,67 @@
       { x:   66.25, z: -23.22, color: CAP.white },
       { x:   63.43, z: -44.69, color: CAP.white },
     ];
-    buttons.forEach(b => createPBS33BButton(b.x, b.z, b.color));
+    // --- TESTE: botao de metal 12 mm, cabeca alta, pino de solda ---
+    // Medidas do desenho do vendedor: flange Ø13,2 x 2,0; atuador Ø10 (~2,2 acima do flange); rosca M12 x 11; pinos 4,5.
+    // Preso POR CIMA da moldura: o flange assenta no fundo do rebaixo Ø14 x 2 (Y = -2,5), a rosca atravessa a moldura
+    // (3,5 mm) e a chapa (4 mm) e a porca aperta atras da chapa (Y = 5,0 .. 7,5).
+    const metalBtnAssets = (() => {
+      const steel = new THREE.MeshStandardMaterial({ color: 0xd4d7dc, roughness: 0.22, metalness: 0.95 });
+      const steelTop = new THREE.MeshStandardMaterial({ color: 0xe2e4e8, roughness: 0.30, metalness: 0.92 });
+      const blue = new THREE.MeshStandardMaterial({ color: 0x2d8fd0, roughness: 0.6, metalness: 0.0 });
+      const brass = new THREE.MeshStandardMaterial({ color: 0xcdb46a, roughness: 0.35, metalness: 0.85 });
+      // Corpo: flange (y = -2..0) + rosca (y = 0..11). Local y = 0 e a face de assento do flange.
+      const p = [];
+      p.push(new THREE.Vector2(5.15, -2.0));
+      p.push(new THREE.Vector2(6.2, -2.0));
+      p.push(new THREE.Vector2(6.6, -1.6));
+      p.push(new THREE.Vector2(6.6, 0.0));
+      p.push(new THREE.Vector2(5.95, 0.0));
+      const pitch = 1.0;
+      for (let y = 0.2; y < 10.8; y += pitch) {
+        p.push(new THREE.Vector2(6.0, y + pitch * 0.2));
+        p.push(new THREE.Vector2(6.0, y + pitch * 0.45));
+        p.push(new THREE.Vector2(5.5, y + pitch * 0.75));
+        p.push(new THREE.Vector2(5.5, y + pitch));
+      }
+      p.push(new THREE.Vector2(5.8, 11.0));
+      p.push(new THREE.Vector2(0.0, 11.0));
+      const bodyGeo = new THREE.LatheGeometry(p, 48);
+      // Atuador de cabeca alta: Ø10, topo 2,2 mm acima do flange, borda arredondada
+      const a = [new THREE.Vector2(0.0, -4.2), new THREE.Vector2(4.3, -4.2)];
+      for (let i = 1; i <= 6; i++) {
+        const t = (Math.PI / 2) * (i / 6);
+        a.push(new THREE.Vector2(4.3 + 0.7 * Math.sin(t), -4.2 + 0.7 * (1 - Math.cos(t))));
+      }
+      a.push(new THREE.Vector2(5.0, -1.9));
+      const capGeo = new THREE.LatheGeometry(a, 48);
+      const nutGeo = new THREE.CylinderGeometry(8.08, 8.08, 2.5, 6);   // porca M12, 14 mm entre faces
+      const baseGeo = new THREE.CylinderGeometry(4.6, 4.6, 0.8, 32);   // base plastica azul dos pinos
+      const pinGeo = new THREE.BoxGeometry(0.6, 4.5, 2.2);             // pino de solda chato
+      return { steel, steelTop, blue, brass, bodyGeo, capGeo, nutGeo, baseGeo, pinGeo };
+    })();
+
+    function createMetalButton(x, z) {
+      const g = new THREE.Group();
+      g.position.set(x, -2.5, z); // fundo do rebaixo da moldura
+      const body = new THREE.Mesh(metalBtnAssets.bodyGeo, metalBtnAssets.steel);
+      const cap = new THREE.Mesh(metalBtnAssets.capGeo, metalBtnAssets.steelTop);
+      const nut = new THREE.Mesh(metalBtnAssets.nutGeo, metalBtnAssets.steel);
+      nut.position.y = 8.75; // Y mundo 5,0 .. 7,5 (atras da chapa de 4 mm)
+      const base = new THREE.Mesh(metalBtnAssets.baseGeo, metalBtnAssets.blue);
+      base.position.y = 11.2;
+      [body, cap, nut, base].forEach((m) => { m.castShadow = true; m.receiveShadow = true; g.add(m); });
+      [-2.5, 2.5].forEach((lx) => {
+        const pin = new THREE.Mesh(metalBtnAssets.pinGeo, metalBtnAssets.brass);
+        pin.position.set(lx, 13.25, 0); // Y local 11 .. 15,5
+        g.add(pin);
+      });
+      partGroups.buttons.add(g);
+      registerExplode(g, -58); // sai pela frente, alem da moldura
+    }
+
+    // TESTE: os 12 botoes de metal. Para voltar ao PBS-33B: createPBS33BButton(b.x, b.z, b.color) e as molduras 'FrontCoverL/R.stl'
+    buttons.forEach(b => createMetalButton(b.x, b.z));
 
     // --- Procedural Raspberry Pi Pico (RP2040) ---
     // Exact official dimensions: 51.0 x 21.0 x 1.0 mm PCB, 4 M2 holes at 47.0 x 11.4 mm

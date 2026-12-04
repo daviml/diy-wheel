@@ -7,7 +7,7 @@
 
 ## 1. Peças em Alumínio (Corte Próprio)
 
-- [x] **1x Chapa Frontal (`AMR FrontPlate.stl` — 4 mm, lisa, sem rebaixos)** — ocupa `Y = 1..5` (face de trás no mesmo lugar da original); 12 furos `Ø 12,2 mm` (botões `PBS-33B`), 3 furos `Ø 7,2 mm` (rosca M7 dos EC11, em `(±33; 11,5)` e `(0; −52)`), **9 escareados M3 feitos à mão na face da frente** (`Ø 6,6 × 90°`), rasgos dos thumb encoders e furos de LED fechados
+- [x] **1x Chapa Frontal (`AMR FrontPlate.stl` — 4 mm, lisa, sem rebaixos)** — ocupa `Y = 1..5` (face de trás no mesmo lugar da original); 12 furos `Ø 12,2 mm` (botões de metal de 12 mm), 3 furos `Ø 7,2 mm` (rosca M7 dos EC11, em `(±33; 11,5)` e `(0; −52)`), **9 escareados M3 feitos à mão na face da frente** (`Ø 6,6 × 90°`), rasgos dos thumb encoders e furos de LED fechados
 - [x] **1x Placa Traseira (`AMR RearPlate.stl` — 4 mm)** — furação 70 mm (QR), shifters e recorte GX12-4
 - [x] **2x Abas dos Shifters (`AMR Paddle.stl` — 4 mm)** — borboleta esquerda e direita
 
@@ -19,7 +19,7 @@
 - [x] **4x Pinos de Emenda (`Enclosure Pin.stl`)** — `Ø 5 × 12 mm`, em furos `Ø 5,3 × 6,5 mm` nos blocos de cima e de baixo
 - [x] **1x Capô GT3 (`GT3 Hood.stl`)** — encaixa no entalhe da chapa, preso por 2x `M3 × 8 mm` por trás da aba da carcaça em 2 insertos `M3 × 4 mm`
 - [x] **1x Berço Isolante da Pi Pico (`Pico_Cradle.stl`)** — centralizado em `X = 0, Z = -15 mm` na face interna do `FrontPlate` (fita 3M VHB + 4 torrezinhas M2 em `47 × 11,4 mm`, furo `Ø 1,8` passante de 5,5 mm)
-- [x] **2x Molduras Frontais (`FrontCoverL.stl` / `FrontCoverR.stl`)** — `FrontStep` + `Surround` unidos em uma peça só por lado (`Y = -8..+1`, imprime com a face de trás na mesa), furos `Ø 17,8–18,0 mm` para o bisel dos `PBS-33B`
+- [x] **2x Molduras Frontais (`FrontCoverL Metal.stl` / `FrontCoverR Metal.stl`)** — `FrontStep` + `Surround` unidos em uma peça só por lado (`Y = -8..+1`, imprime com a face de trás na mesa), 6 furos `Ø 12,2 mm` por lado com rebaixo `Ø 14 × 2 mm` (fundo em `Y = −2,5`) para o flange do botão de metal
 - [x] **4x Grips (`GripFL/BL/FR/BR`)** — esquerdo/direito, dianteiro/traseiro *(os 2 dianteiros com o lábio que abraça a chapa reduzido de 5 para 4 mm)*
 - [x] **4x Cantos (`CornerFL/BL/FR/BR FDM.stl`)** — esquerdo/direito, dianteiro/traseiro
 - [x] **3x Rotary Knobs (`Rotary Knob.stl`)** — knobs dos 3 encoders rotativos frontais *(com rebaixo inferior `Ø 12,4 × 2,0 mm` para esconder a porca M7 e folga de `1,0 mm` p/ clique push)*
@@ -30,7 +30,7 @@
 
 ## 3. Eletrônica
 
-- [x] **12x Botões de Rosca `PBS-33B` 12 mm (frontais, sem LED)** — modelados e encaixados no `FrontPlate` *(os 2 traseiros foram removidos do projeto)*
+- [x] **12x Botões de metal 12 mm, cabeça alta, pino de solda (frontais, sem LED)** — flange `Ø 13,2 × 2`, rosca de `11 mm`; presos por cima das molduras, com a porca atrás do `FrontPlate` *(os 2 traseiros foram removidos do projeto)*
 - [x] **1x Raspberry Pi Pico (RP2040)** — `51 × 21 mm`, 4 furos M2 (`47 × 11,4 mm`), encaixada no `Pico_Cradle.stl`
 - [x] **3x Encoders Rotativos EC11 (eixo `20 mm` Half Shaft **serrado em 4 mm** → 16 mm, rosca M7 de `7 mm`, 5 pinos c/ push)** — corpo `11,8 × 12,0 × 6,5 mm` + rosca M7×0,75 + porca M7 + eixo D 6 mm encaixados na `FrontPlate` atrás dos 3 `Rotary Knobs`
 - [x] **2x Microswitches Omron SS-5** — `19,8 × 6,4 × 10,2 mm` (furação `9,5 mm`, pin plunger + 3 terminais de solda), encaixados nos 2 `Shifter Body`

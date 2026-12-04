@@ -30,6 +30,6 @@ Todos os arquivos estão em milímetros, escala 1:1. O número depois do `_x` no
 | `17_shifter-corpo` | 2 | 37 × 28 × 27 | A critério da impressora; a mesma peça serve nos dois lados |
 | `18_shifter-alavanca` | 2 | 41 × 21 × 7 | Idem |
 
-Volume somado das 26 peças, se fossem maciças: 459 cm³.
+Volume somado das 26 peças, se fossem maciças: 467 cm³.
 
 **Pedir à empresa:** não alterar a escala, não espelhar e não lixar os furos. Vários furos recebem inserto metálico a quente e dependem do diâmetro original.

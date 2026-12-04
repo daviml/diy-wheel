@@ -9,7 +9,7 @@
 - **Grips:** **No Suede / FDM** (tamanho padrão, será aplicada fita de borracha tipo guidão de moto por cima).
 - **Placa eletrônica:** **Raspberry Pi Pico (RP2040)** — ligação **direta** de todos os botões/encoders nos 26 GPIOs (sem matriz, sem diodos, com 4 furos M2 de fixação).
 - **Controles finais (tudo sem LED):**
-  - **12x** botões frontais de rosca `PBS-33B` 12 mm sem LED (10 originais + 2 no lugar dos funky switches)
+  - **12x** botões frontais de **metal, 12 mm, cabeça alta, pino de solda**, sem LED (10 originais + 2 no lugar dos funky switches), presos por cima das molduras
   - **3x** rotativos frontais (**EC11** barato, com push)
   - **2x** shifters magnéticos
   - ❌ **Removidos:** 2x thumb encoders, 2x funky switches, todos os LEDs, Lightguards e Button Caps SLA.
@@ -51,8 +51,8 @@
 | [ ] | **Canto Traseiro Esquerdo** | `Wheel/Corners/FDM/CornerBL FDM.stl` | **1** | Mesma variante acima |
 | [ ] | **Canto Dianteiro Direito** | `Wheel/Corners/FDM/CornerFR FDM.stl` | **1** | Mesma variante acima |
 | [ ] | **Canto Traseiro Direito** | `Wheel/Corners/FDM/CornerBR FDM.stl` | **1** | Mesma variante acima |
-| [ ] | **Moldura Frontal Esquerda** | `viewer/models/FrontCoverL.stl` | **1** | `FrontStep` + `Surround` unidos em uma peça; imprimir com a face de trás na mesa |
-| [ ] | **Moldura Frontal Direita** | `viewer/models/FrontCoverR.stl` | **1** | Idem |
+| [ ] | **Moldura Frontal Esquerda** | `viewer/models/FrontCoverL Metal.stl` | **1** | `FrontStep` + `Surround` unidos em uma peça, com 6 furos `Ø 12,2` e rebaixo `Ø 14 × 2 mm` para o flange do botão de metal; imprimir com a face de trás na mesa |
+| [ ] | **Moldura Frontal Direita** | `viewer/models/FrontCoverR Metal.stl` | **1** | Idem |
 | [ ] | **Rotary Knob** | `viewer/models/Rotary Knob.stl` | **3** | Rebaixo `Ø 12,4 × 2 mm` na base para a bucha M7 e **furo em D** no fundo (chaveta de 3,3 mm que encaixa na face plana do eixo do EC11) |
 | [ ] | **Corpo do Shifter** | `manufacturing/impressao-3d/Shifter/Body.stl` | **2** | **Obrigatório FDM (nunca SLA)** |
 | [ ] | **Alavanca do Shifter** | `manufacturing/impressao-3d/Shifter/Lever.stl` | **2** | **Obrigatório FDM (nunca SLA)** |
@@ -64,7 +64,7 @@
 - ❌ `Thumb Knob.stl` → **thumb encoders removidos**.
 - ❌ `Funky Knob.stl` → **funky switches substituídos por botões de rosca**.
 - ❌ Todas as variantes não escolhidas (`SLA/`, `MJF/`, `Yes Suede/`) e as carcaças originais de `manufacturing/` (`AMR Enclosure.stl` e `AMR EnclosureSplit L/R.stl`).
-- ❌ Arquivos sem uso em `viewer/models/`: `FrontStepL/R 3D`, `SurroundL/R`, `Lightguards`, `Funky Knob`, `Thumb Knob`, `GT3 Inlay` (só tinta no visualizador) e os punhos `MJF` (só visual).
+- ❌ Arquivos sem uso em `viewer/models/`: `FrontCoverL/R.stl` (molduras da versão com `PBS-33B`), `FrontStepL/R 3D`, `SurroundL/R`, `Lightguards`, `Funky Knob`, `Thumb Knob`, `GT3 Inlay` (só tinta no visualizador) e os punhos `MJF` (só visual).
 
 ---
 
@@ -82,7 +82,7 @@
 ### 3.2. Botões, Encoders, Switches e Conexão USB
 | Status | Componente | Especificação | Qtd Exata | Sugestão Compra | Observações |
 | :---: | --- | --- | :---: | :---: | --- |
-| [ ] | **Botões de Rosca (Frontais)** | **`PBS-33B` 12 mm** momentâneo NA (sem LED, 2 terminais) | **12** | **20** *(2 pacotes c/ 10 un.)* | ~R$ 15–30 os 2 pacotes no AliExpress; sobram 8 de reserva. **Medir a rosca de 1 botão antes de cortar a chapa** (painel de 4 mm) |
+| [ ] | **Botões de Metal (Frontais)** | **Metal 12 mm, cabeça alta (*High Head*), pino de solda (*Welding Foot*)**, momentâneo NA, sem LED, 2 terminais. Medidas do anúncio: flange `Ø 13,2 × 2`, atuador `Ø 10`, rosca M12 de `11 mm`, pinos de `4,5 mm` | **12** | **14** | ~R$ 3,14 a unidade no AliExpress em 04/12/2026 (+ imposto). **Comprar 2 ou 3 primeiro** para medir (flange, rosca, altura da cabeça) e sentir o clique antes de imprimir as molduras |
 | [ ] | **Rotativos Frontais** | Encoder rotativo **EC11 eixo 20 mm half shaft** (eixo D 6 mm, **rosca M7 de 7 mm**, 20 pulsos, com push) | **3** | 4 | Serrar **4 mm** da ponta do eixo (fica com 16 mm). O de 15 mm tem rosca de 5 mm e **não prende** na chapa de 4 mm. **Conferir no desenho do anúncio que a bucha roscada tem 7 mm**: existe EC11 genérico de 20 mm com bucha de 5 mm |
 | [ ] | **Microswitches dos Shifters** | **Omron SS-5** (ou genérico com passo de furação **9,5 mm**) | **2** | 4 | Remover haste se houver; usar pinos `C` e `NO` |
 | [ ] | **Conector USB de Painel** | **GX12-4 pinos** (macho + fêmea) | **1** | 1 | Encaixa no recorte da `Rear Plate` |

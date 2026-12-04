@@ -23,7 +23,7 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 
 **Chapa frontal adaptada (`viewer/models/AMR FrontPlate.stl`):**
 - Passou de 5 mm com rebaixo fresado de 1 mm para **4 mm lisa**. A face de trás ficou no mesmo lugar, então nada atrás dela mudou de posição.
-- **12 furos `Ø 12,2 mm`** para os botões `PBS-33B` (10 originais + 2 no lugar dos funky switches).
+- **12 furos `Ø 12,2 mm`** para os botões de metal de 12 mm (10 originais + 2 no lugar dos funky switches).
 - **3 furos `Ø 7,2 mm`** para a rosca M7 dos encoders EC11 (eram `Ø 18 mm`): os 2 de cima em `(±33; 11,5)` e o central em `(0; −52)`. **Em 04/12/2026 os 2 de cima desceram `7,5 mm`** (estavam em `(±33; 19)`) e ficaram alinhados com a 4ª fileira de botões (`Z = 11,48`), para o capô GT3 maior caber acima dos knobs.
 - **9 escareados M3** na face da frente (`Ø 6,6 mm × 90°`, 1,7 mm de profundidade), feitos à mão com broca escareadora.
 - Furos de LED e os 2 rasgos dos thumb encoders **fechados**.
@@ -33,7 +33,7 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 **Placa traseira (original):** 9 furos M3 escareados por fora (espaçadores), 8 furos M3 dos shifters, 2 rasgos de passagem dos fios, recorte em D `11,4 × 12,2 mm` do conector GX12 e **3 furos `Ø 5,2 mm` em círculo de 70 mm** para o cubo.
 
 ### 1.3. Peças impressas adaptadas
-- **Moldura frontal (`FrontCoverL.stl` / `FrontCoverR.stl`):** `FrontStep` + `Surround` unidos em **uma peça por lado**. Furos de `Ø 17,8–18,0 mm` para o bisel dos botões. Imprimir com a face de trás na mesa.
+- **Moldura frontal (`FrontCoverL Metal.stl` / `FrontCoverR Metal.stl`):** `FrontStep` + `Surround` unidos em **uma peça por lado**. **Em 04/12/2026 os furos dos botões passaram de `Ø 17,8` para `Ø 12,2 mm` com rebaixo `Ø 14 × 2 mm`** (fundo em `Y = −2,5`), para o botão de metal ficar preso por cima da moldura e com a cabeça saltada; ficam `3,5 mm` de plástico sob o flange. As molduras antigas (`FrontCoverL/R.stl`) continuam no repositório. Imprimir com a face de trás na mesa.
 - **Relevos das molduras iguais nos dois lados (04/12/2026):** a direita passou a ser o espelho da esquerda. Cada lado tem 2 elevações entre os 3 botões de cima, 1 elevação igual entre o 4º e o 5º botão (no lugar da antiga marquinha rebaixada), o 5º sem proteção e o 6º com meia proteção. Saíram os anéis de proteção do 1º e do 4º botão da direita. Todas as elevações vão até `Y = −8`.
 - **Capô GT3 (04/12/2026), peça separada, parafusada por trás (sem cola e sem pinos):** `viewer/models/GT3 Hood.stl` (gerado por script a partir do capô anterior).
   - **Chave do entalhe** (`Y = 1..4,85`): mesmo contorno do entalhe da chapa (folga de `0,2 mm`), `0,15 mm` mais curta que a chapa, para os parafusos puxarem o corpo da frente contra a chapa e não a chave contra a carcaça.
@@ -50,7 +50,7 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 - **Sem alteração de geometria:** grips traseiros, 4 cantos, corpos e alavancas dos shifters.
 
 ### 1.4. Controles e eletrônica
-- **12x botões `PBS-33B` 12 mm** de rosca, sem LED, presos direto na chapa frontal. **Todas as 12 tampas brancas.**
+- **12x botões de metal 12 mm**, cabeça alta, pino de solda, sem LED (trocados em 04/12/2026 no lugar dos `PBS-33B`). Presos por cima das molduras: a rosca de `11 mm` atravessa a moldura (`3,5 mm`) e a chapa (`4 mm`) e sobram `3,5 mm` para a porca.
 - **3x encoders `EC11` de eixo 20 mm** (rosca M7 de 7 mm), com **4 mm serrados da ponta do eixo**. O de 15 mm tem rosca de 5 mm e não prende na chapa de 4 mm.
 - **2x shifters magnéticos** com microswitch `Omron SS-5`.
 - **Raspberry Pi Pico (RP2040)** com ligação direta: 1 fio por entrada + GND comum, sem matriz e sem diodos. São 20 entradas em 26 GPIOs (o clique dos encoders não é ligado). Mapa de pinos e fios na seção 1.8.
@@ -65,7 +65,7 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 | Peça | Arquivo correto |
 | --- | --- |
 | Chapa frontal | `viewer/models/AMR FrontPlate.stl` *(falta gerar DXF/STEP de corte)* |
-| Moldura frontal L/R | `viewer/models/FrontCoverL.stl` / `FrontCoverR.stl` |
+| Moldura frontal L/R | `viewer/models/FrontCoverL Metal.stl` / `FrontCoverR Metal.stl` |
 | Carcaça (2 metades) + 4 pinos | `viewer/models/AMR Enclosure L.stl` / `R.stl` + `Enclosure Pin.stl` |
 | Capô GT3 | `viewer/models/GT3 Hood.stl` |
 | Grips dianteiros | `viewer/models/GripLF FDM.stl` / `GripRF FDM.stl` |
@@ -77,7 +77,7 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
 Os arquivos `FrontStepL/R 3D.stl` e `SurroundL/R.stl` de `viewer/models/` ficaram sem uso depois da união.
 
 ### 1.7. Pendências antes de fabricar
-- [ ] **Medir 1 botão `PBS-33B` e 1 `EC11` reais com paquímetro.** As medidas do modelo vêm de anúncios: rosca do botão de 6 mm (sobram cerca de 2 mm para a porca na chapa de 4 mm), bisel de `Ø 17,5 mm`, rosca do EC11 de 7 mm.
+- [ ] **Medir 1 botão de metal e 1 `EC11` reais com paquímetro.** As medidas do modelo vêm de anúncios: botão com flange `Ø 13,2 × 2`, rosca de 11 mm e cabeça cerca de 2 mm acima do flange (essa altura não está cotada no desenho); rosca do EC11 de 7 mm.
 - [x] **Arquivos de fabricação gerados (04/12/2026):** `fabricacao/impressao-3d/` (18 STL, 26 peças) e `fabricacao/aluminio/` (DXF, SVG e gabaritos em PDF das 3 chapas).
 - [ ] **Cubo / Quick Release:** definir o modelo. Os 3 parafusos M5 entram por dentro do volante, então o cubo precisa ter rosca M5.
 - [ ] **Firmware:** o que está em `firmware-simhub/` é o da PCB original (matriz e LEDs) e não serve para a Pico com fio direto.
@@ -192,7 +192,7 @@ Está no documento dedicado: ➡️ **[LISTA_DE_PECAS.md](LISTA_DE_PECAS.md)**
 4. **Cantos:** montar da mesma forma, com 2x `M2.5 × 20 mm` por lado, entrando pelo canto traseiro.
 5. **Posicionar a carcaça** contra a face de trás da chapa e prender com 7x `M3 × 10 mm` chatos pela frente: 5 nos espaçadores e 2 nos insertos de baixo.
 6. **Molduras frontais:** prender cada `FrontCover` com 3x `M3 × 16 mm` chatos, que atravessam a chapa e pegam em 2 insertos da carcaça e 1 espaçador.
-7. **Botões:** passar os 12 `PBS-33B` pela frente (pelo furo da moldura, assentando na chapa) e apertar as porcas por trás.
+7. **Botões:** passar os 12 botões de metal pela frente (o flange assenta no rebaixo da moldura) e apertar as porcas por trás da chapa. Os botões passam a prender também as molduras: para tirar uma moldura é preciso soltar as porcas.
 8. **Encoders:** encaixar os 3 `EC11` por trás, com o corpo encostado na chapa, e apertar a porca M7 pela frente.
 9. **Capô GT3:** só depois de apertar o parafuso central da chapa `(0; 43,50)` (passo 5), porque o capô cobre a cabeça dele. Encaixar a chave do capô no entalhe da chapa e, por dentro da carcaça (placa traseira ainda fora), passar 2x `M3 × 8 mm` abaulados pelos furos da aba nos insertos do capô. Não dá para entrar reto por trás: a parede de trás da carcaça cobre esse ponto. Usar a chave Allen de 2 mm de ponta esférica, inclinada uns `18–25°` para baixo, entrando pela abertura da placa traseira.
    - **Para tirar o capô:** tirar a placa traseira e soltar os 2 M3 por dentro.
