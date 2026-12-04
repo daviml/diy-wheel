@@ -45,7 +45,7 @@ Base do projeto: **Kodai AMR v1.03** + **KODAI DIY Shifter v1.03**.
   - A **carcaça** tem uma **aba plana de 4 mm** rente à face da frente (`Y = 5..9`), agora com **2 furos passantes `Ø 3,4 mm`** em `(±25; 53,8)` para os M3 (eram `Ø 5,3` para pinos colados). Logo atrás da aba há um **alívio `Ø 6,4 mm`** (`Y = 9..12,1`) para a cabeça abaulada do parafuso, que sem ele encostava na prateleira da carcaça; sobram `2 mm` de parede no teto.
 - **Carcaça (`AMR Enclosure L.stl` + `AMR Enclosure R.stl`):** laterais dos thumb encoders lisas, 2 furos traseiros fechados e alívios na antiga moldura de apoio da PCB atrás dos botões (em 04/12/2026 o de `(±79,15; 36,61)` foi preenchido a pedido, deixando a nervura entre sextavados reta com `3,5 mm`; o de `(±66,25; −23,22)` saiu junto com a nervura removida). **Cortada ao meio em `X = 0` (04/12/2026): duas metades de `139 × 172 mm`, que cabem em mesa comum.** Por dentro, 2 blocos de emenda rentes à face da frente (em cima `Z = 46,5..56,5`, embaixo `Z = −77,5..−68`, `±9 mm` em X, `Y = 5..24`), com 4 furos `Ø 5,3 × 6,5 mm` por metade em `(Y; Z) = (13; 51,2)`, `(20; 51,2)`, `(13; −72,6)` e `(20; −72,6)`. **4 pinos impressos `Ø 5 × 12 mm`** (`Enclosure Pin.stl`) + super bonder. O corte passa pelo meio do alojamento sextavado do espaçador `(0; 43,50)`; o capô GT3, parafusado nas duas metades (1 M3 em cada), serve de tala em cima. **Limpeza de 04/12/2026:** removidos os apoios da PCB e dos lightguards que ficaram sem uso — postes em `(±101,3; 58,2)`, `(±60,7; 57,5)`, `(±78,8; 22,8)`, `(±53,5; 17,5)`, `(±51,5; −21)`, `(±57,7; −56)` e `(±20,7; −52)` com suas nervuras, e as 2 orelhas do antigo thumb encoder em cada parede lateral. Ficam paredes, alojamentos sextavados, bossas dos insertos e blocos de emenda (`51,5 cm³` por metade). Sobrou no lugar do poste `(±78,8; 22,8)` uma **nervura reta de reforço** da parede ao sextavado `(±70; 26,5)`: `3 mm` de largura, `Y = 10,1..18,1` (`51,7 cm³` por metade).
 - **Grips dianteiros (`GripLF FDM.stl` / `GripRF FDM.stl`):** lábio que abraça a chapa reduzido de 5 para 4 mm.
-- **Knob dos rotativos (`Rotary Knob.stl`):** rebaixo `Ø 12,4 × 2 mm` na base para a bucha M7 do EC11.
+- **Knob dos rotativos (`Rotary Knob.stl`):** rebaixo `Ø 12,4 × 2 mm` na base para a bucha M7 do EC11. **Furo em D (04/12/2026):** chaveta no fundo do furo, dos `7,2` aos `10,5 mm` de profundidade, com a face plana a `1,6 mm` do centro, do mesmo lado do furo do parafuso. Trava o giro na face plana do eixo; o parafuso `M3 × 6` fica só de reserva.
 - **Berço da Pi Pico (`Pico_Cradle.stl`):** peça nova. Torres M2 em `47 × 11,4 mm`, furo `Ø 1,8 mm` passante.
 - **Sem alteração de geometria:** grips traseiros, 4 cantos, corpos e alavancas dos shifters.
 
@@ -78,7 +78,7 @@ Os arquivos `FrontStepL/R 3D.stl` e `SurroundL/R.stl` de `viewer/models/` ficara
 
 ### 1.7. Pendências antes de fabricar
 - [ ] **Medir 1 botão `PBS-33B` e 1 `EC11` reais com paquímetro.** As medidas do modelo vêm de anúncios: rosca do botão de 6 mm (sobram cerca de 2 mm para a porca na chapa de 4 mm), bisel de `Ø 17,5 mm`, rosca do EC11 de 7 mm.
-- [ ] **Gerar os arquivos de fabricação** das peças adaptadas (DXF/STEP da chapa frontal e cópia dos STL para `manufacturing/`).
+- [x] **Arquivos de fabricação gerados (04/12/2026):** `fabricacao/impressao-3d/` (18 STL, 26 peças) e `fabricacao/aluminio/` (DXF, SVG e gabaritos em PDF das 3 chapas).
 - [ ] **Cubo / Quick Release:** definir o modelo. Os 3 parafusos M5 entram por dentro do volante, então o cubo precisa ter rosca M5.
 - [ ] **Firmware:** o que está em `firmware-simhub/` é o da PCB original (matriz e LEDs) e não serve para a Pico com fio direto.
 - [x] **Ligação do USB na Pico:** rabicho com plugue micro-USB de soldar (seção 1.8).
@@ -207,6 +207,6 @@ Está no documento dedicado: ➡️ **[LISTA_DE_PECAS.md](LISTA_DE_PECAS.md)**
 ### Fase 6 — Fechamento
 1. **Acomodar os fios** dos shifters e do USB sem esmagar nenhum contra os espaçadores.
 2. **Fechar a placa traseira** com 9x `M3 × 10 mm` chatos, um em cada espaçador.
-3. **Knobs:** abrir rosca M3 no furo lateral de cada knob, encaixar no eixo deixando **2 mm de folga até a chapa** e travar com o parafuso `M3 × 4 mm` sem cabeça sobre a face plana do eixo.
+3. **Knobs:** abrir rosca M3 no furo lateral de cada knob, alinhar o furo em D com a face plana do eixo, encaixar deixando **2 mm de folga até a chapa** e travar com o parafuso `M3 × 6 mm` sem cabeça sobre a face plana do eixo.
 4. **Enrolar a fita de borracha** nos grips.
 5. **Teste final** de todas as entradas depois do aperto. Só então aplicar trava-rosca azul nos parafusos dos espaçadores.

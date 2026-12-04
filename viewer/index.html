@@ -1383,6 +1383,8 @@
       // Extrude runs along +Z; rotateX(+PI/2) maps +Z -> -Y (towards front of wheel)
       dShaftGeo.rotateX(Math.PI / 2);
       dShaftGeo.translate(0, -8.0, 0);
+      // Face plana virada para -Z: e o lado da chaveta em D e do furo do parafuso no Rotary Knob.stl
+      dShaftGeo.rotateY(Math.PI);
 
       // 4. M7 Hex Nut (9.8 mm across flats -> R = 5.66 mm, 2.0 mm thick)
       const nutShape = new THREE.Shape();
@@ -2005,9 +2007,9 @@
       materials.standoffSteel = steelMat;
       materials.heatInsertBrass = brassMat;
 
-      // 1. 9x Hex Standoffs M3 x 22.0 mm (5.5 mm AF -> R = 3.18 mm, Y = 5.00..27.00)
+      // 1. 9x Hex Standoffs M3 x 22.0 mm (4,6 mm entre faces / 5,2 entre cantos -> R = 2.60 mm, Y = 5.00..27.00)
       const hexShape = new THREE.Shape();
-      const hexR = 3.18;
+      const hexR = 2.60;
       for (let i = 0; i < 6; i++) {
         const a = (i / 6) * Math.PI * 2;
         const hx = Math.cos(a) * hexR;
@@ -2265,7 +2267,7 @@
       const geoM25x20Cap = buildScrewGeo('cap',         2.5, 20.0);
       const geoM4x20Cap  = buildScrewGeo('cap',         4.0, 20.0);
       const geoM5x12Btn  = buildScrewGeo('button',      5.0, 12.0);
-      const geoM3x4Grub  = buildScrewGeo('grub',        3.0,  4.0);
+      const geoM3x4Grub  = buildScrewGeo('grub',        3.0,  6.0); // M3 x 6 (trava de reserva do knob)
 
       // Helper to add a CAD-Y-aligned screw (dirY = +1 points toward +Y back, -1 points toward -Y front)
       function addYScrew(geo, x, y, z, dirY, targetGroup, explodeVal) {
@@ -2404,13 +2406,13 @@
         addYScrew(geoM5x12Btn, x, 27.0, z, +1, partGroups.screwsQRKnob, 62);
       });
 
-      // === 10. M3 x 4 mm Grub / Set Screws (3x — Rotary Knobs clamping EC11 D-shaft flat at +Z) ===
+      // === 10. M3 x 6 mm Grub / Set Screws (3x — reserva: o giro e travado pela chaveta em D do knob; o parafuso so impede o knob de sair) ===
       const geoM3x4Radial = geoM3x4Grub.clone();
-      geoM3x4Radial.rotateX(-Math.PI / 2); // maps +Y -> -Z (pointing radially inward from +Z onto D-shaft flat!)
+      geoM3x4Radial.rotateX(Math.PI / 2); // maps +Y -> +Z (entra por baixo, de -Z, ate a face plana do eixo)
       [[-33.0, 11.5], [33.0, 11.5], [0.0, -52.0]].forEach(([x, z]) => {
         const m = new THREE.Mesh(geoM3x4Radial, screwMat);
-        // Knob sits at Y = -1.0; grub hole is at Z_stl = 6.0 -> CAD Y = -7.0, radial from z+5.5 inward to z+1.5
-        m.position.set(x, -7.0, z + 5.5);
+        // Knob sits at Y = -1.0; grub hole is at Z_stl = 6.0 -> CAD Y = -7.0, no lado -Z: de z-7.5 ate z-1.5
+        m.position.set(x, -7.0, z - 7.5);
         partGroups.screwsQRKnob.add(m);
         registerExplode(m, -72);
       });

@@ -15,7 +15,9 @@
 
 ## 2. Peças em Impressão 3D — FDM (PETG / ABS Preto)
 
-- [x] **1x Carcaça (`AMR Enclosure.stl`)** — paredes laterais dos thumb encoders lisas, **2 furos traseiros opcionais fechados** e **4 alívios na antiga moldura da PCB** atrás dos botões em `(±66,25; −23,22)` e `(±79,15; 36,61)` (livre até a placa traseira). Peça única de `277 × 172 mm`: exige impressora com mesa ≥ 300 mm
+- [x] **2x Metades da Carcaça (`AMR Enclosure L.stl` / `AMR Enclosure R.stl`)** — cortada em `X = 0`, `139 × 173 mm` cada, coladas com super bonder; laterais dos thumb encoders lisas, 2 furos traseiros fechados e apoios sem uso removidos
+- [x] **4x Pinos de Emenda (`Enclosure Pin.stl`)** — `Ø 5 × 12 mm`, em furos `Ø 5,3 × 6,5 mm` nos blocos de cima e de baixo
+- [x] **1x Capô GT3 (`GT3 Hood.stl`)** — encaixa no entalhe da chapa, preso por 2x `M3 × 8 mm` por trás da aba da carcaça em 2 insertos `M3 × 4 mm`
 - [x] **1x Berço Isolante da Pi Pico (`Pico_Cradle.stl`)** — centralizado em `X = 0, Z = -15 mm` na face interna do `FrontPlate` (fita 3M VHB + 4 torrezinhas M2 em `47 × 11,4 mm`, furo `Ø 1,8` passante de 5,5 mm)
 - [x] **2x Molduras Frontais (`FrontCoverL.stl` / `FrontCoverR.stl`)** — `FrontStep` + `Surround` unidos em uma peça só por lado (`Y = -8..+1`, imprime com a face de trás na mesa), furos `Ø 17,8–18,0 mm` para o bisel dos `PBS-33B`
 - [x] **4x Grips (`GripFL/BL/FR/BR`)** — esquerdo/direito, dianteiro/traseiro *(os 2 dianteiros com o lábio que abraça a chapa reduzido de 5 para 4 mm)*
@@ -46,7 +48,7 @@
 
 ## 5. Espaçadores Estruturais e Insertos Metálicos
 
-- [x] **9x Espaçadores Sextavados `M3 × 22 mm`** — aço, entre `Front Plate` e `Rear Plate` (7x nos alojamentos da `Enclosure` + 2x livres em `±57,75, -10,87`)
+- [x] **9x Espaçadores Sextavados `M3 × 22 mm`** — inox, `4,6 mm` entre faces, entre `Front Plate` e `Rear Plate` (7x nos alojamentos da `Enclosure` + 2x livres em `±57,75, -10,87`)
 - [x] **14x Heat Inserts M3 longos (`M3 × 4,2 OD × 6 mm`)** — latão (6x nos pontos reais usados da `Enclosure` + 8x nos 2 `Shifter Body`)
 - [x] **14x Heat Inserts M3 curtos (`M3 × 4,2 OD × 4 mm`)** — latão (6x por `Shifter Lever`: 2 pivô + 4 paddle + 2x no capô GT3)
 - [x] **4x Heat Inserts M2.5 (`M2.5 × 4,0 OD × 6 mm`)** — latão (2x em cada `Corner` frontal FL/FR)
@@ -65,4 +67,4 @@
 - [x] **4x `M2.5 × 20 mm` Cilíndrica (*Cap Head*)** — 2x cada lado (`Corners` no `Front Plate` — *ajustado de 22 mm p/ 20 mm padrão comercial*)
 - [x] **4x `M4 × 20 mm` Cilíndrica (*Cap Head*)** — 2x cada lado (`Grips` no `Front Plate` — *ajustado de 22 mm p/ 20 mm padrão comercial*)
 - [x] **3x `M5 × 12 mm` Abaulada (*Button Head*)** — fixação do Hub / Quick Release 70 mm na `Rear Plate` *(ou 6x conforme o QR)*
-- [x] **3x `M3 × 4 mm` Sem cabeça (*Grub / Set Screw*)** — fixação dos 3 `Rotary Knobs` nos encoders EC11
+- [x] **3x `M3 × 6 mm` Sem cabeça (*Grub / Set Screw*)** — fixação dos 3 `Rotary Knobs` nos encoders EC11

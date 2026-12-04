@@ -20,7 +20,7 @@
 
 | Status | Peça | Arquivo Base | Material / Espessura | Qtd | Observações |
 | :---: | --- | --- | --- | :---: | --- |
-| [ ] | **Chapa Frontal (`Front Plate`)** | `manufacturing/cnc-aluminio/AMR_FrontPlate.step` | Alumínio natural **5052 ou 6061 — 4 mm** | **1** | **Não usar o `.step` original:** a versão adaptada (4 mm lisa, 12 furos `Ø 12,2`, 3 furos `Ø 7,2`, 9 escareados M3 na frente) está em `viewer/models/AMR FrontPlate.stl`; falta gerar o DXF/STEP de corte |
+| [ ] | **Chapa Frontal (`Front Plate`)** | `manufacturing/cnc-aluminio/AMR_FrontPlate.step` | Alumínio natural **5052 ou 6061 — 4 mm** | **1** | **Não usar o `.step` original:** a versão adaptada (4 mm lisa, 12 furos `Ø 12,2`, 3 furos `Ø 7,2`, 9 escareados M3 na frente) está pronta para corte em `fabricacao/aluminio/` (DXF, SVG e gabaritos A4/A3) |
 | [ ] | **Placa Traseira (`Rear Plate`)** | `manufacturing/cnc-aluminio/AMR_RearPlate.step` | Alumínio natural — **4 mm** | **1** | Furação padrão 70 mm (Quick Release) + furos dos shifters + recorte conector USB |
 | [ ] | **Abas dos Shifters (`Paddle`)** | `manufacturing/cnc-aluminio/AMR_Paddle.step` | Alumínio natural — **4 mm** | **2** | Apenas a borboleta/aba onde os dedos encostam (1 esquerda + 1 direita) |
 
@@ -35,10 +35,13 @@
 > - **Shifters (`Body.stl` e `Lever.stl`):** camada `≤ 0,20 mm` (ideal `0,12–0,16 mm`), preenchimento `≥ 50–60%`, `4+` perímetros, `4+` camadas topo/base. **Nunca imprimir em resina SLA.**
 > - **Demais peças do volante:** camada `0,16–0,20 mm`, preenchimento `30–40%`, `3–4` perímetros.
 
-### 2.1. Lista Exata de Arquivos para Enviar (19 peças no total)
+### 2.1. Lista Exata de Arquivos para Enviar (26 peças no total)
 | Status | Peça | Arquivo Base | Qtd | Observações |
 | :---: | --- | --- | :---: | --- |
-| [ ] | **Carcaça (`Enclosure`)** | `viewer/models/AMR Enclosure.stl` | **1** | Versão adaptada (laterais e 2 furos traseiros fechados, 4 alívios atrás dos botões). Peça única de `277 × 172 mm`: exige mesa ≥ 300 mm |
+| [ ] | **Carcaça, metade esquerda** | `viewer/models/AMR Enclosure L.stl` | **1** | `139 × 173 mm`, cabe em mesa comum. Imprimir com a face da frente na mesa |
+| [ ] | **Carcaça, metade direita** | `viewer/models/AMR Enclosure R.stl` | **1** | Idem. As duas metades são coladas com super bonder |
+| [ ] | **Pino de emenda da carcaça** | `viewer/models/Enclosure Pin.stl` | **4** | `Ø 5 × 12 mm`, alinham as duas metades |
+| [ ] | **Capô GT3** | `viewer/models/GT3 Hood.stl` | **1** | Letras para cima; suporte só sob a aba de baixo. Recebe 2 insertos `M3 × 4 mm` |
 | [ ] | **Berço da Pi Pico** | `viewer/models/Pico_Cradle.stl` | **1** | Torres M2 em `47 × 11,4 mm`; colado na face interna do `Front Plate` com fita 3M VHB |
 | [ ] | **Grip Dianteiro Esquerdo** | `viewer/models/GripLF FDM.stl` | **1** | Versão com lábio de 4 mm para a chapa de 4 mm (vai fita de borracha por cima) |
 | [ ] | **Grip Traseiro Esquerdo** | `Wheel/Grips/No Suede/FDM/GripLB FDM.stl` | **1** | Tamanho padrão |
@@ -50,7 +53,7 @@
 | [ ] | **Canto Traseiro Direito** | `Wheel/Corners/FDM/CornerBR FDM.stl` | **1** | Mesma variante acima |
 | [ ] | **Moldura Frontal Esquerda** | `viewer/models/FrontCoverL.stl` | **1** | `FrontStep` + `Surround` unidos em uma peça; imprimir com a face de trás na mesa |
 | [ ] | **Moldura Frontal Direita** | `viewer/models/FrontCoverR.stl` | **1** | Idem |
-| [ ] | **Rotary Knob** | `viewer/models/Rotary Knob.stl` | **3** | Versão com rebaixo `Ø 12,4 × 2 mm` na base para a bucha M7 dos EC11 |
+| [ ] | **Rotary Knob** | `viewer/models/Rotary Knob.stl` | **3** | Rebaixo `Ø 12,4 × 2 mm` na base para a bucha M7 e **furo em D** no fundo (chaveta de 3,3 mm que encaixa na face plana do eixo do EC11) |
 | [ ] | **Corpo do Shifter** | `manufacturing/impressao-3d/Shifter/Body.stl` | **2** | **Obrigatório FDM (nunca SLA)** |
 | [ ] | **Alavanca do Shifter** | `manufacturing/impressao-3d/Shifter/Lever.stl` | **2** | **Obrigatório FDM (nunca SLA)** |
 
@@ -60,7 +63,8 @@
 - ❌ Toda a pasta `Lightguards/` (9 arquivos) → **sem LEDs indicadores**.
 - ❌ `Thumb Knob.stl` → **thumb encoders removidos**.
 - ❌ `Funky Knob.stl` → **funky switches substituídos por botões de rosca**.
-- ❌ Todas as variantes não escolhidas (`SLA/`, `MJF/`, `Yes Suede/`, `Split L/R`).
+- ❌ Todas as variantes não escolhidas (`SLA/`, `MJF/`, `Yes Suede/`) e as carcaças originais de `manufacturing/` (`AMR Enclosure.stl` e `AMR EnclosureSplit L/R.stl`).
+- ❌ Arquivos sem uso em `viewer/models/`: `FrontStepL/R 3D`, `SurroundL/R`, `Lightguards`, `Funky Knob`, `Thumb Knob`, `GT3 Inlay` (só tinta no visualizador) e os punhos `MJF` (só visual).
 
 ---
 
@@ -79,7 +83,7 @@
 | Status | Componente | Especificação | Qtd Exata | Sugestão Compra | Observações |
 | :---: | --- | --- | :---: | :---: | --- |
 | [ ] | **Botões de Rosca (Frontais)** | **`PBS-33B` 12 mm** momentâneo NA (sem LED, 2 terminais) | **12** | **20** *(2 pacotes c/ 10 un.)* | ~R$ 15–30 os 2 pacotes no AliExpress; sobram 8 de reserva. **Medir a rosca de 1 botão antes de cortar a chapa** (painel de 4 mm) |
-| [ ] | **Rotativos Frontais** | Encoder rotativo **EC11 eixo 20 mm half shaft** (eixo D 6 mm, **rosca M7 de 7 mm**, 20 pulsos, com push) | **3** | 4 | Serrar **4 mm** da ponta do eixo (fica com 16 mm). O de 15 mm tem rosca de 5 mm e **não prende** na chapa de 4 mm |
+| [ ] | **Rotativos Frontais** | Encoder rotativo **EC11 eixo 20 mm half shaft** (eixo D 6 mm, **rosca M7 de 7 mm**, 20 pulsos, com push) | **3** | 4 | Serrar **4 mm** da ponta do eixo (fica com 16 mm). O de 15 mm tem rosca de 5 mm e **não prende** na chapa de 4 mm. **Conferir no desenho do anúncio que a bucha roscada tem 7 mm**: existe EC11 genérico de 20 mm com bucha de 5 mm |
 | [ ] | **Microswitches dos Shifters** | **Omron SS-5** (ou genérico com passo de furação **9,5 mm**) | **2** | 4 | Remover haste se houver; usar pinos `C` e `NO` |
 | [ ] | **Conector USB de Painel** | **GX12-4 pinos** (macho + fêmea) | **1** | 1 | Encaixa no recorte da `Rear Plate` |
 | [ ] | **Cabo USB Espiralado** | Cabo USB-A 4 vias (dados + energia) | **1** | 1 | Precisa ter os 4 fios (`5V`, `GND`, `D+`, `D−`) |
@@ -113,8 +117,8 @@
 | [ ] | **M2 × 6 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 10 | Fixação da Raspberry Pi Pico nas 4 torrezinhas do `Pico_Cradle.stl` |
 | [ ] | **M2.5 × 20 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 8 | 2x cada lado — fixação dos `Corners` no `Front Plate` *(medida padrão comercial; engata 4 mm no inserto)* |
 | [ ] | **M4 × 20 mm** | Cilíndrica Allen (*Cap Head*) | **4** | 8 | 2x cada lado — fixação dos `Grips` no `Front Plate` *(medida padrão comercial; engata 4 mm no inserto)* |
-| [ ] | **M5 × 12 mm** | Abaulada Allen (*Button Head*) | **3** | 6 | Fixação do Hub / Quick Release 70 mm na `Rear Plate` *(usar 6 se seu QR usar 6 furos)* |
-| [ ] | **M3 × 4 mm** | Sem cabeça (*Grub / Set Screw*) | **3** | 6 | Fixação dos 3 `Rotary Knobs` nos encoders EC11 |
+| [ ] | **M5 × 12 mm** | Abaulada Allen (*Button Head*) | **3** | 6 | Fixação do cubo na `Rear Plate`, por dentro do volante. A placa tem só 3 furos (a 120°, círculo de 70 mm) |
+| [ ] | **M3 × 6 mm** | Sem cabeça (*Grub / Set Screw*) | **3** | 6 | Reserva dos 3 `Rotary Knobs`: quem trava o giro é o furo em D do knob; o parafuso só impede o knob de sair do eixo |
 
 ---
 
@@ -122,7 +126,7 @@
 
 | Status | Item | Especificação | Qtd Exata | Sugestão Compra | Onde vai |
 | :---: | --- | --- | :---: | :---: | --- |
-| [ ] | **Espaçador Sextavado M3** | **M3 × 22 mm** rosca interna (aço) | **9** | 10 | Estrutura interna entre `Front Plate` e `Rear Plate` (rigidez do volante) |
+| [ ] | **Espaçador Sextavado M3** | **M3 × 22 mm** fêmea-fêmea, inox 304, sextavado de **4,6 mm entre faces / 5,2 mm entre cantos** (o do link do BOM original: `aliexpress.com/item/1005006060540257.html`, variação `M3` + `22mm (10Pcs)`) | **9** | 10 | Estrutura interna entre `Front Plate` e `Rear Plate`. O alojamento da carcaça tem `5,26 mm` entre faces: entra o de 4,6 (justo nos cantos) e o de 5,0; **o de 5,5 mm não entra** |
 | [ ] | **Heat Insert M3 longo** | **M3 × 4,2 mm OD × 6 mm L** (latão) | **14** | 20 | 6x no `Enclosure` (pontos realmente usados) + 8x nos 2 `Shifter Body` (4 por shifter) |
 | [ ] | **Heat Insert M3 curto** | **M3 × 4,2 mm OD × 4 mm L** (latão) | **14** | 20 | 6x por `Shifter Lever` (2 pivô + 4 fixação do paddle) + 2x no capô GT3 |
 | [ ] | **Heat Insert M2.5** | **M2.5 × 4,0 mm OD × 6 mm L** (latão) | **4** | 10 | 2x em cada `Corner` frontal (FL e FR) |
@@ -138,6 +142,9 @@
 | [ ] | **Estanho para solda + fluxo** | Soldagem dos botões, encoders, microswitches, placa e conector USB |
 | [ ] | **Espaguete termo-retrátil** (2 mm e 4 mm) | Isolação de todos os terminais e pinos USB |
 | [ ] | **Trava-rosca azul** (média resistência) | Para travar os parafusos dos espaçadores M3×22 mm após testes finais |
-| [ ] | **Cola quente ou fita dupla-face espuma** | Fixação interna do microcontrolador e organização dos fios |
-| [ ] | **Quick Release / Hub 70 mm** | Compatível com a sua base de volante |
+| [ ] | **Fita 3M VHB** | Colar o berço da Pico na face de trás da chapa frontal |
+| [ ] | **Super bonder (cianoacrilato)** | Colar as duas metades da carcaça e os 4 pinos |
+| [ ] | **Tinta clara (esmalte ou acrílica) + pincel fino** | Preencher as letras `GT3` do capô |
+| [ ] | **Cola quente** | Organização e alívio de tensão dos fios |
+| [ ] | **Cubo / espaçador 70 mm** *(comprar junto com a base, não agora)* | Precisa de **rosca M5** em 3 furos a 120° num círculo de 70 mm, diâmetro de até `~94 mm` junto à placa e uns 60 mm de comprimento |
 | [ ] | *(Opcional)* **Adesivos dos botões/rotativos** | Arquivos prontos em `decals/` (SVG e PDF) |
