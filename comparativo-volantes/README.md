@@ -1,0 +1,53 @@
+# Comparativo de volantes: AMG GT3 × Audi DTM × meu AMR
+
+Pasta à parte do projeto do AMR: nada aqui é lido pelo `viewer/` nem pelos arquivos de fabricação.
+Junta três volantes num visor 3D só, na mesma escala (mm), para comparar tamanho, pegada e mecanismo.
+
+| Volante | Origem | Licença | O que tem aqui |
+|---|---|---|---|
+| **AMG GT3** (Turn GT) | Turn Racing (página do modelo no PDF em `amg-gt3/`), baixado de graça | ver a página do autor | `amg-gt3/` — STEP/STL/F3Z de cada peça e a montagem completa |
+| **Audi DTM** | Thingiverse 4891321, por stanoba (remix do Formula B1) | CC BY-NC-SA | `audi-dtm/` — STLs de cada peça, fotos, README e LICENSE originais |
+| **Meu AMR** | `../viewer/` deste repositório | — | `visor/modelos/diy.glb` — cena montada exportada do viewer |
+
+## Abrir o visor
+
+```bash
+python3 comparativo-volantes/visor/server.py
+```
+
+Abra http://localhost:8767/visor/. O three.js vem do CDN (jsdelivr, 0.187.0), então precisa de internet.
+Botões: os três juntos ou um de cada vez, vistas Frente/Trás/Lado/Baixo, girar, explodir, e a lista de peças
+para mostrar/ocultar.
+
+## Como cada um foi montado
+
+- **AMG GT3** — veio com a montagem completa (`Turn GT GT3 Complete Assembly.step`). `ferramentas/conv.mjs`
+  converte o STEP em malha (`visor/modelos/amg.bin` + `amg.json`), separada pelos subconjuntos do CAD
+  (placa frontal, placa traseira, grips, cubo, shifters, espaçador, parafusos). Posições são as do autor.
+- **Audi DTM** — os STLs vêm soltos, na posição de impressão. As posições estão na tabela `AUDI` do
+  `visor/index.html` (uma matriz por peça). Detalhes e o que é aproximado em `audi-dtm/MONTAGEM.md`.
+- **Meu AMR** — snapshot do viewer do projeto (volante reto, sem explosão), exportado com `GLTFExporter`
+  e comprimido com meshopt (58,6 MB → 10,6 MB). **Não se atualiza sozinho**: ver abaixo.
+
+## Atualizar o AMR depois de mudar o projeto
+
+1. Rode o viewer do projeto (`python3 viewer/server.py`, porta 8765) e o deste visor (porta 8767).
+2. No console do navegador, na aba do viewer do AMR:
+   ```js
+   const v = window.__viewer; v.applyExplodePercent(0); const g = v.cadRoot.parent; g.rotation.set(0,0,0); g.updateMatrixWorld(true);
+   const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
+   const buf = await new GLTFExporter().parseAsync(g, { binary: true, onlyVisible: true });
+   await fetch('http://localhost:8767/visor/modelos/diy-bruto.glb', { method: 'PUT', body: buf });
+   ```
+3. Comprima e troque o arquivo:
+   ```bash
+   npx @gltf-transform/cli meshopt comparativo-volantes/visor/modelos/diy-bruto.glb comparativo-volantes/visor/modelos/diy.glb
+   rm comparativo-volantes/visor/modelos/diy-bruto.glb
+   ```
+
+## Ferramentas (`ferramentas/`, Node 22)
+
+- `conv.mjs` — STEP → malha do visor (`npm install` antes; usa `occt-import-js`).
+- `split.mjs` — separa um STL em corpos soltos (usado para tirar suporte e alavanca de `shifter.stl`/`clutch.stl`).
+- `comps.mjs` — lista os corpos de cada STL com a caixa envolvente.
+- `raster.mjs` — vista ortográfica de STLs em PNG, para medir furos e conferir encaixes.

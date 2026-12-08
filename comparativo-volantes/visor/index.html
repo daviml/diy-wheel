@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Volantes 3D — AMG GT3 × Audi DTM × meu AMR</title>
+<style>
+ html,body{margin:0;height:100%;background:#2a2e35;color:#e8e8e8;font:14px system-ui,sans-serif;overflow:hidden}
+ #ui{position:absolute;top:12px;left:12px;background:#0009;padding:10px 12px;border-radius:8px;max-width:330px}
+ #ui h1{font-size:15px;margin:0 0 8px} button{background:#2b2f36;color:#eee;border:1px solid #444;border-radius:6px;padding:5px 9px;margin:2px;cursor:pointer}
+ button.on{background:#c0392b;border-color:#e74c3c} label{display:block;margin-top:6px} #status{margin-top:6px;color:#aaa;font-size:12px}
+ .lbl{position:absolute;color:#fff;font-weight:600;background:#0008;padding:3px 8px;border-radius:5px;pointer-events:none;transform:translate(-50%,-100%)}
+ #parts{max-height:40vh;overflow:auto;font-size:12px;margin-top:6px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<div id="ui"><h1>Volantes 3D</h1>
+ <div><button data-v="all" class="on">Os três</button><button data-v="amg">AMG GT3</button><button data-v="audi">Audi DTM</button><button data-v="diy">Meu AMR (diy)</button></div>
+ <div><button id="front">Frente</button><button id="back">Trás</button><button id="side">Lado</button><button id="below">Baixo</button><button id="spin">Girar</button></div>
+ <label>Explodir <input id="exp" type="range" min="0" max="100" value="0"></label>
+ <div id="status">Carregando…</div><details><summary>Peças (mostrar/ocultar)</summary><div id="parts"></div></details></div>
+<div id="l1" class="lbl">AMG GT3 (Turn GT)</div><div id="l2" class="lbl">Audi DTM (stanoba)</div><div id="l3" class="lbl">Meu AMR (diy-wheel)</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const renderer = new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(devicePixelRatio); renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x3a3f47);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, 1, 10000);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(300,500,600); sun.castShadow = true; scene.add(sun);
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-700,right:700,top:500,bottom:-500,far:2500});
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.0)); const fl=new THREE.DirectionalLight(0xffffff,1.0); fl.position.set(-200,100,800); scene.add(fl); const bl=new THREE.DirectionalLight(0xffffff,0.7); bl.position.set(100,200,-700); scene.add(bl);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(4000,4000), new THREE.ShadowMaterial({opacity:.35})); floor.rotation.x=-Math.PI/2; floor.position.y=-200; floor.receiveShadow=true; scene.add(floor);
+
+const M = {
+ carbon: ()=>new THREE.MeshStandardMaterial({color:0x3b3f46, metalness:.35, roughness:.3}),
+ suede:  ()=>new THREE.MeshStandardMaterial({color:0x3a3a40, roughness:.95}),
+ black:  ()=>new THREE.MeshStandardMaterial({color:0x45464a, roughness:.6}),
+ alu:    ()=>new THREE.MeshStandardMaterial({color:0xb8bcc2, metalness:.9, roughness:.3}),
+ steel:  ()=>new THREE.MeshStandardMaterial({color:0x777a80, metalness:.9, roughness:.35}),
+ red:    ()=>new THREE.MeshStandardMaterial({color:0xc0392b, roughness:.45}),
+ gray:   ()=>new THREE.MeshStandardMaterial({color:0x9a9da3, roughness:.5}),
+ btn:    ()=>new THREE.MeshStandardMaterial({color:0x222222, roughness:.4}),
+};
+const status = document.getElementById('status'), partsEl = document.getElementById('parts');
+const amg = new THREE.Group(), audi = new THREE.Group(), diy = new THREE.Group(); scene.add(amg, audi, diy);
+const all = []; // meshes for explode
+function reg(mesh, group, label){ mesh.castShadow = mesh.receiveShadow = true; group.add(mesh); all.push(mesh);
+  if(label){ const d=document.createElement('label'); d.innerHTML=`<input type=checkbox checked> ${label}`; d.firstChild.onchange=e=>mesh.visible=e.target.checked; partsEl.appendChild(d); } }
+
+// ---------- AMG GT3: montagem completa do STEP (convertida para .bin) ----------
+async function loadAMG(){
+  const [meta, bin] = await Promise.all([fetch('modelos/amg.json').then(r=>r.json()), fetch('modelos/amg.bin').then(r=>r.arrayBuffer())]);
+  const mat = {'Front Plate':M.carbon(),'Rear Plate v1':M.carbon(),'Grips':M.suede(),'Hub v1':M.alu(),'Hardware':M.steel(),'Shifters':M.red(),'Shifter Spacer':M.black()};
+  const inner = new THREE.Group(); const groups={};
+  for(const p of meta){ const g=new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(bin,p.p[0],p.p[1]),3));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(bin,p.n[0],p.n[1]),3));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(bin,p.i[0],p.i[1]),1));
+    const m = new THREE.Mesh(g, mat[p.group]||M.gray()); m.castShadow=m.receiveShadow=true; inner.add(m); (groups[p.group]??=[]).push(m); all.push(m); }
+  for(const [k,ms] of Object.entries(groups)){ const d=document.createElement('label'); d.innerHTML=`<input type=checkbox checked> AMG · ${k}`; d.firstChild.onchange=e=>ms.forEach(m=>m.visible=e.target.checked); partsEl.appendChild(d); }
+  amg.add(inner); return inner;
+}
+
+// ---------- Audi DTM: STLs soltas (posição de impressão) montadas aqui ----------
+// referencial: furo central da caixa (base) = origem, frente do volante = +Z, mm.
+// cada item: [arquivo, material, matriz 3x4 (linhas: x', y', z' = a*x + b*y + c*z + t), rótulo]
+const T=(tx,ty,tz,sx=1,sy=1,sz=1)=>[[sx,0,0,tx],[0,sy,0,ty],[0,0,sz,tz]];
+const LEV_R=(dy)=>[[1,0,0,-66.3],[0,0,-1,9.7+dy],[0,1,0,-132.7]];   // alavanca: anel do pivô no furo do suporte
+const LEV_L=(dy)=>[[-1,0,0,66.3],[0,0,1,-13.1+dy],[0,1,0,-132.7]];
+const MEC=['shifter_bracket','shifter_lever','clutch_bracket','clutch_lever']; // separados de shifter.stl / clutch.stl (ferramentas/split.mjs)
+const CL=-33.3; // embreagem fica 33 mm abaixo do câmbio
+const AUDI = [
+ ['Formula_B1_-_Base_Drawing_without_USB_connector', 'carbon', T(-154.5,-119,-0.5), 'Placa frontal (alumínio 3 mm)'],
+ ['base_dual_clutch',        'black', T(0,0,0),               'Caixa traseira (dual clutch)'],
+ ['audi_logo',               'gray',  T(-125,-105,1.5),       'Logo'],
+ ['handle_front_left',       'suede', T(-238.5,-109.6,1.5),   'Manopla esq. frente'],
+ ['handle_back_left',        'suede', T(-238.5,100.4,-2.5,1,-1,-1), 'Manopla esq. trás'],
+ ['handle_front_right',      'suede', T(-11.5,-109.6,1.5),    'Manopla dir. frente'],
+ ['handle_back_right',       'suede', T(-11.5,100.4,-2.5,1,-1,-1),  'Manopla dir. trás'],
+ ['center_hub_spacer_30mm',  'black', T(0,0,-28.5,1,1,-1),    'Espaçador do cubo 30 mm'],
+ ['shifter_bracket',         'black', T(-79.6,114.3,-28.5,1,-1,-1),      'Câmbio dir. · suporte'],
+ ['shifter_lever',           'red',   LEV_R(0),                          'Câmbio dir. · alavanca'],
+ ['shifter_bracket',         'black', T(79.6,-117.7,-28.5,-1,1,-1),      'Câmbio esq. · suporte'],
+ ['shifter_lever',           'red',   LEV_L(0),                          'Câmbio esq. · alavanca'],
+ ['clutch_bracket',          'black', T(-79.6,114.3+CL,-28.5,1,-1,-1),   'Embreagem dir. · suporte'],
+ ['clutch_lever',            'red',   LEV_R(CL),                         'Embreagem dir. · alavanca'],
+ ['clutch_bracket',          'black', T(79.6,-117.7+CL,-28.5,-1,1,-1),   'Embreagem esq. · suporte'],
+ ['clutch_lever',            'red',   LEV_L(CL),                         'Embreagem esq. · alavanca'],
+ ['paddle_right',            'carbon',T(-36.7,121.2,-53.7,1,-1,-1),      'Borboleta câmbio dir.'],
+ ['paddle_left',             'carbon',T(-213.3,121.2,-53.7,1,-1,-1),     'Borboleta câmbio esq.'],
+ ['paddle_clutch_right',     'carbon',T(-35.1,-144.7,-58.7),             'Borboleta embreagem dir.'],
+ ['paddle_clutch_left',      'carbon',T(-214.9,-144.7,-58.7),            'Borboleta embreagem esq.'],
+];
+async function loadAudi(){
+  const loader = new STLLoader(); const inner = new THREE.Group();
+  await Promise.all(AUDI.map(async ([f,mat,m3,label])=>{
+    const g = await loader.loadAsync(MEC.includes(f) ? `modelos/audi-mecanismo/${f}.stl` : `../audi-dtm/files/${f}.stl`);
+    const mx = new THREE.Matrix4().set(...m3[0],...m3[1],...m3[2],0,0,0,1); g.applyMatrix4(mx); // espelho (det<0) inverte a ordem dos vértices abaixo
+    if(mx.determinant() < 0){ const p=g.attributes.position; for(let i=0;i<p.count;i+=3){ const a=[p.getX(i),p.getY(i),p.getZ(i)]; p.setXYZ(i,p.getX(i+1),p.getY(i+1),p.getZ(i+1)); p.setXYZ(i+1,...a);} }
+    g.computeVertexNormals(); const m = new THREE.Mesh(g, M[mat]()); m.name=label; reg(m, inner, 'Audi · '+label);
+  }));
+  // botões (não vêm nos arquivos): nos furos grandes da placa
+  const holes = [[-97,65.6,1],[-74.3,58.9,0],[-61,37.3,0],[-56,5.6,0],[-57,-26,0],[-59.3,-50.4,0]];
+  const bt = new THREE.Group();
+  for(const [x,y,big] of holes) for(const sx of [1,-1]){
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(big?9:10, big?9:10.5, big?14:7, 32), M.btn()); c.rotation.x=Math.PI/2; c.position.set(sx*x,y,1.5+(big?7:3.5));
+    const d = new THREE.Mesh(new THREE.SphereGeometry(big?6:7,24,12,0,Math.PI*2,0,Math.PI/2), M.btn()); d.rotation.x=Math.PI/2; d.position.set(sx*x,y,1.5+(big?14:7));
+    bt.add(c,d); }
+  reg(bt, inner, 'Audi · Botões (genéricos)');
+  audi.add(inner); return inner;
+}
+
+// ---------- Meu AMR: cena montada exportada do viewer do REPOS/diy-wheel (modelos/diy.glb, comprimido com meshopt) ----------
+async function loadDIY(){
+  const gl = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('modelos/diy.glb'); const inner = gl.scene;
+  inner.traverse(o=>{ if(o.isMesh){ o.castShadow=o.receiveShadow=true; all.push(o); } });
+  const d=document.createElement('label'); d.innerHTML='<input type=checkbox checked> Meu AMR · tudo'; d.firstChild.onchange=e=>inner.visible=e.target.checked; partsEl.appendChild(d);
+  diy.add(inner); return inner;
+}
+function fit(obj){ const b=new THREE.Box3().setFromObject(obj), c=b.getCenter(new THREE.Vector3()); obj.position.sub(c); return b.getSize(new THREE.Vector3()); }
+const [ia, ib, ic] = await Promise.all([loadAMG(), loadAudi(), loadDIY()]);
+// AMG: descobrir orientação (menor dimensão = profundidade → Z)
+const sa = new THREE.Box3().setFromObject(ia).getSize(new THREE.Vector3());
+const dims=[sa.x,sa.y,sa.z]; const thin=dims.indexOf(Math.min(...dims));
+if(thin===1) ia.rotation.x = -Math.PI/2; else if(thin===0) ia.rotation.y = Math.PI/2;
+ia.updateMatrixWorld(); fit(ia); fit(ib); fit(ic);
+const GAP=340, ORDER=[amg,audi,diy]; function layout(){ const vis=ORDER.filter(o=>o.visible); vis.forEach((o,i)=>o.position.x=(i-(vis.length-1)/2)*GAP); }
+layout();
+for(const m of all){ m.updateMatrixWorld(); const c=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()); m.parent.worldToLocal(c); m.userData.base=m.position.clone(); m.userData.dir=c; }
+status.textContent = `AMG: ${ia.children.length} peças · Audi: ${ib.children.length} peças · meu AMR: exportado do diy-wheel. Arraste p/ girar, scroll p/ zoom, botão direito p/ mover.`;
+
+let view='all', spin=false;
+function frame(dir){ const objs = ORDER.filter(o=>o.visible); const b=new THREE.Box3(); objs.forEach(o=>b.expandByObject(o));
+  const c=b.getCenter(new THREE.Vector3()), r=b.getSize(new THREE.Vector3()).length()/2; ctl.target.copy(c); cam.position.copy(c).add(dir.clone().normalize().multiplyScalar(r/Math.tan(THREE.MathUtils.degToRad(17.5))*1.05)); }
+let lastDir = new THREE.Vector3(0.35,0.25,1);
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ view=b.dataset.v; document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));
+  amg.visible = view==='all'||view==='amg'; audi.visible = view==='all'||view==='audi'; diy.visible = view==='all'||view==='diy'; layout(); frame(lastDir); });
+front.onclick=()=>frame(lastDir=new THREE.Vector3(0,0,1)); back.onclick=()=>frame(lastDir=new THREE.Vector3(0.2,0.15,-1)); below.onclick=()=>frame(lastDir=new THREE.Vector3(0.001,-1,-0.35)); side.onclick=()=>frame(lastDir=new THREE.Vector3(1,0.15,0.15));
+document.getElementById('spin').onclick=e=>{spin=!spin; e.target.classList.toggle('on',spin)};
+exp.oninput=()=>{ const k=exp.value/100; for(const m of all){ const d=m.userData.dir; m.position.copy(m.userData.base).add(new THREE.Vector3(d.x*0.6, d.y*0.6, Math.sign(d.z||1)*60 + d.z*1.5).multiplyScalar(k)); } };
+frame(lastDir);
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const L=[[l1,amg],[l2,audi],[l3,diy]];
+renderer.setAnimationLoop(()=>{ if(spin){ ORDER.forEach(o=>o.rotation.y+=0.006); } ctl.update(); renderer.render(scene,cam);
+  for(const [el,o] of L){ el.style.display=o.visible?'':'none'; const b=new THREE.Box3().setFromObject(o); const p=new THREE.Vector3((b.min.x+b.max.x)/2,b.max.y+15,(b.min.z+b.max.z)/2).project(cam);
+    el.style.left=(p.x+1)/2*innerWidth+'px'; el.style.top=(1-p.y)/2*innerHeight+'px'; } });
+window.__dbg={scene,amg,audi,cam,ctl};
+</script></body></html>
