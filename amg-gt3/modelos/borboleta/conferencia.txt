@@ -25,8 +25,8 @@ Referencial: montagem do autor endireitada em 0,78° (o Base Bottom estava torto
   OK    distância entre os dois ímãs em repouso: 1,62 (dois fundos de 0,75 + folga; não se tocam). Força calculada ≈ 1,07 kgf com N35 (autor: ≈ 1,25 kgf; Ø10 × 5 nos bolsos do autor: ≈ 1,07 kgf)
   OK    Porca M3 da trava: alojamento sextavado de 5,90 entre faces × 2,70 de fundo para porca 5,50 × 2,40 → 0,40 de folga, não gira, fica 0,30 abaixo da face
   OK    M3 × 5 da trava: entra 1,54 na porca de 2,40 (3,08 fios); ponta a 1,36 da alavanca (a 0,96 com as paredes fechadas no aperto). M3 × 6 encostaria na alavanca.
-  OK    M4 × 40 cabeça chata: chapa 4,50 + pé da base 25,40 + fundo 1,84 = 31,74; atravessa a porca travante de 5 e sobra 3,26
-       com o M4 × 35 do autor entrariam só 3,26 na porca de 5,00: não chega ao anel de nylon (começa a ≈ 3,1).
+  OK    M4 × 40 cabeça chata: chapa 4,00 + pé da base 25,40 + fundo 1,84 = 31,24; atravessa a porca travante de 5 e sobra 3,76
+       com o M4 × 35 do autor entrariam só 3,76 na porca de 5,00: não chega ao anel de nylon (começa a ≈ 3,1).
   OK    Porcas M4 da fixação na chapa: alojamento sextavado de 7,20 entre faces para porca de 7,00 → 0,20 de folga; a porca fica presa, aperta-se pela frente da chapa
   OK    M4 da chapa na VERTICAL (ao longo do eixo de giro): 16,00 entre centros (o autor: 8,00 lado a lado, cabeças de Ø8 coladas); sobram 8,00 entre as cabeças, 9,00 entre as porcas e 6,22 de parede do furo até a lateral da base; os furos antigos foram fechados na base e na chapa
   OK    porcas M2 do micro × porcas M4 da chapa, todas dentro da cavidade: menor distância 5,16 (com os M4 lado a lado a porca M4 ficava a ≈ 1 mm da parede do micro)
@@ -133,26 +133,26 @@ Referencial: montagem do autor endireitada em 0,78° (o Base Bottom estava torto
    para o micro ficar solto em repouso, a base superior pode descer até ≈ 9,01° (1° antes de encostar na alavanquinha livre; encurta o curso até o clique para ≈ 4,66°)
 
 6. NO VOLANTE (posição real: pé da base encostado na chapa; o autor deixou 0,32 mm de vão e a base 0,78° torta)
-  OK    dir: pá do autor × alavanca: distância 0,00, volume comum 0.00 mm³ (a pá apoia na alavanca)
+  OK    dir: pá do autor × alavanca: distância 0,01, volume comum 0.00 mm³ (a pá apoia na alavanca)
   OK    dir: face de trás da pá a 5,28 do meio do furo (PA_FACE = 5,28); escareado da pá Ø6,50 para cabeça Ø6,00
   OK    dir: pa_m3x12_a × pá: volume comum 0.00 mm³ (cabeça no escareado da pá)
   OK    dir: pa_m3x12_b × pá: volume comum 0.00 mm³ (cabeça no escareado da pá)
-  OK    dir, repouso: conjunto móvel → menor folga 6,16 até cubo (capa Ø82) (amostrada); botões 33,54, chapa 41,04, punho #92 42,54
-  OK    dir, repouso: conjunto fixo → menor folga 4,16 até botões (amostrada); cubo (capa Ø82) 5,58, punho #92 24,06, punho #94 24,98
-  OK    dir, batente: conjunto móvel → menor folga 6,20 até cubo (capa Ø82) (amostrada); botões 24,70, punho #92 30,46, chapa 36,35
+  OK    dir, repouso: conjunto móvel → menor folga 6,17 até cubo (capa Ø82) (amostrada); botões 33,54, chapa 41,04, punho #92 42,75
+  OK    dir, repouso: conjunto fixo → menor folga 4,13 até botões (amostrada); cubo (capa Ø82) 5,58, punho #92 24,01, punho #94 24,89
+  OK    dir, batente: conjunto móvel → menor folga 6,22 até cubo (capa Ø82) (amostrada); botões 24,70, punho #92 30,64, chapa 36,35
   OK    esq: pá do autor × alavanca: distância 0,01, volume comum 0.00 mm³ (a pá apoia na alavanca)
   OK    esq: face de trás da pá a 5,28 do meio do furo (PA_FACE = 5,28); escareado da pá Ø6,50 para cabeça Ø6,00
   OK    esq: pa_m3x12_a × pá: volume comum 0.00 mm³ (cabeça no escareado da pá)
   OK    esq: pa_m3x12_b × pá: volume comum 0.00 mm³ (cabeça no escareado da pá)
-  OK    esq, repouso: conjunto móvel → menor folga 6,18 até cubo (capa Ø82) (amostrada); botões 32,87, chapa 41,05, punho #93 42,66
-  OK    esq, repouso: conjunto fixo → menor folga 3,78 até botões (amostrada); cubo (capa Ø82) 5,58, punho #93 24,62, punho #95 25,58
-  OK    esq, batente: conjunto móvel → menor folga 6,23 até cubo (capa Ø82) (amostrada); botões 24,63, punho #93 30,58, chapa 36,36
+  OK    esq, repouso: conjunto móvel → menor folga 6,17 até cubo (capa Ø82) (amostrada); botões 32,87, chapa 41,04, punho #93 42,82
+  OK    esq, repouso: conjunto fixo → menor folga 3,80 até botões (amostrada); cubo (capa Ø82) 5,58, punho #93 24,57, punho #95 25,43
+  OK    esq, batente: conjunto móvel → menor folga 6,23 até cubo (capa Ø82) (amostrada); botões 24,63, punho #93 30,70, chapa 36,35
 
 RESULTADO: sem falhas.
 
 7. ARQUIVOS DE IMPRESSÃO (imprimir/, já na posição de imprimir, face de apoio em z = 0)
-   base_inferior.stl    × 2: 24.4 × 32.9 × 53.5 mm, 24.58 cm³, área apoiada na mesa 703 mm², 1 corpo válido
-   base_superior.stl    × 2: 44.8 × 26.6 × 10.2 mm, 2.79 cm³, área apoiada na mesa 344 mm², 1 corpo válido
-   alavanca.stl         × 2: 53.3 × 17.3 × 17.6 mm, 3.95 cm³, área apoiada na mesa 201 mm², 1 corpo válido
+  OK    base_inferior.stl    × 2: 24.4 × 32.9 × 53.5 mm, 24.58 cm³, área apoiada na mesa 703 mm², malha estanque (24.58 cm³)
+  OK    base_superior.stl    × 2: 44.8 × 26.6 × 10.2 mm, 2.79 cm³, área apoiada na mesa 344 mm², malha estanque (2.79 cm³)
+  OK    alavanca.stl         × 2: 53.3 × 17.3 × 17.6 mm, 3.95 cm³, área apoiada na mesa 201 mm², malha estanque (3.95 cm³); 3 chanfros dos furos da pá fechados à mão (o OCC não malha essas 3 faces do STEP do autor)
 
 RESULTADO FINAL: sem falhas.

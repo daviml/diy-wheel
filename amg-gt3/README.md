@@ -4,6 +4,24 @@ Pasta só do volante AMG GT3 da Turn Racing. Objetivo: **enxugar as peças e dei
 
 ## Decisões
 
+**09/12/2026 (noite) — chapa de 4 mm e acerto do que impedia construir.** Tudo abaixo sai de `gerar.py` e está
+conferido em `modelos/conferencia_chapa.txt`:
+
+- **Chapa de 4 mm, lisa** (o autor: 4,5 com chanfro fresado), feita a partir do DXF do autor. A face de trás ficou no
+  lugar (cubo e borboletas encostam nela); a da frente recuou 0,5.
+- **Furos:** 6 × Ø5,5 em Ø64 (cubo), 4 × Ø4,5 escareados (borboletas), **10 × Ø12,3** (botão de metal de 12 mm; eram
+  Ø13,6) e 6 × Ø6 dos punhos: os 4 dos cantos e **2 novos no meio da pegada**. No projeto do autor os punhos têm esse
+  furo e a chapa não; e a chapa dele tinha 2 Ø6 tapados pelos punhos, sem parafuso, que foram fechados.
+- **Punhos com o lábio rebaixado** (`imprimir/punho_*.stl`): os lábios do autor somam 5,84 mm e fechavam um no outro
+  antes de apertar a chapa. Agora têm 1,90 cada: apertam a chapa de 4 mm e sobra 0,2 mm entre eles.
+- **Arquivos de corte** em `cortar/`: DXF da chapa e da pá e gabaritos PDF 1:1 (A3 e 2 × A4).
+- **`alavanca.stl` fechado:** o OCC não malha 3 chanfros dos furos da pá (herdados do STEP do autor) e o STL saía com
+  buracos; o `borboleta.py` agora fecha esses chanfros e confere que a malha é estanque.
+- Com a chapa de 4 mm: M5 × 10 do cubo pega 6 mm de rosca; M4 × 40 das borboletas continua servindo (sobram 3,76 além
+  da porca).
+
+O texto das decisões anteriores, abaixo, ainda fala em chapa de 4,5 mm: vale o que está aqui.
+
 **09/12/2026 — chapa direto no cubo do Vectra.** Saem o cubo do autor (Hub v1, 82 × 82 × 50), a placa traseira, os
 4 × M5 × 70 cabeça chata com porcas e arruelas, o conector KFV_40 e a BU0836A com espaçadores e porcas (ficava dentro
 do Hub v1; a eletrônica fica para depois). Entra o **cubo curto do Vectra**, o mesmo do `diy-dd` e do enxuto:
@@ -76,7 +94,7 @@ variação **GTHX-R** (GTHX = cabeça alta; HX = cabeça plana), **3-6V**, **5 p
 2 pacotes. Preço visto: R$ 21,03 o pacote de 5 (R$ 16,29 com o desconto de novo usuário), frete grátis, mais
 impostos estimados. Alternativa: [Beisais, item 1005007611442937](https://pt.aliexpress.com/item/1005007611442937.html)
 ("cabeça estendida", Red, 3-9V, 12mm, Self Reset) a R$ 9,23 cada com 10 ou mais, frete grátis.
-Furo da chapa para esses botões: Ø12,3 (hoje o modelo tem Ø13,6, do autor).
+Furo da chapa para esses botões: Ø12,3 (já está assim no modelo e no DXF).
 
 ## O que tem nesta pasta
 
@@ -86,10 +104,11 @@ Tudo do AMG GT3 fica aqui (mudado de `comparativo-volantes/` em 09/12/2026):
 |---|---|
 | `originais/` | Arquivos do autor (STEP, STL, F3Z, DXF da chapa, PDF da página). Mesmo conteúdo do zip `turn-amg-gt3-diy-sim-racing-wheel-model_files.zip` (conferido arquivo por arquivo). |
 | `malha/amg.bin` + `amg.json` | Montagem completa convertida em malha (136 peças, posições do autor), feita por `../comparativo-volantes/ferramentas/conv.mjs`. Lida pelo visor daqui, pelo `gerar.py`, pelo enxuto e pelo visor do comparativo. |
-| `modelos/` | Peças novas deste projeto (chapa refurada, cubo do Vectra, parafusos do cubo), geradas por `gerar.py`. |
+| `modelos/` | Peças novas deste projeto (chapa de 4 mm, punhos de lábio rebaixado em `punhos/`, cubo do Vectra, parafusos do cubo), geradas por `gerar.py`, com `conferencia_chapa.txt`. |
+| `cortar/` | DXF da chapa (4 mm) e da pá (3 mm), gabaritos PDF 1:1 e `LEIA-ME.md` com a tabela de furos. |
 | `borboleta.py` | Borboletas 1:1: peças impressas alteradas, microswitch, ímãs, parafusos, conferência de folgas. |
 | `modelos/borboleta/` | Saída do `borboleta.py` para o visor (STL no referencial do mecanismo + `borboleta.json`), `conferencia.txt` e `corte.png`. |
-| `imprimir/` | STL e STEP das peças das borboletas já na posição de imprimir, com `LEIA-ME.md` (orientação, ajustes, compras). |
+| `imprimir/` | STL das borboletas (e STEP) e dos 4 punhos, com `LEIA-ME.md` (orientação, ajustes, lista de compras completa). |
 | `visor/` | Visor só do AMG (porta 8768). |
 | `enxuto-08-12/` | Primeira versão enxuta, feita no comparativo de 08/12 (chapa 4 mm no cubo curto, botões de 16 mm, calço no lugar do Shifter Spacer), com `NOTAS.md` e o próprio `gerar.py`. Serve de referência; continua aparecendo no visor `comparativo-volantes/visor/enxuto.html`. |
 

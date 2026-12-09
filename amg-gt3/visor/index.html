@@ -75,6 +75,7 @@ function classify(i, p, side){
   const n = p.name;
   if(i>=68&&i<=88) return ['Botões', i===88?'Botão (duplicado no CAD)': (i%2===0?'Botão — corpo':'Botão — capa')];
   if(i>=92&&i<=95) return ['Punhos', `Punho ${lado} — ${i>=94?'frente':'trás'} (impresso)`];
+  if(i>=2&&i<=7) return ['Parafusos e porcas', `Punho ${lado}: ${n.replace(' Socket Head',' Allen cabeça cilíndrica').replace('mm',' mm')} + porca travante M5`];
   if(n) return ['Parafusos e porcas', n.replace(' Socket Head Screw',' cabeça cilíndrica').replace(' Socket Head',' cabeça cilíndrica').replace(' Flat Head',' cabeça chata').replace('M3 Hex Nut','Porca M3').replace('mm',' mm')];
   const thin = Math.min(p.size.x,p.size.y,p.size.z) < 1.6;
   const d = Math.max(p.size.x,p.size.y,p.size.z);
@@ -96,26 +97,32 @@ function explodeOffset(i, p, side){
 const GEXPL = { mec:[75,0,-110], calco:[45,0,-50], frente:[20,0,160] };
 
 const status = document.getElementById('status');
-const [meta, bin, BJ] = await Promise.all([fetch('../malha/amg.json').then(r=>r.json()), fetch('../malha/amg.bin').then(r=>r.arrayBuffer()),
+const [meta, bin, CH, BJ] = await Promise.all([fetch('../malha/amg.json').then(r=>r.json()), fetch('../malha/amg.bin').then(r=>r.arrayBuffer()),
+  fetch('../modelos/chapa.json', {cache:'no-store'}).then(r=>r.json()),
   fetch('../modelos/borboleta/borboleta.json', {cache:'no-store'}).then(r=>r.json())]);
 const pivot = new THREE.Group(), root = new THREE.Group(); pivot.add(root); scene.add(pivot);
 const meshes = [], groups = {};
 // Saem da malha do autor: cubo (Hub v1), placa traseira, M5 × 70, KFV_40, BU0836A (09/12, mesma lista do gerar.py) e tudo das
 // borboletas (#98–135, M4 × 35 #52–55, parafusos e porcas das pás #56–67), que agora vem de modelos/borboleta (borboleta.py).
 const R = (a,b)=>Array.from({length:b-a+1},(_,k)=>a+k);
-const REMOVIDAS = new Set([96,97,91,1,89,90, ...R(40,51), ...R(20,39), ...R(52,67), ...R(98,135)]);
+// Os punhos do autor (#92–95) também saem: entram os de lábio rebaixado para a chapa de 4 mm (modelos/punhos, gerar.py).
+const REMOVIDAS = new Set([96,97,91,1,89,90, 92,93,94,95, ...R(40,51), ...R(20,39), ...R(52,67), ...R(98,135)]);
 const stl = new STLLoader(), NOVAS = {};
-await Promise.all(['chapa','cubo_vectra','cubo_capa','parafusos_cubo'].map(async n=>{ NOVAS[n]=await stl.loadAsync('../modelos/'+n+'.stl'); }));
+const PUNHOS = {punho_dir_tras:['dir.','trás',1,-45], punho_dir_frente:['dir.','frente',1,50], punho_esq_tras:['esq.','trás',-1,-45], punho_esq_frente:['esq.','frente',-1,50]};
+await Promise.all(['chapa','cubo_vectra','cubo_capa','parafusos_cubo', ...Object.keys(PUNHOS).map(n=>'punhos/'+n)].map(async n=>{ NOVAS[n]=await stl.loadAsync('../modelos/'+n+'.stl?v='+Date.now()); }));
 function addMesh(g, grp, label, off, i, name='', mt=MAT[grp]){
   g.computeBoundingBox(); const bb=g.boundingBox;
   const info = {name, center:bb.getCenter(new THREE.Vector3()), size:bb.getSize(new THREE.Vector3())};
   const m = new THREE.Mesh(g, mt); m.userData = {i, grp, label, info, off, mat: mt};
   root.add(m); meshes.push(m); (groups[grp]??=[]).push(m); return m; }
 for(const n in NOVAS) NOVAS[n].computeVertexNormals();
-addMesh(NOVAS.chapa, 'Chapa frontal', 'Chapa frontal refurada (4,5 mm): 6 × Ø5,5 em Ø64 (cubo do Vectra)', new THREE.Vector3(0,0,0), 'chapa.stl');
+addMesh(NOVAS.chapa, 'Chapa frontal', `Chapa frontal de ${CH.esp} mm, lisa: 6 × Ø5,5 em Ø64 (cubo), 4 × Ø4,5 escareados (borboletas), 10 × Ø12,3 (botões), 6 × Ø6 (punhos)`, new THREE.Vector3(0,0,0), 'chapa.stl');
 addMesh(NOVAS.cubo_vectra, 'Cubo do Vectra (Lowv 01, Ø82 × 54)', 'Cubo Lowv 01 — núcleo de alumínio: frente 6 × M5 em Ø64 (recorte em estrela), base 6 × Ø70', new THREE.Vector3(0,0,-90), 'cubo_vectra.stl');
 addMesh(NOVAS.cubo_capa, 'Cubo do Vectra (Lowv 01, Ø82 × 54)', 'Cubo Lowv 01 — capa preta Ø82 × 54 com frisos', new THREE.Vector3(0,0,-90), 'cubo_capa.stl', '', MAT_CAPA);
 addMesh(NOVAS.parafusos_cubo, 'Parafusos e porcas', '6 × M5 × 10 cabeça abaulada (chapa → aba do cubo, rosca no cubo)', new THREE.Vector3(0,0,70), 'parafusos_cubo.stl');
+for(const [n,[lado,pos,o,dz]] of Object.entries(PUNHOS)) addMesh(NOVAS['punhos/'+n], 'Punhos', `Punho ${lado} — ${pos} (impresso), lábio rebaixado para a chapa de ${CH.esp} mm`, new THREE.Vector3(o*80,0,dz), n+'.stl');
+// Com a chapa de 4 mm a face da frente recuou: botões, cabeças dos M5 dos punhos (com o punho da frente) e porcas (com o de trás) acompanham.
+const dzAutor = i => (i>=68&&i<=88)||(i>=2&&i<=7) ? CH.dz_frente : (i>=8&&i<=19) ? CH.dz_tras : 0;
 meta.forEach((p,i)=>{
   if(i===0 || REMOVIDAS.has(i)) return;
   const g=new THREE.BufferGeometry();
@@ -127,7 +134,7 @@ meta.forEach((p,i)=>{
   const side = Math.sign(info.center.x - CX) || 1;
   const [grp, label] = classify(i, info, side);
   const m = new THREE.Mesh(g, MAT[grp]);
-  m.userData = {i, grp, label, info, off: explodeOffset(i, info, side), mat: MAT[grp]};
+  m.userData = {i, grp, label, info, off: explodeOffset(i, info, side), mat: MAT[grp], base: new THREE.Vector3(0,0,dzAutor(i))};
   root.add(m); meshes.push(m); (groups[grp]??=[]).push(m);
 });
 

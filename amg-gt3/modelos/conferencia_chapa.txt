@@ -1,0 +1,54 @@
+CONFERÊNCIA DA CHAPA, DO CUBO E DOS PUNHOS — gerada por gerar.py (chapa de 4 mm)
+
+   chapa.stl: 97.9 cm³, corpos=1, caixa=[292.  158.4   4. ]
+   cubo_vectra.stl: 114.9 cm³, corpos=1, caixa=[78. 78. 54.]
+   cubo_capa.stl: 23.7 cm³, corpos=1, caixa=[82. 82. 54.]
+   parafusos_cubo.stl: 1.9 cm³, corpos=6, caixa=[64.9 73.5 12.8]
+   punho_dir_tras.stl: 59.8 cm³ (autor 61.6), 74.3 × 144.9 × 20.6 mm, estanque=True
+   punho_dir_frente.stl: 45.2 cm³ (autor 47.0), 74.0 × 144.5 × 13.5 mm, estanque=True
+   punho_esq_tras.stl: 59.8 cm³ (autor 61.7), 74.3 × 144.9 × 20.6 mm, estanque=True
+   punho_esq_frente.stl: 45.3 cm³ (autor 47.1), 74.0 × 144.5 × 13.5 mm, estanque=True
+
+1. CHAPA
+  OK    chapa: 1 corpo válido, 291,96 × 158,43 × 4,00 mm, 97.9 cm³, ≈ 264 g em alumínio
+  OK    26 furos redondos na chapa (esperados 26: 6 cubo + 4 borboletas + 10 botões + 6 punhos)
+  OK    6 × Ø5,50 (cubo): medidos Ø5,50 a Ø5,50
+  OK    4 × Ø4,50 (borboleta): medidos Ø4,50 a Ø4,50
+  OK    10 × Ø12,30 (botao): medidos Ø12,30 a Ø12,30
+  OK    4 × Ø6,00 (punho): medidos Ø6,00 a Ø6,00
+  OK    2 × Ø6,00 (punho (novo)): medidos Ø6,00 a Ø6,00
+  OK    alumínio em volta dos furos: Ø6 dos cantos (do autor) 2,61 até o recorte dos dedos; Ø6 novos 4,39 até a borda; demais furos 4,95 ou mais; mínimo 11,10 entre dois furos (botao × botao)
+2. CUBO
+  OK    chapa × cubo × 6 M5 × 10: volume comum 0
+  OK    M5 × 10 abaulado: 4,00 de chapa + 6,00 de rosca no cubo (o modelo supõe 8,00 de rosca útil — A MEDIR; se tiver 8 ou mais, M5 × 12 pega 8,00)
+  OK    nenhum outro furo cai atrás do cubo: o mais próximo começa a 56,95 do centro (cubo: raio 41,00)
+3. PUNHOS (lábio rebaixado para a chapa de 4 mm)
+  OK    dir: lábios do autor 2,92 + 2,92 = 5,84 (maior que a chapa: não apertavam)
+  OK    dir: volume comum trás × chapa 0.00, frente × chapa 0.00, trás × frente 0.00 mm³
+  OK    dir: os dois punhos encostam na chapa (folga 0,00 e 0,00) e sobra 0,21 entre os lábios (2 × 1,90 em 4,00 de chapa)
+  OK    dir: folga de lado entre o lábio e a borda da chapa: trás 0,99, frente 0,99
+  OK    dir trás: os 3 furos Ø6 do punho caem nos 3 Ø6 da chapa (maior desvio 0,00)
+  OK    dir frente: os 3 furos Ø6 do punho caem nos 3 Ø6 da chapa (maior desvio 0,00)
+  OK    dir: saíram 1.80 cm³ (trás) e 1.81 cm³ (frente) de lábio; 1 corpo cada
+  OK    esq: lábios do autor 2,92 + 2,92 = 5,84 (maior que a chapa: não apertavam)
+  OK    esq: volume comum trás × chapa 0.00, frente × chapa 0.00, trás × frente 0.00 mm³
+  OK    esq: os dois punhos encostam na chapa (folga 0,00 e 0,00) e sobra 0,21 entre os lábios (2 × 1,90 em 4,00 de chapa)
+  OK    esq: folga de lado entre o lábio e a borda da chapa: trás 0,99, frente 0,99
+  OK    esq trás: os 3 furos Ø6 do punho caem nos 3 Ø6 da chapa (maior desvio 0,00)
+  OK    esq frente: os 3 furos Ø6 do punho caem nos 3 Ø6 da chapa (maior desvio 0,00)
+  OK    esq: saíram 1.83 cm³ (trás) e 1.83 cm³ (frente) de lábio; 1 corpo cada
+4. PARAFUSOS DOS PUNHOS (M5 do autor, deslocados com os punhos)
+  OK    #2 M5 × 25 (esq): eixo a 0,02 do furo da chapa; do apoio da cabeça ao apoio da porca 18,82; com a porca travante de 5 sobram 1,18 de rosca
+  OK    #3 M5 × 25 (dir): eixo a 0,00 do furo da chapa; do apoio da cabeça ao apoio da porca 18,82; com a porca travante de 5 sobram 1,18 de rosca
+  OK    #4 M5 × 25 (esq): eixo a 0,05 do furo da chapa; do apoio da cabeça ao apoio da porca 18,82; com a porca travante de 5 sobram 1,18 de rosca
+  OK    #5 M5 × 22 (esq): eixo a 0,04 do furo da chapa; do apoio da cabeça ao apoio da porca 15,82; com a porca travante de 5 sobram 1,18 de rosca
+  OK    #6 M5 × 22 (dir): eixo a 0,00 do furo da chapa; do apoio da cabeça ao apoio da porca 15,82; com a porca travante de 5 sobram 1,18 de rosca
+  OK    #7 M5 × 25 (dir): eixo a 0,05 do furo da chapa; do apoio da cabeça ao apoio da porca 18,82; com a porca travante de 5 sobram 1,18 de rosca
+5. O QUE FICOU DO AUTOR × PEÇAS NOVAS
+  OK    botões do CAD do autor (corpo Ø17,5, só referência de espaço) × chapa: 41 (o botão real é de 12 mm, furo Ø12,30)
+6. ARQUIVOS DE CORTE (cortar/)
+  OK    chapa_4mm.dxf relido: 26 círculos + contorno e 4 recortes em spline; área 24499.2 mm² × 24499.2 no STL; diferença de superfície 0.00 mm² (só a discretização das curvas)
+  OK    pa_3mm.dxf: 63.12 × 26.58 mm, 1186.2 mm², 2 × Ø3.5 a 10.00 um do outro (os furos da alavanca: 10,00)
+   gabaritos 1:1: chapa_4mm_gabarito_A3.pdf, chapa_4mm_gabarito_A4_2folhas.pdf, pa_3mm_gabarito_A4.pdf
+
+RESULTADO: sem falhas.

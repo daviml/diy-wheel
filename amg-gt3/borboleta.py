@@ -47,7 +47,7 @@ FURO_M2 = 2.4                   # furo passante do M2 na parede
 DENTE_Z = 14.14                 # face de baixo do dente da alavanca, com a alavanca no batente (clique 0,66 mm antes)
 DENTE_X = (13.2, 17.9)          # o dente cobre a largura da lâmina (3,6) com 0,5 de sobra de cada lado
 DENTE_Y0, DENTE_R = 5.8, 1.2    # começa em Y 5,8 com canto arredondado; vai até a face lateral da alavanca
-CHAPA_E, CALCO_H = 4.5, 25.4    # espessura da chapa e altura do pé da base (o antigo calço, agora fundido na base inferior: uma peça só)
+CHAPA_E, CALCO_H = 4.0, 25.4    # espessura da chapa e altura do pé da base (o antigo calço, agora fundido na base inferior: uma peça só)
 
 # Microswitch Omron SS-5GL / SS-01GL (alavanca articulada, terminais de solda) — datasheet da série SS (en-ss.pdf).
 # u = ao longo do corpo, a partir do furo do lado do eixo da alavanquinha; v = altura acima do centro dos furos.
@@ -455,6 +455,31 @@ def tm_de(s, tol=0.01):
         export_stl(s, f.name, tolerance=tol, angular_tolerance=0.15)
         return trimesh.load(f.name, process=True)
 
+def fecha_stl(arq, vol):
+    """O OCC não consegue malhar 3 chanfros cônicos dos furos da pá (vêm do STEP do autor) e o STL sai com 6 laços abertos.
+    Fecha cada chanfro com uma faixa de triângulos entre os seus dois laços e confere: malha estanque e volume igual ao do sólido."""
+    import networkx as nx
+    t = trimesh.load(arq, process=True); t.merge_vertices()
+    if t.is_watertight: return 0
+    e = t.edges_sorted; u, c = np.unique(e, axis=0, return_counts=True); g = nx.Graph(u[c == 1].tolist())
+    lacos = [np.array(nx.cycle_basis(g.subgraph(k))[0]) for k in nx.connected_components(g)]
+    assert len(lacos) % 2 == 0 and all(len(l) == g.subgraph(l).number_of_edges() for l in lacos), 'laços abertos que não são anéis simples'
+    cen = [t.vertices[l].mean(axis=0) for l in lacos]; livres = list(range(len(lacos))); novas = []
+    while livres:
+        i = livres.pop(0); j = min(livres, key=lambda k: np.linalg.norm(cen[k] - cen[i])); livres.remove(j)
+        ax = cen[j] - cen[i]; assert 0.05 < np.linalg.norm(ax) < 2.0, 'par de laços inesperado'; ax /= np.linalg.norm(ax)
+        p = np.cross(ax, (1, 0, 0) if abs(ax[0]) < 0.9 else (0, 1, 0)); p /= np.linalg.norm(p); q = np.cross(ax, p)
+        def ordena(k):
+            v = t.vertices[lacos[k]] - cen[k]; a = np.arctan2(v @ q, v @ p); o = np.argsort(a); return lacos[k][o], a[o]
+        (A, aa), (B, ab) = ordena(i), ordena(j); na, nb = len(A), len(B); ia = ib = 0
+        while ia < na or ib < nb:      # avança no laço cujo próximo vértice vem antes em ângulo
+            pa = aa[ia + 1] if ia + 1 < na else aa[0] + 2 * np.pi; pb = ab[ib + 1] if ib + 1 < nb else ab[0] + 2 * np.pi
+            if ib >= nb or (ia < na and pa <= pb): novas.append((A[ia % na], B[ib % nb], A[(ia + 1) % na])); ia += 1
+            else: novas.append((A[ia % na], B[ib % nb], B[(ib + 1) % nb])); ib += 1
+    t = trimesh.Trimesh(t.vertices, np.vstack([t.faces, novas]), process=True); trimesh.repair.fix_normals(t)
+    assert t.is_watertight and t.is_winding_consistent and abs(t.volume - vol) / vol < 0.003, (arq, t.is_watertight, t.volume, vol)
+    t.export(arq); return len(lacos) // 2
+
 def mf_de(tm): return mf.Manifold(mf.Mesh(vert_properties=np.asarray(tm.vertices, np.float32), tri_verts=np.asarray(tm.faces, np.uint32)))
 
 def folga_malhas(a, b, busca=60.0):
@@ -661,7 +686,8 @@ def confere(M, V, out):
     out('')
     out('6. NO VOLANTE (posição real: pé da base encostado na chapa; o autor deixou 0,32 mm de vão e a base 0,78° torta)')
     ctx = {'chapa': trimesh.load(os.path.join(AQUI, 'modelos', 'chapa.stl')), 'cubo (capa Ø82)': trimesh.load(os.path.join(AQUI, 'modelos', 'cubo_capa.stl'))}
-    for i in range(92, 96): ctx[f'punho #{i}'] = malha(i)
+    for i, n in ((92, 'punho_dir_tras'), (93, 'punho_esq_tras'), (94, 'punho_dir_frente'), (95, 'punho_esq_frente')):      # punhos de lábio rebaixado (gerar.py), já na posição com a chapa de 4 mm
+        ctx[f'punho #{i}'] = trimesh.load(os.path.join(AQUI, 'modelos', 'punhos', n + '.stl'))
     ctx['botões'] = trimesh.util.concatenate([malha(i) for i in range(68, 88, 2)])
     for lado in ('dir', 'esq'):
         pa = V.pa_mec(lado); alav_tm = tm_de(P['alavanca'])
@@ -765,6 +791,7 @@ def exporta(M, V, out):
         else:
             assert len(S[k].solids()) == 1 and S[k].is_valid, k
             export_stl(S[k], arq, tolerance=0.01, angular_tolerance=0.12)
+            if k in ('base_inferior', 'base_superior', 'alavanca'): fecha_stl(arq, S[k].volume)
         lista.append(dict(arq=k + '.stl', nome=nome, grupo=grupo, mat=mat, move=move, lado=lado, expl=list(expl), gexpl=gex))
     K = M.cine
     J = dict(
@@ -779,8 +806,11 @@ def exporta(M, V, out):
     out(''); out('7. ARQUIVOS DE IMPRESSÃO (imprimir/, já na posição de imprimir, face de apoio em z = 0)')
     for k, modo, qt in (('base_inferior', '', 2), ('base_superior', 'boca', 2), ('alavanca', 'lado', 2)):
         s = deita(S[k], modo, M); b = s.bounding_box()
-        export_stl(s, os.path.join(IMP, k + '.stl'), tolerance=0.01, angular_tolerance=0.12); export_step(s, os.path.join(IMP, k + '.step'))
-        out(f'   {k + ".stl":20s} × {qt}: {b.size.X:.1f} × {b.size.Y:.1f} × {b.size.Z:.1f} mm, {s.volume / 1000:.2f} cm³, área apoiada na mesa {area_na_mesa(s):.0f} mm², 1 corpo válido')
+        arq = os.path.join(IMP, k + '.stl'); export_stl(s, arq, tolerance=0.01, angular_tolerance=0.12); export_step(s, os.path.join(IMP, k + '.step'))
+        nf = fecha_stl(arq, s.volume); tmi = trimesh.load(arq)
+        out.ok(tmi.is_watertight and abs(tmi.volume - s.volume) / s.volume < 0.003,
+               f'{k + ".stl":20s} × {qt}: {b.size.X:.1f} × {b.size.Y:.1f} × {b.size.Z:.1f} mm, {s.volume / 1000:.2f} cm³, área apoiada na mesa {area_na_mesa(s):.0f} mm², malha estanque ({tmi.volume / 1000:.2f} cm³)'
+               + (f'; {nf} chanfros dos furos da pá fechados à mão (o OCC não malha essas 3 faces do STEP do autor)' if nf else ''))
     open(os.path.join(OUT, 'conferencia.txt'), 'w').write('\n'.join(out.linhas) + '\n')
 
 if __name__ == '__main__':

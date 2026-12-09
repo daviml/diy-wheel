@@ -1,6 +1,6 @@
-# Borboletas — arquivos para imprimir
+# Arquivos para imprimir (borboletas e punhos)
 
-Gerados por `../borboleta.py` (09/12/2026, versão com microswitch SS-5GL e ímãs Ø12 × 3). Cada STL já está **deitado na
+Borboletas geradas por `../borboleta.py` e punhos por `../gerar.py` (09/12/2026; chapa de **4 mm**, microswitch SS-5GL, ímãs Ø12 × 3). Cada STL já está **deitado na
 posição de imprimir**, com a face de apoio em Z = 0. Os `.step` são as mesmas peças, para quem quiser editar. Medidas em mm.
 
 | Arquivo | Qtde | Tamanho | Como imprimir |
@@ -8,6 +8,8 @@ posição de imprimir**, com a face de apoio em Z = 0. Os `.step` são as mesmas
 | `base_inferior.stl` | 2 | 24,4 × 32,9 × 53,5 | Base e calço numa peça só. Em pé, com a face da chapa na mesa. Sem suporte. |
 | `base_superior.stl` | 2 | 44,8 × 26,6 × 10,2 | Face do ímã na mesa (bolso virado para baixo). Sem suporte: o teto do bolso é uma ponte de 12 mm. |
 | `alavanca.stl` | 2 | 53,3 × 17,3 × 17,6 | Deitada de lado, com o lado do dente na mesa. O furo do eixo fica em pé (sai redondo) e as camadas correm ao longo da alavanca, que é o sentido do esforço. Sem suporte. |
+| `punho_dir_tras.stl`, `punho_esq_tras.stl` | 1 de cada | 74,3 × 144,9 × 20,6 | Punho de trás (onde ficam os dedos). Mesma posição do arquivo do autor. |
+| `punho_dir_frente.stl`, `punho_esq_frente.stl` | 1 de cada | 74,0 × 144,5 × 13,5 | Punho da frente (palma). Mesma posição do arquivo do autor. |
 
 As três peças do mecanismo são iguais nos dois lados (o lado esquerdo é o direito girado, não espelhado). Só a pá
 tem direita e esquerda. As pás são de alumínio de 3 mm, cortadas, não impressas.
@@ -15,7 +17,21 @@ tem direita e esquerda. As pás são de alumínio de 3 mm, cortadas, não impres
 **Ajuste sugerido:** PETG ou ABS/ASA (PLA amolece no carro ou no sol), bico 0,4, camada 0,2, 4 paredes, 40 % ou mais de
 preenchimento; a alavanca e a base superior podem ir a 100 %, são pequenas.
 
-## O que mudou em relação aos arquivos do autor
+## Punhos
+
+São os 4 punhos do autor com uma única mudança: **o lábio que abraça a borda da chapa foi rebaixado de 2,9 para 1,9 mm**
+em cada metade. No projeto do autor os dois lábios somam 5,84 mm, mais que a chapa: as metades fechavam uma na outra e a
+chapa ficava solta entre elas. Agora as duas metades apertam a chapa de 4 mm e sobra 0,2 mm entre os lábios.
+
+- Cada punho leva 3 parafusos M5 que atravessam frente, chapa e trás: 2 × **M5 × 25** (em cima e no meio da pegada) e
+  1 × **M5 × 22** (em baixo), Allen cabeça cilíndrica, com **porca travante M5** no rebaixo sextavado do punho de trás.
+  Com a porca de 5 mm sobra ≈ 1,2 mm de rosca. O furo do meio é novo na chapa (ver `../cortar/LEIA-ME.md`).
+- Se a chapa comprada vier mais grossa que 4,2 mm, os lábios voltam a encostar: nesse caso lixe os lábios ou avise para
+  regenerar (`ESP` e `LABIO` no `gerar.py`).
+- Impressão: PETG ou ABS/ASA, 4 paredes, 25–40 % de preenchimento; as faces de fora são curvas, então vai suporte ou a
+  face plana (a que assenta na chapa) virada para a mesa com suporte só sob o lábio.
+
+## O que mudou nas borboletas em relação aos arquivos do autor
 
 - **Microswitch Omron SS-5GL (ou SS-01GL)** no lugar do D2HW. Fica por fora da parede da base inferior, preso por
   2 × M2 × 10. As duas porcas M2 ficam **por dentro da carcaça**, embutidas na face interna da parede, em alojamentos que
@@ -64,7 +80,7 @@ preenchimento; a alavanca e a base superior podem ir a 100 %, são pequenas.
 | Parafuso **M2 × 10** Allen cabeça cilíndrica (DIN 912) | 4 | microswitch |
 | Porca **M2** comum (DIN 934) | 4 | por dentro da base inferior, embutidas na face interna da parede |
 | Parafuso **M4 × 40** Allen cabeça cilíndrica (DIN 912), de preferência meia rosca | 2 | eixo |
-| Parafuso **M4 × 40** Allen cabeça chata (DIN 7991) | 4 | chapa → base inferior (atravessa o pé de 25,4 mm) |
+| Parafuso **M4 × 40** Allen cabeça chata (DIN 7991) | 4 | chapa de 4 mm → base inferior (atravessa o pé de 25,4 mm) |
 | Porca travante **M4** (DIN 985) | 6 | 2 dos eixos + 4 presas no fundo da base inferior (2 por lado, na vertical) |
 | Parafuso **M3 × 5** Allen cabeça cilíndrica (DIN 912) | 4 | trava da base superior (não usar M3 × 6: encosta na alavanca) |
 | Porca **M3** comum (DIN 934) | 4 | alojamento sextavado da base superior |
@@ -72,6 +88,16 @@ preenchimento; a alavanca e a base superior podem ir a 100 %, são pequenas.
 | Porca travante **M3** (DIN 985) | 4 | atrás da alavanca |
 
 Nenhuma arruela, nenhum rolamento. Os kits de ímã e de microswitch vêm com 5 a 10 peças: sobram reservas.
+
+## Compras do resto do volante
+
+| Item | Qtde | Onde vai |
+|---|---|---|
+| Parafuso **M5 × 10** Allen cabeça abaulada (ISO 7380) | 6 | chapa → rosca do cubo (4 de chapa + 6 de rosca; se o cubo tiver 8 mm ou mais de rosca, **M5 × 12**) |
+| Parafuso **M5 × 25** Allen cabeça cilíndrica (DIN 912) | 4 | punhos: em cima e no meio da pegada |
+| Parafuso **M5 × 22** Allen cabeça cilíndrica (DIN 912). É medida rara: serve um **M5 × 25 cortado em 3 mm**, ou **M5 × 20 com porca M5 comum** (4 mm) e trava-rosca | 2 | punhos: em baixo (o M5 × 25 inteiro sobraria ≈ 4 mm para fora da porca, do lado dos dedos) |
+| Porca travante **M5** (DIN 985) | 6 | rebaixo sextavado dos punhos de trás |
+| Botão de metal **12 mm**, cabeça alta, momentâneo | 10 | furos Ø12,3 da chapa |
 
 A conferência completa, com todos os números, está em `../modelos/borboleta/conferencia.txt`; os cortes que mostram
 os M4 da chapa na vertical e as porcas M2 por dentro, em `../modelos/borboleta/corte.png` (refeito por `corte.py`).
