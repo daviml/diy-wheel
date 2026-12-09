@@ -30,6 +30,8 @@ CONFERÊNCIA DA CHAPA, DO CUBO E DOS PUNHOS — gerada por gerar.py (chapa de 4 
   OK    dir trás: os 3 furos Ø6 do punho caem nos 3 Ø6 da chapa (maior desvio 0,00)
   OK    dir frente: os 3 furos Ø6 do punho caem nos 3 Ø6 da chapa (maior desvio 0,00)
   OK    dir: saíram 1.80 cm³ (trás) e 1.81 cm³ (frente) de lábio; 1 corpo cada
+  OK    dir trás (imprimir/): apoiado em Z = 0,00, lábio na mesa, assento plano em Z = 1,90 (3636 mm² p/ baixo) e curva externa p/ cima
+  OK    dir frente (imprimir/): apoiado em Z = 0,00, lábio na mesa, assento plano em Z = 1,90 (3623 mm² p/ baixo) e curva externa p/ cima
   OK    esq: lábios do autor 2,92 + 2,92 = 5,84 (maior que a chapa: não apertavam)
   OK    esq: volume comum trás × chapa 0.00, frente × chapa 0.00, trás × frente 0.00 mm³
   OK    esq: os dois punhos encostam na chapa (folga 0,00 e 0,00) e sobra 0,21 entre os lábios (2 × 1,90 em 4,00 de chapa)
@@ -37,7 +39,9 @@ CONFERÊNCIA DA CHAPA, DO CUBO E DOS PUNHOS — gerada por gerar.py (chapa de 4 
   OK    esq trás: os 3 furos Ø6 do punho caem nos 3 Ø6 da chapa (maior desvio 0,00)
   OK    esq frente: os 3 furos Ø6 do punho caem nos 3 Ø6 da chapa (maior desvio 0,00)
   OK    esq: saíram 1.83 cm³ (trás) e 1.83 cm³ (frente) de lábio; 1 corpo cada
-4. PARAFUSOS DOS PUNHOS (M5 do autor, deslocados com os punhos)
+  OK    esq trás (imprimir/): apoiado em Z = 0,00, lábio na mesa, assento plano em Z = 1,90 (3610 mm² p/ baixo) e curva externa p/ cima
+  OK    esq frente (imprimir/): apoiado em Z = 0,00, lábio na mesa, assento plano em Z = 1,90 (3597 mm² p/ baixo) e curva externa p/ cima
+4. PARAFUSOS DOS PUNHOS (M5 do autor, deslocados com os punhos; nos 2 furos de baixo prefira M5 × 20 + porca M5 comum de 4 mm)
   OK    #2 M5 × 25 (esq): eixo a 0,02 do furo da chapa; do apoio da cabeça ao apoio da porca 18,82; com a porca travante de 5 sobram 1,18 de rosca
   OK    #3 M5 × 25 (dir): eixo a 0,00 do furo da chapa; do apoio da cabeça ao apoio da porca 18,82; com a porca travante de 5 sobram 1,18 de rosca
   OK    #4 M5 × 25 (esq): eixo a 0,05 do furo da chapa; do apoio da cabeça ao apoio da porca 18,82; com a porca travante de 5 sobram 1,18 de rosca

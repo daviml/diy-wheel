@@ -16,9 +16,10 @@ Cada furo tem a cruz do centro para puncionar.
 ## Chapa frontal (4 mm, lisa)
 
 O DXF usa o contorno e os recortes dos dedos do autor (as curvas originais, em spline). Está **visto pela frente** (lado
-do piloto), com a origem no centro do cubo. A chapa é simétrica no contorno, então tanto faz o lado do corte; só o
-escareado tem lado. O autor fresava um chanfro de 1,5 mm na borda da frente: aqui a chapa é lisa (se quiser, quebre o
-canto com lima).
+do piloto), com a origem no centro do cubo. O contorno externo é simétrico (0,02 mm), mas os 6 furos Ø6 acompanham a
+posição exata dos punhos do CAD do autor (deslocamento de 0,10 mm em X), então **mantenha a face do DXF/gabarito como
+frente na hora de fazer os 4 escareados**. O autor fresava um chanfro de 1,5 mm na borda da frente: aqui a chapa é lisa
+(se quiser, quebre o canto com lima).
 
 26 furos. Coordenadas a partir do centro do cubo (x para a direita, y para cima, vista pela frente):
 
@@ -33,8 +34,9 @@ canto com lima).
 As posições exatas estão no DXF e em `../modelos/chapa.json` (os Ø6 seguem os furos dos punhos, que no projeto do
 autor não são perfeitamente espelhados: diferença de 0,1 mm).
 
-- **Escareado dos 4 furos Ø4,5:** 90°, pela frente, até a cabeça do M4 ficar rente (boca de ≈ Ø8,2; sobram 2,15 mm de
-  furo reto). Faça depois do corte, com escareador ou broca de 8–10 mm, testando com o parafuso.
+- **Escareado dos 4 furos Ø4,5:** 90°, pela frente, até a cabeça do M4 ficar rente (boca de ≈ Ø8,2 para DIN 7991 ou até
+  Ø8,9 para ISO 10642; sobram 1,80 a 2,15 mm de furo reto na chapa de 4 mm). Faça depois do corte, com escareador ou
+  broca de 9–10 mm, testando aos poucos com o parafuso real.
 - **O que mudou em relação ao DXF do autor:** saíram os 4 Ø5,5 em Ø70 do cubo dele e entraram os 6 em Ø64; os 4 M4 das
   borboletas passaram de lado a lado para a vertical; os botões foram de Ø13,6 para Ø12,3; entraram os 2 Ø6 do meio da
   pegada (os punhos do autor têm esse furo e a chapa dele não tinha); saíram 2 Ø6 que ficavam tapados pelos punhos, sem

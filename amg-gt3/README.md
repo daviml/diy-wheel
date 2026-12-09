@@ -12,8 +12,11 @@ conferido em `modelos/conferencia_chapa.txt`:
 - **Furos:** 6 × Ø5,5 em Ø64 (cubo), 4 × Ø4,5 escareados (borboletas), **10 × Ø12,3** (botão de metal de 12 mm; eram
   Ø13,6) e 6 × Ø6 dos punhos: os 4 dos cantos e **2 novos no meio da pegada**. No projeto do autor os punhos têm esse
   furo e a chapa não; e a chapa dele tinha 2 Ø6 tapados pelos punhos, sem parafuso, que foram fechados.
-- **Punhos com o lábio rebaixado** (`imprimir/punho_*.stl`): os lábios do autor somam 5,84 mm e fechavam um no outro
-  antes de apertar a chapa. Agora têm 1,90 cada: apertam a chapa de 4 mm e sobra 0,2 mm entre eles.
+- **Punhos com o lábio rebaixado e já orientados para imprimir** (`imprimir/punho_*.stl`): os lábios do autor somam
+  5,84 mm e fechavam um no outro antes de apertar a chapa. Agora têm 1,90 cada: apertam a chapa de 4 mm e sobra 0,2 mm
+  entre eles. Os 4 arquivos em `imprimir/` já estão em `Z = 0` com o lábio na mesa e a curva anatômica (palma/dedos) para
+  cima. Fixação: 4 × M5 × 25 + porca travante M5 (cima e meio) e **2 × M5 × 20 + porca M5 comum com trava-rosca** (em
+  baixo, para não sobrar ponta onde apoia o dedo mínimo).
 - **Arquivos de corte** em `cortar/`: DXF da chapa e da pá e gabaritos PDF 1:1 (A3 e 2 × A4).
 - **`alavanca.stl` fechado:** o OCC não malha 3 chanfros dos furos da pá (herdados do STEP do autor) e o STL saía com
   buracos; o `borboleta.py` agora fecha esses chanfros e confere que a malha é estanque.
@@ -64,9 +67,9 @@ redesenhadas em volta deles:
   lâmina perto do eixo dela.
 - **Curso:** encosta no micro a 10,0°, clica a 13,7° (16,1 mm na ponta da pá) e bate no batente a 15,5° (18,2 mm). O
   batente é um ressalto de 1,33 mm na base inferior; o do autor só segurava a 19,35°.
-- **Ímãs: neodímio Ø12 × 3 N35, embutidos.** Bolsos de Ø12,2 com fundo de 0,75; o ímã fica abaixo da face nas duas
-  peças (no autor ficava até 1,8 mm para fora). Os ímãs ficam a 1,62 mm um do outro; força calculada ≈ 1,07 kgf, contra
-  ≈ 1,25 kgf do 7/16" × 3/16" do autor.
+- **Ímãs: neodímio Ø12 × 3 N35, embutidos.** Bolsos de Ø12,2 com fundo de 0,60 na base superior (0,40 mm abaixo da face,
+  com margem para ponte de impressão) e 0,75 na alavanca (0,81 mm abaixo da face; no autor ficava até 1,8 mm para fora).
+  Os ímãs ficam a 1,47 mm um do outro; força calculada ≈ 1,14 kgf, contra ≈ 1,25 kgf do 7/16" × 3/16" do autor.
 - **Parafusos, sem arruela nem rolamento:** eixo M4 × 40 cabeça cilíndrica + porca travante; trava da base superior
   2 × M3 × 5 + porca M3 comum (M3 × 6 encostaria na alavanca); fixação na chapa 2 × **M4 × 40** cabeça chata + porca travante
   presa no alojamento sextavado da base, **na vertical, a 16 mm um do outro** (o autor punha os dois lado a lado a 8 mm,
@@ -94,7 +97,10 @@ variação **GTHX-R** (GTHX = cabeça alta; HX = cabeça plana), **3-6V**, **5 p
 2 pacotes. Preço visto: R$ 21,03 o pacote de 5 (R$ 16,29 com o desconto de novo usuário), frete grátis, mais
 impostos estimados. Alternativa: [Beisais, item 1005007611442937](https://pt.aliexpress.com/item/1005007611442937.html)
 ("cabeça estendida", Red, 3-9V, 12mm, Self Reset) a R$ 9,23 cada com 10 ou mais, frete grátis.
-Furo da chapa para esses botões: Ø12,3 (já está assim no modelo e no DXF).
+Furo da chapa para esses botões: Ø12,3 (já está assim no modelo e no DXF). **Atenção na compra e montagem:** usar modelo
+de **corpo curto (4 pinos de solda, ≤ 21 mm atrás da chapa)**, sem soquete/chicote plugável nos 2 botões centrais
+`(±83,5; +16,3)` (o microswitch começa a 25 mm atrás da chapa), montar sem o O-ring grosso na frente e **apertar os 10
+botões na chapa antes de parafusar as borboletas**.
 
 ## O que tem nesta pasta
 

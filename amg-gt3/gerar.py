@@ -11,9 +11,10 @@ Rode:  ~/.venvs/cad/bin/python amg-gt3/gerar.py
   10 × Ø12,3 (botão de metal de 12 mm; o autor: Ø13,6); 6 × Ø6 dos punhos — os 4 dos cantos do autor e 2 NOVOS no
   meio da pegada, onde os punhos têm furo e a chapa do autor não tinha. Os 2 Ø6 do autor que ficavam tapados pelos
   punhos, sem parafuso, foram fechados.
-- punhos (modelos/punhos/ na posição de montagem, imprimir/ na posição do autor): os 4 STL do autor com o lábio
-  rebaixado. Os lábios do autor somam 5,82 mm: fechavam um no outro antes de apertar a chapa (4,5 no autor, 4 aqui).
-  Agora cada lábio tem 1,90 mm: os punhos apertam a chapa de 4 mm e sobra 0,2 mm entre os lábios.
+- punhos (modelos/punhos/ na posição de montagem, imprimir/ já na posição de imprimir em Z = 0, com o lábio na mesa e a
+  curva externa para cima): os 4 STL do autor com o lábio rebaixado. Os lábios do autor somam 5,82 mm: fechavam um no
+  outro antes de apertar a chapa (4,5 no autor, 4 aqui). Agora cada lábio tem 1,90 mm: os punhos apertam a chapa de
+  4 mm e sobra 0,2 mm entre os lábios.
 - cortar/pa_3mm.dxf (+ gabarito): pá 488 do autor (as duas são a mesma peça virada).
 - cubo_vectra.stl, cubo_capa.stl, parafusos_cubo.stl: como antes, na face de trás da chapa (que não mudou de lugar).
 """
@@ -113,7 +114,9 @@ def gera_punhos():
         res = np.abs(np.array([(bx, by), (cx, cy)]) + t - alvo).max()
         assert res < 0.06, (k, res)
         tz = (Z_FRENTE if frente else Z_TRAS) - za                    # o assento encosta na face da chapa
-        R[k] = dict(imp=novo, mont=novo.translate((t[0], t[1], tz)), meio=(mx + t[0], my + t[1]), cantos=[(bx + t[0], by + t[1]), (cx + t[0], cy + t[1])],
+        imp = novo if frente else novo.rotate([180, 0, 0])            # impressão: lábio na mesa (Z = 0) e curva externa + rebaixos para cima
+        bi = tm_de(imp).bounds; imp = imp.translate((-(bi[0, 0] + bi[1, 0]) / 2, -(bi[0, 1] + bi[1, 1]) / 2, -bi[0, 2]))
+        R[k] = dict(imp=imp, mont=novo.translate((t[0], t[1], tz)), meio=(mx + t[0], my + t[1]), cantos=[(bx + t[0], by + t[1]), (cx + t[0], cy + t[1])],
                     labio_autor=float(labio0), lado=lado, frente=frente, res=float(res), vol=novo.volume(), vol_autor=m.volume(), t=(t[0], t[1], tz))
     return R
 
@@ -366,7 +369,12 @@ def conferir(pecas, punhos, F, log):
             pts = p['cantos'] + [p['meio']]; des = max(min(np.hypot(x - a, y - b) for a, b in alvo) for x, y in pts)
             ok(len(alvo) == 3 and des < 0.06, f'{lado} {nome}: os 3 furos Ø6 do punho caem nos 3 Ø6 da chapa (maior desvio {mm(des)})')
         ok(tr['vol_autor'] - tr['vol'] > 1000 and fr['vol_autor'] - fr['vol'] > 1000, f'{lado}: saíram {(tr["vol_autor"] - tr["vol"]) / 1000:.2f} cm³ (trás) e {(fr["vol_autor"] - fr["vol"]) / 1000:.2f} cm³ (frente) de lábio; 1 corpo cada')
-    log('4. PARAFUSOS DOS PUNHOS (M5 do autor, deslocados com os punhos)')
+        for p, nome in ((tr, 'trás'), (fr, 'frente')):
+            ti = tm_de(p['imp']); zmin = ti.bounds[0, 2]
+            m_mesa = (ti.face_normals[:, 2] < -0.99) & (np.abs(ti.triangles_center[:, 2] - LABIO) < 0.05)
+            a_assento = float(ti.area_faces[m_mesa].sum())
+            ok(abs(zmin) < 1e-4 and a_assento > 3500, f'{lado} {nome} (imprimir/): apoiado em Z = {mm(zmin)}, lábio na mesa, assento plano em Z = {mm(LABIO)} ({a_assento:.0f} mm² p/ baixo) e curva externa p/ cima')
+    log('4. PARAFUSOS DOS PUNHOS (M5 do autor, deslocados com os punhos; nos 2 furos de baixo prefira M5 × 20 + porca M5 comum de 4 mm)')
     for i, lado in PARAF_PUNHO.items():
         t = malha(i); b = t.bounds; c = b.mean(axis=0)[:2]; L = float(meta[i]['name'].split('x')[1].split('mm')[0])
         fr, tr = punhos[f'punho_{lado}_frente'], punhos[f'punho_{lado}_tras']

@@ -31,7 +31,8 @@ IMP = os.path.join(AQUI, 'imprimir')
 # ───────────────────────── decisões (mude aqui) ─────────────────────────
 IMA_D, IMA_H = 12.0, 3.0        # ímã real: neodímio Ø12 × 3 N35, de kit (o do autor é 7/16" × 3/16" = Ø11,11 × 4,76 e ficava 2 mm para fora)
 IMA_FOLGA = 0.20                # folga no diâmetro do bolso (a mesma do autor: 11,303 − 11,087)
-IMA_PISO = 0.75                 # plástico que sobra no fundo do bolso (o autor deixa 1,00): aproxima os ímãs e embute o de 3 mm
+IMA_PISO = 0.75                 # plástico que sobra no fundo do bolso da alavanca (o autor deixa 1,00)
+IMA_PISO_SUP = 0.60             # fundo do bolso da base superior (3 camadas de 0,20): bolso de 3,40 mm deixa 0,40 mm de margem p/ ponte sem suporte
 IMA_BOCA = (0.4, 0.5)           # alargamento da boca do bolso: + no diâmetro × fundo (engole o chanfro do autor)
 ANG_BATENTE = 15.5              # graus: onde a alavanca para
 BAT_Y = (-8.5, 8.5)             # faixa em Y do ressalto do batente (só sob a alavanca; 0,5 mm longe do Base Top)
@@ -238,15 +239,15 @@ class Mec:
     def gira(self, s, ang): return s.rotate(self.EIXO, ang) if ang else s
 
     # ---- peças impressas alteradas ----
-    def _bolso(self, s, sentido, nome):
+    def _bolso(self, s, sentido, nome, esp_piso=IMA_PISO):
         """Bolso do ímã: mais largo (Ø12,2), com o fundo mais fino, para o ímã de 3 mm ficar abaixo da face."""
         d, a, pm, L = cilindros(s, 11.303)[0]; u = sentido * a
         piso_a, boca_a = pm - u * L / 2, pm + u * L / 2                 # bolso do autor
         face = boca_a + u * 0.5                                         # face da peça (fim do chanfro de 0,5 do autor)
-        piso = piso_a - u * (1.0 - IMA_PISO)
+        piso = piso_a - u * (1.0 - esp_piso)
         novo = s - cil(IMA_D + IMA_FOLGA, piso, face + u * 3) - cil(IMA_D + IMA_FOLGA + IMA_BOCA[0], face - u * IMA_BOCA[1], face + u * 3)
         ima = cil(IMA_D, piso, piso + u * IMA_H)
-        self.info['bolso_' + nome] = dict(eixo=a, piso=piso, prof=float((face - piso) @ u), d_autor=d, prof_autor=L)
+        self.info['bolso_' + nome] = dict(eixo=a, piso=piso, esp_piso=esp_piso, prof=float((face - piso) @ u), d_autor=d, prof_autor=L)
         return um_solido(novo, nome), um_solido(ima, 'ima')
 
     def pe(self):
@@ -317,8 +318,8 @@ class Mec:
 
     def _impressas(self):
         P = self.pecas
-        P['base_superior'], P['ima_fixo'] = self._bolso(self.AUT['BaseTop'], +1, 'base_superior')
-        P['alavanca'], P['ima_movel'] = self._bolso(self.AUT['Lever'], -1, 'alavanca')
+        P['base_superior'], P['ima_fixo'] = self._bolso(self.AUT['BaseTop'], +1, 'base_superior', IMA_PISO_SUP)
+        P['alavanca'], P['ima_movel'] = self._bolso(self.AUT['Lever'], -1, 'alavanca', IMA_PISO)
         self.alav_sem_dente = P['alavanca']; P['alavanca'] = um_solido(P['alavanca'] + self.dente(), 'alavanca')
         self.ang_bat_autor = self.ang_batente(self.AUT['BaseBottom'], self.AUT['Lever'])
         # altura do ressalto: primeira estimativa = folga da alavanca a ANG_BATENTE sobre o topo da parede; depois secante
@@ -564,10 +565,10 @@ def confere(M, V, out):
         q = M.info['bolso_' + k]; im = P['ima_fixo' if k == 'base_superior' else 'ima_movel']
         out.ok(len(cilindros(P[k], IMA_D + IMA_FOLGA)) >= 1 and q['prof'] - IMA_H >= 0.2 and vol_comum(P[k], im) < 0.01,
                f'Ímã na {k.replace("_", " ")}: bolso Ø{mm(IMA_D + IMA_FOLGA)} × {mm(q["prof"])} para ímã Ø{mm(IMA_D)} × {mm(IMA_H)} → folga {mm(IMA_FOLGA)} no diâmetro; '
-               f'o ímã fica {mm(q["prof"] - IMA_H)} ABAIXO da face (o do autor ficava {mm(4.7625 - q["prof_autor"] - 0.5)} para fora); fundo de {mm(IMA_PISO)}')
+               f'o ímã fica {mm(q["prof"] - IMA_H)} ABAIXO da face (o do autor ficava {mm(4.7625 - q["prof_autor"] - 0.5)} para fora); fundo de {mm(q["esp_piso"])}')
     a1, a2 = M.info['bolso_base_superior'], M.info['bolso_alavanca']
     dim = dist(P['ima_fixo'], P['ima_movel'])[0]
-    out.ok(1.4 <= dim <= 1.8, f'distância entre os dois ímãs em repouso: {mm(dim)} (dois fundos de {mm(IMA_PISO)} + folga; não se tocam). Força calculada ≈ 1,07 kgf com N35 (autor: ≈ 1,25 kgf; Ø10 × 5 nos bolsos do autor: ≈ 1,07 kgf)')
+    out.ok(1.4 <= dim <= 1.8, f'distância entre os dois ímãs em repouso: {mm(dim)} (fundos de {mm(a1["esp_piso"])} + {mm(a2["esp_piso"])} + folga; não se tocam). Força calculada ≈ 1,14 kgf com N35 (autor: ≈ 1,25 kgf)')
     out.ok(0.15 <= M.af_trava - 5.5 <= 0.6, f'Porca M3 da trava: alojamento sextavado de {mm(M.af_trava)} entre faces × {mm(M.yt_porca - M.yt_dentro)} de fundo para porca 5,50 × 2,40 → {mm(M.af_trava - 5.5)} de folga, não gira, fica {mm(M.yt_porca - M.yt_dentro - 2.4)} abaixo da face')
     engate = M.yt_porca - (M.y_reb - L_TRAVA)
     out.ok(engate >= 1.5 and (M.y_reb - L_TRAVA) - (M.y_fora - M.y_dentro - (M.y_fora - M.y_dentro)) > M.y_alav,
