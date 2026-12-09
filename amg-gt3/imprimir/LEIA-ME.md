@@ -19,8 +19,8 @@ preenchimento; a alavanca e a base superior podem ir a 100 %, são pequenas.
 ## O que mudou em relação aos arquivos do autor
 
 - **Microswitch Omron SS-5GL (ou SS-01GL)** no lugar do D2HW. Fica por fora da parede da base inferior, preso por
-  2 × M2 × 10. As duas porcas M2 ficam embutidas na parede, entre o micro e a parede, em alojamentos que não as deixam
-  girar. Os furos dos pinos do D2HW foram fechados.
+  2 × M2 × 10. As duas porcas M2 ficam **por dentro da carcaça**, embutidas na face interna da parede, em alojamentos que
+  não as deixam girar: o parafuso atravessa o micro e a parede e aperta um contra o outro. Os furos dos pinos do D2HW foram fechados.
 - **Regulagem do clique:** o furo do lado do eixo da alavanquinha é redondo; o outro é um rasgo de ±0,7 mm. O micro
   bascula no primeiro e a ponta da alavanquinha sobe ou desce ±1,07 mm, mais que a tolerância do micro (±0,8).
 - **Dente na alavanca:** ressalto de 1,5 mm embaixo da alavanca, só sobre a ponta da alavanquinha do micro. Sem ele a
@@ -29,10 +29,15 @@ preenchimento; a alavanca e a base superior podem ir a 100 %, são pequenas.
 - **Ímãs embutidos:** bolsos de Ø12,2 para ímã Ø12 × 3, com fundo de 0,75 mm. O ímã fica 0,25 mm (base superior) e
   0,8 mm (alavanca) abaixo da face; no projeto do autor ficava 1,2 a 1,8 mm para fora.
 - **Calço:** rebaixo de 3 mm sob os terminais de solda do microswitch.
+- **Parafusos do calço na vertical:** os 2 M4 ficam um acima do outro, a 16 mm (no autor: lado a lado a 8 mm, cabeças
+  coladas). Mudam os furos da base inferior, do calço e da chapa; cada porca tem o próprio alojamento sextavado.
 
 ## Montagem do microswitch
 
-1. Coloque as duas porcas M2 nos alojamentos da face de fora da parede (um sextavado e um canal).
+1. Com a base inferior ainda aberta (sem base superior nem alavanca), coloque com uma pinça as duas porcas M2 nos
+   alojamentos sextavados da face de **dentro** da parede (o do furo de regulagem é um sextavado alongado). O sextavado
+   continua 2,6 mm para dentro da cavidade, abrindo o canto arredondado e o piso: desça a porca nesse rasgo e empurre
+   para o fundo. Se ela cair, segure com a ponta de uma chave até o parafuso pegar.
 2. Solde os fios antes de montar: terminal **C** (comum, o do lado do eixo da alavanquinha) e terminal **NO** (o do meio).
    O terceiro terminal (NC) fica sem uso.
 3. Encoste o micro na parede, alavanquinha para cima, ponta para o lado do dente da alavanca, e passe os 2 M2 × 10.
@@ -55,10 +60,10 @@ preenchimento; a alavanca e a base superior podem ir a 100 %, são pequenas.
 | Microswitch **Omron SS-5GL** ou **SS-01GL** (alavanca reta, terminais de solda) | 2 | por fora da parede da base inferior |
 | Ímã de neodímio **Ø12 × 3 mm**, N35, sem furo | 4 | 1 na alavanca e 1 na base superior, por lado |
 | Parafuso **M2 × 10** Allen cabeça cilíndrica (DIN 912) | 4 | microswitch |
-| Porca **M2** comum (DIN 934) | 4 | embutidas na parede da base inferior |
+| Porca **M2** comum (DIN 934) | 4 | por dentro da base inferior, embutidas na face interna da parede |
 | Parafuso **M4 × 40** Allen cabeça cilíndrica (DIN 912), de preferência meia rosca | 2 | eixo |
 | Parafuso **M4 × 40** Allen cabeça chata (DIN 7991) | 4 | chapa → calço → base inferior |
-| Porca travante **M4** (DIN 985) | 6 | 2 dos eixos + 4 presas no fundo da base inferior |
+| Porca travante **M4** (DIN 985) | 6 | 2 dos eixos + 4 presas no fundo da base inferior (2 por lado, na vertical) |
 | Parafuso **M3 × 5** Allen cabeça cilíndrica (DIN 912) | 4 | trava da base superior (não usar M3 × 6: encosta na alavanca) |
 | Porca **M3** comum (DIN 934) | 4 | alojamento sextavado da base superior |
 | Parafuso **M3 × 12** Allen cabeça chata (DIN 7991) | 4 | pá → alavanca |
@@ -66,5 +71,5 @@ preenchimento; a alavanca e a base superior podem ir a 100 %, são pequenas.
 
 Nenhuma arruela, nenhum rolamento. Os kits de ímã e de microswitch vêm com 5 a 10 peças: sobram reservas.
 
-A conferência completa, com todos os números, está em `../modelos/borboleta/conferencia.txt`; os cortes do mecanismo em
-repouso e no batente, em `../modelos/borboleta/corte.png`.
+A conferência completa, com todos os números, está em `../modelos/borboleta/conferencia.txt`; os cortes que mostram
+os M4 do calço na vertical e as porcas M2 por dentro, em `../modelos/borboleta/corte.png` (refeito por `corte.py`).

@@ -213,7 +213,7 @@
  "pecas": [
   {
    "arq": "base_inferior.stl",
-   "nome": "Base inferior (impressa) — batente e fixação do SS-5GL",
+   "nome": "Base inferior (impressa) — batente, M4 na vertical e fixação do SS-5GL",
    "grupo": "Borboletas (mecanismo)",
    "mat": "impresso",
    "move": "fixo",
@@ -381,7 +381,7 @@
   },
   {
    "arq": "micro_m2x10_a.stl",
-   "nome": "Micro: M2 × 10 Allen cabeça cilíndrica (furo de báscula)",
+   "nome": "Micro: M2 × 10 Allen cabeça cilíndrica, por fora (furo de báscula)",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
    "move": "fixo",
@@ -395,7 +395,7 @@
   },
   {
    "arq": "micro_m2x10_b.stl",
-   "nome": "Micro: M2 × 10 Allen cabeça cilíndrica (furo de regulagem)",
+   "nome": "Micro: M2 × 10 Allen cabeça cilíndrica, por fora (furo de regulagem)",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
    "move": "fixo",
@@ -409,29 +409,29 @@
   },
   {
    "arq": "micro_porca_a.stl",
-   "nome": "Micro: porca M2 embutida na parede",
+   "nome": "Micro: porca M2 por dentro da carcaça, embutida na face interna da parede",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
    "move": "fixo",
    "lado": "ambos",
    "expl": [
-    16,
+    -6,
     0,
-    0
+    30
    ],
    "gexpl": "mec"
   },
   {
    "arq": "micro_porca_b.stl",
-   "nome": "Micro: porca M2 embutida na parede (corre no canal)",
+   "nome": "Micro: porca M2 por dentro da carcaça (corre no canal ao regular)",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
    "move": "fixo",
    "lado": "ambos",
    "expl": [
-    16,
+    -6,
     0,
-    0
+    30
    ],
    "gexpl": "mec"
   },

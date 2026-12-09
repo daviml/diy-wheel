@@ -5,7 +5,8 @@ Rode:  ~/.venvs/cad/bin/python amg-gt3/borboleta.py
 
 Parte dos STEP do autor (originais/Turn 3d Shifter Assembly (STEP).step e os dois Shifter Spacer) e:
 - refaz o bolso dos ímãs para o ímã real (neodímio Ø12 × 3 de kit), embutido: não fica para fora da peça;
-- prende o microswitch real (Omron SS-5GL / SS-01GL, comum no AliExpress) com 2 × M2 e porcas embutidas na parede,
+- põe os 2 M4 do calço na vertical, a 16 mm um do outro (o autor: lado a lado, cabeças coladas);
+- prende o microswitch real (Omron SS-5GL / SS-01GL, comum no AliExpress) com 2 × M2 por fora e porcas por dentro da carcaça,
   com um dos furos em rasgo para regular o ponto do clique;
 - cria o batente da alavanca e o dente que toca só a ponta da alavanquinha do micro;
 - rebaixa o calço sob os terminais de solda do microswitch;
@@ -37,7 +38,11 @@ BAT_Y = (-8.5, 8.5)             # faixa em Y do ressalto do batente (só sob a a
 MICRO_Z = 6.0                   # altura (mec) do centro dos furos de fixação do micro
 MICRO_YA = 7.0                  # Y da ponta A da alavanquinha (o corpo vai para −Y); fica sob o dente da alavanca
 RASGO = 0.7                     # ± curso do furo de regulagem (o micro bascula no outro furo): ±1,07 mm na ponta A
-BOLSO_PORCA = (4.2, 1.8)        # alojamento da porca M2 na parede: entre faces × fundo
+BOLSO_PORCA = (4.2, 2.2)        # alojamento da porca M2 na face de DENTRO da parede (por dentro da carcaça): entre faces × fundo
+ENTRADA_PORCA = 2.6             # o sextavado do alojamento continua isto para dentro da cavidade (abre o canto arredondado e o piso): a porca M2 entra reta
+CALCO_DY = 8.0                  # os 2 M4 do calço ficam na VERTICAL (ao longo do eixo de giro), em Y = ±8: 16 mm entre centros (o autor: lado a lado, a 8 mm, cabeças coladas)
+FURO_M4 = 4.5                   # furo passante dos M4 do calço (chapa, calço e fundo da base)
+BOLSO_M4 = 7.2                  # alojamento sextavado das porcas travantes M4 no piso da base: entre faces
 FURO_M2 = 2.4                   # furo passante do M2 na parede
 DENTE_Z = 14.14                 # face de baixo do dente da alavanca, com a alavanca no batente (clique 0,66 mm antes)
 DENTE_X = (13.2, 17.9)          # o dente cobre a largura da lâmina (3,6) com 0,5 de sobra de cada lado
@@ -65,7 +70,7 @@ DIN912 = {'M2': dict(d=2.0, dk=3.8, k=2.0, s=1.5), 'M3': dict(d=3.0, dk=5.5, k=3
 DIN7991 = {'M3': dict(d=3.0, dk=6.0, k=1.7, s=2.0), 'M4': dict(d=4.0, dk=8.0, k=2.3, s=2.5)}     # Allen cabeça chata 90°
 DIN934 = {'M2': dict(d=2.0, s=4.0, m=1.6), 'M3': dict(d=3.0, s=5.5, m=2.4), 'M4': dict(d=4.0, s=7.0, m=3.2)}                      # porca comum
 DIN985 = {'M3': dict(d=3.0, s=5.5, m=4.0), 'M4': dict(d=4.0, s=7.0, m=5.0)}                      # porca travante (nylon)
-L_MICRO = 10                    # M2 × 10 do micro: corpo 6,4 + porca embutida
+L_MICRO = 10                    # M2 × 10 do micro: corpo 6,4 + parede até a porca embutida por dentro
 L_EIXO, L_TRAVA, L_CALCO, L_PA = 40, 5, 40, 12       # comprimentos escolhidos (o autor usa M4 × 35 no calço)
 PA_FACE = 5.28                  # face de trás da pá ao longo do eixo do furo, a partir do meio do furo da alavanca (medido na malha)
 
@@ -220,6 +225,7 @@ class Mec:
         self.zp_aut = float(fp[0][2][2]); self.yp_aut = (float(fp[0][2][1]), float(fp[1][2][1]))   # furos dos pinos do D2HW do autor (serão fechados)
         self.zp = MICRO_Z; self.yp = (MICRO_YA - MIC['alav_a'], MICRO_YA - MIC['alav_a'] + MIC['furo_passo'])       # furos do SS-5GL: eixo de báscula e rasgo
         self.z_porca = planos(bb, (0, 0, 1), 50)[0][0]                # apoio das porcas do calço
+        self.z_piso = max((q for q in planos(bb, (0, 0, 1), 50) if q[0] < 10), key=lambda q: q[1])[0]   # piso da cavidade
         ys = planos(bb, (0, 1, 0), 5)
         self.y_fora = ys[-1][0]; self.y_reb = ys[-2][0]; self.y_dentro = -ys[0][0]
         yt = planos(bt, (0, 1, 0), 5)
@@ -244,18 +250,27 @@ class Mec:
         return um_solido(novo, nome), um_solido(ima, 'ima')
 
     def base_inf(self, h):
-        """Base do autor + ressalto do batente (h) + fixação do SS-5GL (fecha os furos do D2HW; furo, rasgo e alojamentos das porcas M2)."""
+        """Base do autor + ressalto do batente (h) + M4 do calço na vertical + fixação do SS-5GL (fecha os furos do D2HW; furo, rasgo e
+        alojamentos das porcas M2 na face de dentro da parede)."""
         b = self.AUT['BaseBottom']; xw, xw0, zh = self.xw, self.xw0, self.zp
         if h > 0: b = b + caixa(xw0 + 0.1, xw - 0.1, BAT_Y[0], BAT_Y[1], self.zt - 0.5, self.zt + h)
         for y in self.yp_aut: b = b + cil(3.8, (xw0, y, self.zp_aut), (xw, y, self.zp_aut))    # Ø3,8 cobre também o escareado de Ø3,6
+        # calço: fecha os 2 furos lado a lado e o alojamento duplo do autor; 2 furos novos na vertical, cada um com seu sextavado (cantos em ±X)
+        zf = self.z_piso
+        b = b + caixa(-8.0, 8.0, -4.4, 4.4, 0, zf)
+        for y in (-CALCO_DY, CALCO_DY):
+            b = b - cil(FURO_M4, (0, y, -1), (0, y, zf + 1)) - Pos(0, y, self.z_porca) * prisma_hex(BOLSO_M4, zf - self.z_porca + 1)
         af, pf = BOLSO_PORCA; r = af / math.sqrt(3); yb, yr = self.yp
-        # furo de báscula: passante + alojamento sextavado (canto para cima, faces laterais verticais)
-        b = b - cil(FURO_M2, (xw0 - 1, yb, zh), (xw + 1, yb, zh))
-        b = b - Plane(origin=(xw + 0.01, yb, zh), x_dir=(0, 0, 1), z_dir=(-1, 0, 0)) * prisma_hex(af, pf + 0.01)
-        # furo de regulagem: rasgo vertical ± RASGO + canal onde a porca corre sem girar
+        # Alojamentos das porcas M2: sextavados (canto para cima), na face de DENTRO da parede. O sextavado segue para dentro da cavidade
+        # por ENTRADA_PORCA: abre o canto arredondado da cavidade (que cobria parte do alojamento) e o piso, e a porca entra reta.
+        hexa = lambda y, z: Plane(origin=(xw0 - ENTRADA_PORCA, y, z), x_dir=(0, 0, 1), z_dir=(1, 0, 0)) * prisma_hex(af, ENTRADA_PORCA + pf)
+        # furo de báscula: passante + sextavado
+        b = b - cil(FURO_M2, (xw0 - 1, yb, zh), (xw + 1, yb, zh)) - hexa(yb, zh)
+        # furo de regulagem: rasgo vertical ± RASGO + sextavado alongado (um sextavado em cada ponta do curso), onde a porca corre sem girar
         b = b - (cil(FURO_M2, (xw0 - 1, yr, zh - RASGO), (xw + 1, yr, zh - RASGO)) + cil(FURO_M2, (xw0 - 1, yr, zh + RASGO), (xw + 1, yr, zh + RASGO))
                  + caixa(xw0 - 1, xw + 1, yr - FURO_M2 / 2, yr + FURO_M2 / 2, zh - RASGO, zh + RASGO))
-        b = b - caixa(xw - pf, xw + 0.01, yr - af / 2, yr + af / 2, zh - RASGO - r - 0.05, zh + RASGO + r + 0.05)
+        b = b - (hexa(yr, zh - RASGO) + hexa(yr, zh + RASGO) + caixa(xw0 - ENTRADA_PORCA, xw0 + pf, yr - af / 2, yr + af / 2, zh - RASGO, zh + RASGO))
+        self.z_entrada = (zh - r, zh - RASGO - r)
         return um_solido(b, 'base_inferior')
 
     def dente(self):
@@ -381,13 +396,12 @@ class Mec:
         X = np.array([1., 0, 0]); xh = self.xw + MIC['esp']
         for y, lado in zip(self.yp, ('a', 'b')):
             P['micro_m2x10_' + lado] = poe(allen_cilindrica('M2', L_MICRO), (xh, y, self.zp), X)
-            P['micro_porca_' + lado] = poe(porca('M2'), (self.xw - BOLSO_PORCA[1], y, self.zp), X, x=(0, 0, 1))
+            P['micro_porca_' + lado] = poe(porca('M2'), (self.xw0 + BOLSO_PORCA[1], y, self.zp), -X, x=(0, 0, 1))   # por dentro da carcaça, apoiada no fundo do alojamento
         zc = -(CALCO_H + CHAPA_E)
-        for x, lado in ((-4.0, 'a'), (4.0, 'b')):
-            P['calco_m4_' + lado] = poe(allen_chata('M4', L_CALCO), (x, 0, zc), -Z)
-            af, canto = sextavado(self.AUT['BaseBottom'], (0, 0, 1), self.z_porca, (x, 0, self.z_porca))
-            self.af_calco = af
-            P['calco_porca_' + lado] = poe(porca_travante('M4'), (x, 0, self.z_porca), Z, x=canto)
+        self.af_calco = BOLSO_M4
+        for y, lado in ((-CALCO_DY, 'a'), (CALCO_DY, 'b')):
+            P['calco_m4_' + lado] = poe(allen_chata('M4', L_CALCO), (0, y, zc), -Z)
+            P['calco_porca_' + lado] = poe(porca_travante('M4'), (0, y, self.z_porca), Z, x=(1, 0, 0))
         furos = sorted(cilindros(self.AUT['Lever'], 3.5), key=lambda c: c[2][1])
         self.furos_pa = furos
         # face de trás da pá (onde a cabeça fica rente): medida na malha da pá do autor, que apoia num ressalto da alavanca
@@ -454,7 +468,7 @@ class Volante:
         t = malha(133 if lado == 'dir' else 132); t.apply_transform(self.autor[lado]['malha2mec']); return t
 
     def calco_mec(self, lado):
-        """Calço do autor levado ao mec (topo em z = 0, face da chapa em z = −25,4), com o rebaixo do micro."""
+        """Calço do autor levado ao mec (topo em z = 0, face da chapa em z = −25,4), com os furos M4 na vertical e o rebaixo do micro."""
         M = self.M
         s = import_step(os.path.join(ORIG, ('Right' if lado == 'dir' else 'Left') + ' Shifter Spacer.step')).solids()[0]
         bm = malha(135 if lado == 'dir' else 134).bounds; b = s.bounding_box()
@@ -466,7 +480,10 @@ class Volante:
         assert abs(fx[0] + 4) < 0.03 and abs(fx[-1] - 4) < 0.03 and max(abs(y) for y in fy) < 0.06, (lado, fx, fy)
         b = s.bounding_box(); assert abs(b.max.Z) < 1e-6 and abs(b.min.Z + CALCO_H) < 1e-3
         reb = caixa(M.xw - 0.3, b.max.X + 1, M.mic_y[0] - 1.0, M.mic_y[1] + 1.0, -REBAIXO_CALCO, 1)
-        return um_solido(s, 'calco_autor'), um_solido(s - reb, 'calco_' + lado)
+        autor = s
+        for x in (-4.0, 4.0): s = s + cil(FURO_M4 + 0.3, (x, 0, -CALCO_H), (x, 0, 0))          # fecha os furos lado a lado do autor
+        for y in (-CALCO_DY, CALCO_DY): s = s - cil(FURO_M4, (0, y, -CALCO_H - 1), (0, y, 1))
+        return um_solido(autor, 'calco_autor'), um_solido(s - reb, 'calco_' + lado)
 
 # ───────────────────────── conferência ─────────────────────────
 class Conf:
@@ -495,10 +512,19 @@ def confere(M, V, out):
     out.ok(MIC['furo_d'] - 0.05 - 2.0 >= 0.25, f'M2 nos furos do micro: furo Ø{mm(MIC["furo_d"])} (+0,075/−0,05) × parafuso Ø2,00 → folga {mm(MIC["furo_d"] - 2)} no diâmetro')
     af, pf = BOLSO_PORCA; par = M.xw - M.xw0
     out.ok(0.1 <= af - DIN934['M2']['s'] <= 0.4 and pf >= DIN934['M2']['m'] and par - pf >= 1.5,
-           f'Porcas M2 do micro: alojamento de {mm(af)} entre faces × {mm(pf)} de fundo na face de fora da parede, para porca 4,00 × 1,60 → {mm(af - 4)} de folga, não gira; '
-           f'fica presa entre o micro e a parede (sobram {mm(par - pf)} de parede atrás)')
-    ponta = MIC['esp'] - L_MICRO                                    # x da ponta em relação à face da parede
-    out.ok(-ponta >= pf and -ponta <= par + 0.5, f'M2 × {L_MICRO} do micro: corpo {mm(MIC["esp"])} + porca; atravessa a porca de 1,60 e sobra {mm(-ponta - pf)} dentro do furo da parede (não sai por dentro: parede de {mm(par)})')
+           f'Porcas M2 do micro: alojamento de {mm(af)} entre faces × {mm(pf)} de fundo na face de DENTRO da parede (por dentro da carcaça), para porca 4,00 × 1,60 → {mm(af - 4)} de folga, não gira; '
+           f'o parafuso aperta o micro contra a parede de {mm(par)} (ficam {mm(par - pf)} de plástico entre o micro e a porca)')
+    ponta = M.xw + MIC['esp'] - L_MICRO; passa = (M.xw0 + pf - DIN934['M2']['m']) - ponta
+    out.ok(passa >= 0.3 and ponta >= M.xw0, f'M2 × {L_MICRO} do micro: corpo {mm(MIC["esp"])} + {mm(par - pf)} de parede + porca de 1,60 = {mm(MIC["esp"] + par - pf + 1.6)}; pega a porca inteira e passa {mm(passa)} dela; '
+                                            f'a ponta fica {mm(ponta - M.xw0)} antes da face de dentro (não aparece na cavidade)')
+    zf = M.z_piso
+    out.ok(all(z < zf for z in M.z_entrada) and min(M.z_entrada) >= 2.5,
+           f'entrada das porcas M2: o sextavado de {mm(af)} continua {mm(ENTRADA_PORCA)} para dentro da cavidade, atravessando o canto arredondado e o piso ({mm(zf)}), até Z {mm(M.z_entrada[0])} e {mm(M.z_entrada[1])} '
+           f'(sobram {mm(min(M.z_entrada))} de fundo); a porca entra reta e nada fica na frente do alojamento. No furo de regulagem o sextavado é alongado ±{mm(RASGO)}')
+    for y, nome in zip(M.yp, ('báscula', 'regulagem')):
+        g = Plane(origin=(M.xw0 - ENTRADA_PORCA + 0.01, y, M.zp), x_dir=(0, 0, 1), z_dir=(1, 0, 0)) * prisma_hex(DIN934['M2']['s'], ENTRADA_PORCA + pf - 0.02)
+        vc = vol_comum(g, P['base_inferior'])
+        out.ok(vc < 1e-3, f'caminho da porca M2 ({nome}) livre, da entrada ({mm(ENTRADA_PORCA)} antes da parede) até o fundo do alojamento: volume comum com a base {vc:.3f} mm³')
     out(f'       regulagem: o micro bascula no furo de Y {mm(M.yp[0])}; o furo de Y {mm(M.yp[1])} é um rasgo de ±{mm(RASGO)} → ponta A sobe ou desce ±{mm(RASGO * MIC["alav_a"] / MIC["furo_passo"])} (a tolerância do clique é ±{mm(MIC["op_tol"])})')
     out.ok(RASGO * MIC['alav_a'] / MIC['furo_passo'] >= MIC['op_tol'] + 0.15, 'o rasgo cobre toda a tolerância do ponto de clique do micro')
     for k in ('base_superior', 'alavanca'):
@@ -520,6 +546,12 @@ def confere(M, V, out):
     p35 = -(CALCO_H + CHAPA_E) + 35 - M.z_porca
     out(f'       com o M4 × 35 do autor entrariam só {mm(p35)} na porca de 5,00: não chega ao anel de nylon (começa a ≈ 3,1).')
     out.ok(0.1 <= M.af_calco - 7.0 <= 0.5, f'Porcas M4 do calço: alojamento sextavado de {mm(M.af_calco)} entre faces para porca de 7,00 → {mm(M.af_calco - 7)} de folga; a porca fica presa, aperta-se pela frente da chapa')
+    dk = DIN7991['M4']['dk']; bc = V.calcos['dir'][1].bounding_box(); borda = min(bc.max.Y, -bc.min.Y) - CALCO_DY - FURO_M4 / 2; dn = dist(P['calco_porca_a'], P['calco_porca_b'])[0]
+    out.ok(2 * CALCO_DY - dk >= 4 and borda >= 2.0 and dn >= 3 and len(cilindros(V.calcos['dir'][1], FURO_M4)) == 2 and len(cilindros(V.calcos['esq'][1], FURO_M4)) == 2,
+           f'M4 do calço na VERTICAL (ao longo do eixo de giro): {mm(2 * CALCO_DY)} entre centros (o autor: 8,00 lado a lado, cabeças de Ø8 coladas); sobram {mm(2 * CALCO_DY - dk)} entre as cabeças, '
+           f'{mm(dn)} entre as porcas e {mm(borda)} de parede do furo até a borda do calço; os furos antigos foram fechados na base, no calço e na chapa')
+    dmn = min(dist(P[a], P[b])[0] for a in ('micro_porca_a', 'micro_porca_b') for b in ('calco_porca_a', 'calco_porca_b'))
+    out.ok(dmn >= 2.0, f'porcas M2 do micro × porcas M4 do calço, todas dentro da cavidade: menor distância {mm(dmn)} (com os M4 lado a lado a porca M4 ficava a ≈ 1 mm da parede do micro)')
     q = M.furos_pa[0]; emp = q[3] / 2 + M.t_pa
     out.ok(L_PA - emp >= DIN985['M3']['m'], f'M3 × {L_PA} cabeça chata da pá: pá 3,00 + alavanca {mm(emp - 3)} (com o ressalto de apoio) = {mm(emp)}; sobra {mm(L_PA - emp)} para a porca travante de 4,00')
     eixo_emp = 2 * M.y_fora; out.ok(L_EIXO - eixo_emp >= DIN985['M4']['m'], f'M4 × {L_EIXO} do eixo: base com {mm(eixo_emp)} de largura; sobra {mm(L_EIXO - eixo_emp)} para a porca travante de 5,00')
@@ -589,7 +621,7 @@ def confere(M, V, out):
     # peças fixas entre si
     out('   peças fixas entre si:')
     fx = fixas + ['calco']; S = {f: (V.calcos['dir'][1] if f == 'calco' else P[f]) for f in fx}
-    proj = {('base_inferior', 'micro_corpo'): 'micro encostado na parede', ('micro_corpo', 'micro_m2x10_a'): 'cabeça apoiada', ('micro_corpo', 'micro_m2x10_b'): 'cabeça apoiada', ('micro_corpo', 'micro_porca_a'): 'porca entre o micro e a parede', ('micro_corpo', 'micro_porca_b'): 'porca entre o micro e a parede', ('base_inferior', 'eixo_m4x40'): 'cabeça apoiada', ('base_inferior', 'eixo_porca'): 'porca apoiada',
+    proj = {('base_inferior', 'micro_corpo'): 'micro encostado na parede', ('micro_corpo', 'micro_m2x10_a'): 'cabeça apoiada', ('micro_corpo', 'micro_m2x10_b'): 'cabeça apoiada', ('base_inferior', 'eixo_m4x40'): 'cabeça apoiada', ('base_inferior', 'eixo_porca'): 'porca apoiada',
             ('base_inferior', 'calco'): 'apoio', ('base_superior', 'ima_fixo'): 'ímã no bolso', ('eixo_m4x40', 'eixo_porca'): 'parafuso na porca', ('base_superior', 'trava_porca_a'): 'porca no alojamento', ('base_superior', 'trava_porca_b'): 'porca no alojamento'}
     for i, a in enumerate(fx):
         for b in fx[i + 1:]:
@@ -665,7 +697,7 @@ def cinematica(M, V):
 
 # ───────────────────────── exportação ─────────────────────────
 PECAS = [  # chave, nome no visor, grupo, material, quem move, lado, explosão (mec), grupo de explosão
-    ('base_inferior', 'Base inferior (impressa) — batente e fixação do SS-5GL', 'Borboletas (mecanismo)', 'impresso', 'fixo', 'ambos', (0, 0, 0), 'mec'),
+    ('base_inferior', 'Base inferior (impressa) — batente, M4 na vertical e fixação do SS-5GL', 'Borboletas (mecanismo)', 'impresso', 'fixo', 'ambos', (0, 0, 0), 'mec'),
     ('base_superior', 'Base superior (impressa) — ímã Ø12 × 3 embutido', 'Borboletas (mecanismo)', 'impresso', 'fixo', 'ambos', (0, 0, 45), 'mec'),
     ('alavanca', 'Alavanca (impressa) — ímã Ø12 × 3 embutido e dente do micro', 'Borboletas (mecanismo)', 'impresso', 'alavanca', 'ambos', (60, 0, 45), 'mec'),
     ('calco_dir', 'Calço direito (impresso) — com rebaixo dos terminais do micro', 'Calços das borboletas', 'impresso', 'fixo', 'dir', (0, 0, 0), 'calco'),
@@ -677,10 +709,10 @@ PECAS = [  # chave, nome no visor, grupo, material, quem move, lado, explosão (
     ('micro_corpo', 'Microswitch Omron SS-5GL / SS-01GL — corpo 19,8 × 6,4 × 9,5 e terminais de solda', 'Microswitch', 'micro', 'fixo', 'ambos', (32, 0, 0), 'mec'),
     ('micro_alavanca', 'Microswitch — alavanquinha de inox (t 0,3 × 3,6)', 'Microswitch', 'inox', 'micro_alavanca', 'ambos', (32, 0, 14), 'mec'),
     ('micro_embolo', 'Microswitch — êmbolo', 'Microswitch', 'embolo', 'micro_embolo', 'ambos', (32, 0, 7), 'mec'),
-    ('micro_m2x10_a', 'Micro: M2 × 10 Allen cabeça cilíndrica (furo de báscula)', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (55, 0, 0), 'mec'),
-    ('micro_m2x10_b', 'Micro: M2 × 10 Allen cabeça cilíndrica (furo de regulagem)', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (55, 0, 0), 'mec'),
-    ('micro_porca_a', 'Micro: porca M2 embutida na parede', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (16, 0, 0), 'mec'),
-    ('micro_porca_b', 'Micro: porca M2 embutida na parede (corre no canal)', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (16, 0, 0), 'mec'),
+    ('micro_m2x10_a', 'Micro: M2 × 10 Allen cabeça cilíndrica, por fora (furo de báscula)', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (55, 0, 0), 'mec'),
+    ('micro_m2x10_b', 'Micro: M2 × 10 Allen cabeça cilíndrica, por fora (furo de regulagem)', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (55, 0, 0), 'mec'),
+    ('micro_porca_a', 'Micro: porca M2 por dentro da carcaça, embutida na face interna da parede', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (-6, 0, 30), 'mec'),
+    ('micro_porca_b', 'Micro: porca M2 por dentro da carcaça (corre no canal ao regular)', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (-6, 0, 30), 'mec'),
     ('eixo_m4x40', 'Eixo: M4 × 40 Allen cabeça cilíndrica (DIN 912)', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, 55, 0), 'mec'),
     ('eixo_porca', 'Eixo: porca travante M4 (DIN 985)', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, -40, 0), 'mec'),
     ('trava_m3x5_a', 'Trava da base superior: M3 × 5 Allen cabeça cilíndrica', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, 40, 45), 'mec'),

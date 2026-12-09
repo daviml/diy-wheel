@@ -39,7 +39,8 @@ redesenhadas em volta deles:
 - **Microswitch Omron SS-5GL / SS-01GL** (datasheet da série SS): corpo 19,8 × 6,4 × 9,5, dois furos de Ø2,35 a 9,5 mm,
   alavanquinha de inox com a ponta a 14,5 mm do primeiro furo, clique com a ponta a 8,8 ± 0,8 mm acima dos furos. O
   D2HW-BR213MR do autor não se acha no AliExpress (e o sólido dele no CAD nem era o modelo com alavanquinha).
-- **Fixação:** 2 × M2 × 10 por fora, com porcas M2 embutidas na parede da base inferior. Um furo é redondo e o outro é
+- **Fixação:** 2 × M2 × 10 por fora, com as porcas M2 **por dentro da carcaça**, embutidas na face interna da parede
+  (alojamento de 2,2 mm; o parafuso aperta o micro contra a parede e não aparece na cavidade). Um furo é redondo e o outro é
   um rasgo de ±0,7: o micro bascula e a ponta da alavanquinha sobe ou desce ±1,07 mm, o que cobre a tolerância do clique.
 - **Dente na alavanca** (1,5 mm) que toca só a ponta da alavanquinha. Sem ele, depois do clique a alavanca apertaria a
   lâmina perto do eixo dela.
@@ -50,7 +51,8 @@ redesenhadas em volta deles:
   ≈ 1,25 kgf do 7/16" × 3/16" do autor.
 - **Parafusos, sem arruela nem rolamento:** eixo M4 × 40 cabeça cilíndrica + porca travante; trava da base superior
   2 × M3 × 5 + porca M3 comum (M3 × 6 encostaria na alavanca); calço 2 × **M4 × 40** cabeça chata + porca travante
-  presa no alojamento sextavado da base (o M4 × 35 do autor entra só 3,3 mm na porca e não chega ao nylon); pá
+  presa no alojamento sextavado da base, **na vertical, a 16 mm um do outro** (o autor punha os dois lado a lado a 8 mm,
+  com as cabeças de Ø8 coladas; base, calço e chapa foram refurados e os furos antigos fechados; o M4 × 35 do autor entra só 3,3 mm na porca e não chega ao nylon); pá
   2 × M3 × 12 cabeça chata + porca travante. As "arruelas" que apareciam no visor eram o anel de nylon das porcas.
 - **Calço:** rebaixo de 3 mm sob os terminais de solda do micro. No volante o calço encosta na chapa (o autor deixava
   0,32 mm de vão) e a base assenta reta (no CAD do autor estava 0,78° torta).

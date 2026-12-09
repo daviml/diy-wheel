@@ -7,6 +7,7 @@ Rode:  ~/.venvs/cad/bin/python amg-gt3/gerar.py
 (o mesmo do diy-dd e do enxuto: aba Ø82 × 7, corpo Ø72, 45 mm; frente 6 × M5 em Ø64, base 6 × Ø70).
 - chapa.stl: a chapa do autor refeita a partir de seções da malha (mesmo contorno, mesmos furos, mesmo chanfro da
   frente em degraus de 0,25 mm), sem os 4 furos escareados do cubo antigo e com 6 × Ø5,5 em círculo de 64.
+  Os 2 M4 de cada borboleta saem de lado a lado (8 mm) para a vertical (16 mm entre centros), escareados pela frente.
 - cubo_vectra.stl: cubo encostado atrás da chapa.
 - parafusos_cubo.stl: 6 × M5 × 10 cabeça abaulada (ISO 7380) pela frente da chapa, rosqueados na aba do cubo.
 """
@@ -35,6 +36,8 @@ FURACAO_VOL, FURACAO_BASE = 64.0, 70.0     # cubo do Vectra: lado do volante / l
 ANG = [np.radians(90 + 60 * k) for k in range(6)]          # um furo às 12h (como no Lotse/diy-dd)
 ANG_BASE = [a + np.radians(30) for a in ANG]               # A MEDIR: defasagem dos 6 × 70 da base
 FURO_M5 = 5.5
+# M4 das borboletas: o autor fura 2 lado a lado (8 mm, cabeças coladas); agora 2 na vertical, a ±8 do meio (igual ao CALCO_DY do borboleta.py)
+CALCO_DY, FURO_M4, CAB_M4 = 8.0, 4.5, 8.2      # furo passante e boca do escareado de 90° para cabeça chata Ø8
 
 # ---- cubo do Vectra real: Lowv 01 (fotos e medidas do anúncio, 09/12/2026) ----
 # Ø82 × 54, frente 6 × M5 em Ø64. Núcleo de alumínio (face da frente com recorte em estrela: 6 ressaltos por dentro
@@ -55,6 +58,9 @@ def cil(r, z0, z1, x=0, y=0, n=48): return mf.Manifold.cylinder(z1 - z0, r, r, n
 def gera_chapa():
     orig = malha(0)
     furos_novos = [Point(C[0] + FURACAO_VOL / 2 * np.cos(a), C[1] + FURACAO_VOL / 2 * np.sin(a)).buffer(FURO_M5 / 2, 32) for a in ANG]
+    ant = np.array([malha(k).bounds.mean(axis=0)[:2] for k in (52, 53, 54, 55)])          # M4 × 35 do autor: centros dos furos antigos
+    m4 = [(c[0], c[1] + s * CALCO_DY) for c in (ant[:2].mean(axis=0), ant[2:].mean(axis=0)) for s in (-1, 1)]
+    fechados = 0
     # fatias: corpo reto até 4,1 e o chanfro da frente em degraus de 0,25 mm
     zs = [Z_TRAS, 4.1] + list(np.arange(4.35, Z_FRENTE, 0.25)) + [Z_FRENTE]
     tot = None; removidos = 0
@@ -65,13 +71,17 @@ def gera_chapa():
         for r in q.interiors:
             pr = Polygon(r); c = np.array(pr.centroid.coords[0])
             if abs(np.linalg.norm(c - C) - R_ANTIGO) < 1.0 and pr.area < 120: removidos += 1; continue   # furo do cubo antigo: some
+            if np.linalg.norm(ant - c, axis=1).min() < 1.0 and pr.area < 120: fechados += 1; continue     # furo M4 lado a lado da borboleta: some
             furos.append(r)
         q = Polygon(q.exterior, furos)
         for f in furos_novos: q = q.difference(f)
+        rm4 = max(FURO_M4 / 2, CAB_M4 / 2 - (Z_FRENTE - z1))                      # escareado de 90° em degraus, pela frente
+        for x, y in m4: q = q.difference(Point(x, y).buffer(rm4, 32))
         cs = mf.CrossSection([np.asarray(q.exterior.coords[:-1])] + [np.asarray(i.coords[:-1]) for i in q.interiors], mf.FillRule.EvenOdd)
         s = mf.Manifold.extrude(cs, z1 - z0).translate((0, 0, z0))
         tot = s if tot is None else tot + s
     assert removidos == 4 * (len(zs) - 1), removidos
+    assert fechados == 4 * (len(zs) - 1), fechados
     return tot
 
 def _abertura():
