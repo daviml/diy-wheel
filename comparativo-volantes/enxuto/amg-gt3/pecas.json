@@ -1,0 +1,155 @@
+{
+ "nome": "AMG GT3 (Turn GT)",
+ "pecas": [
+  {
+   "arquivo": "chapa.stl",
+   "rotulo": "Chapa frontal alumínio 4 mm",
+   "material": "aluminio",
+   "origem": "cortar"
+  },
+  {
+   "arquivo": "punho_esq_frente.stl",
+   "rotulo": "Punho esquerdo · frente",
+   "material": "punho",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "punho_esq_tras.stl",
+   "rotulo": "Punho esquerdo · trás",
+   "material": "punho",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "punho_dir_frente.stl",
+   "rotulo": "Punho direito · frente",
+   "material": "punho",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "punho_dir_tras.stl",
+   "rotulo": "Punho direito · trás",
+   "material": "punho",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "borboleta_esq_base_inf.stl",
+   "rotulo": "Borboleta esquerda · Base Bottom (corpo)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "borboleta_esq_base_sup.stl",
+   "rotulo": "Borboleta esquerda · Base Top (braço fixo)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "borboleta_esq_alavanca.stl",
+   "rotulo": "Borboleta esquerda · Lever (alavanca)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "borboleta_esq_ima_fixo.stl",
+   "rotulo": "Borboleta esquerda · ímã fixo",
+   "material": "ima",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "borboleta_esq_ima_movel.stl",
+   "rotulo": "Borboleta esquerda · ímã da alavanca",
+   "material": "ima",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "borboleta_esq_micro.stl",
+   "rotulo": "Borboleta esquerda · microswitch D2HW-BR213MR",
+   "material": "pcb",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "pa_esq.stl",
+   "rotulo": "Pá esquerda (metal 4 mm)",
+   "material": "aco",
+   "origem": "cortar"
+  },
+  {
+   "arquivo": "calco_esq.stl",
+   "rotulo": "Calço da borboleta esquerda",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "borboleta_dir_base_inf.stl",
+   "rotulo": "Borboleta direita · Base Bottom (corpo)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "borboleta_dir_base_sup.stl",
+   "rotulo": "Borboleta direita · Base Top (braço fixo)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "borboleta_dir_alavanca.stl",
+   "rotulo": "Borboleta direita · Lever (alavanca)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "borboleta_dir_ima_fixo.stl",
+   "rotulo": "Borboleta direita · ímã fixo",
+   "material": "ima",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "borboleta_dir_ima_movel.stl",
+   "rotulo": "Borboleta direita · ímã da alavanca",
+   "material": "ima",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "borboleta_dir_micro.stl",
+   "rotulo": "Borboleta direita · microswitch D2HW-BR213MR",
+   "material": "pcb",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "pa_dir.stl",
+   "rotulo": "Pá direita (metal 4 mm)",
+   "material": "aco",
+   "origem": "cortar"
+  },
+  {
+   "arquivo": "calco_dir.stl",
+   "rotulo": "Calço da borboleta direita",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "botoes.stl",
+   "rotulo": "Botões pretos 16 mm tipo R13-507 (10)",
+   "material": "botao",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "cubo_ref.stl",
+   "rotulo": "Cubo curto do Vectra (ref.: aba Ø82 × 7, corpo Ø72, 45 mm; 6 × M5 em Ø64)",
+   "material": "fantasma",
+   "origem": "referencia"
+  },
+  {
+   "arquivo": "pico.stl",
+   "rotulo": "Raspberry Pi Pico + plugue micro-USB",
+   "material": "pcb",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "berco_pico.stl",
+   "rotulo": "Berço da Pico",
+   "material": "impresso",
+   "origem": "imprimir"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Volante enxuto — AMG GT3 × Audi DTM × AMR</title>
+<style>
+ html,body{margin:0;height:100%;background:#2a2e35;color:#e8e8e8;font:14px system-ui,sans-serif;overflow:hidden}
+ #ui{position:absolute;top:12px;left:12px;background:#0009;padding:10px 12px;border-radius:8px;max-width:340px}
+ #ui h1{font-size:15px;margin:0 0 8px} button{background:#2b2f36;color:#eee;border:1px solid #444;border-radius:6px;padding:5px 9px;margin:2px;cursor:pointer}
+ button.on{background:#c0392b;border-color:#e74c3c} label{display:block;margin-top:6px} #status{margin-top:6px;color:#aaa;font-size:12px}
+ .lbl{position:absolute;color:#fff;font-weight:600;background:#0008;padding:3px 8px;border-radius:5px;pointer-events:none;transform:translate(-50%,-100%)}
+ #parts{max-height:45vh;overflow:auto;font-size:12px;margin-top:6px} #parts b{display:block;margin-top:8px}
+ .leg{font-size:12px;margin-top:6px;color:#ccc} .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<div id="ui"><h1>Volante enxuto: chapa + punhos + borboleta + botões</h1>
+ <div id="sel"><button data-v="all" class="on">Os três</button></div>
+ <div><button id="front">Frente</button><button id="back">Trás</button><button id="side">Lado</button><button id="below">Baixo</button><button id="spin">Girar</button></div>
+ <label>Explodir <input id="exp" type="range" min="0" max="100" value="0"></label>
+ <label><input id="cubo" type="checkbox" checked> Mostrar cubo de referência (cubo do Vectra, Ø 82)</label>
+ <label><input id="punhos" type="checkbox" checked> Mostrar punhos</label>
+ <div class="leg"><i style="background:#b8bcc2"></i>cortar (metal)<i style="background:#c0392b"></i>imprimir<i style="background:#3a3a40"></i>punho<i style="background:#151515;border:1px solid #666"></i>botão</div>
+ <div id="status">Carregando…</div><details><summary>Peças (mostrar/ocultar)</summary><div id="parts"></div></details></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true}); renderer.setPixelRatio(devicePixelRatio); renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x3a3f47);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, 1, 10000);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(300,500,600); sun.castShadow = true; scene.add(sun);
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-700,right:700,top:500,bottom:-500,far:2500});
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.0)); const fl=new THREE.DirectionalLight(0xffffff,1.0); fl.position.set(-200,100,800); scene.add(fl); const bl=new THREE.DirectionalLight(0xffffff,0.9); bl.position.set(100,200,-700); scene.add(bl);
+
+const MAT = {
+ aluminio: ()=>new THREE.MeshStandardMaterial({color:0xb8bcc2, metalness:.85, roughness:.35}),
+ impresso: ()=>new THREE.MeshStandardMaterial({color:0xc0392b, roughness:.55}),
+ punho:    ()=>new THREE.MeshStandardMaterial({color:0x3a3a40, roughness:.95}),
+ botao:    ()=>new THREE.MeshStandardMaterial({color:0x151515, roughness:.45}),
+ aco:      ()=>new THREE.MeshStandardMaterial({color:0x777a80, metalness:.9, roughness:.35}),
+ ima:      ()=>new THREE.MeshStandardMaterial({color:0xdfe3e8, metalness:1, roughness:.15}),
+ pcb:      ()=>new THREE.MeshStandardMaterial({color:0x1e7a3c, roughness:.5}),
+ fantasma: ()=>new THREE.MeshStandardMaterial({color:0x6fa8dc, transparent:true, opacity:.25, depthWrite:false}),
+};
+const MODELOS = [['amg-gt3','AMG GT3 (Turn)'],['audi-dtm','Audi DTM'],['amr','Meu AMR']];
+const status = document.getElementById('status'), partsEl = document.getElementById('parts'), sel = document.getElementById('sel');
+const all = [], grupos = [], loader = new STLLoader();
+for(const [pasta, nome] of MODELOS){
+  let meta; try{ const r = await fetch(`../enxuto/${pasta}/pecas.json`, {cache:'no-store'}); if(!r.ok) throw 0; meta = await r.json(); }catch(e){ continue; }
+  const g = new THREE.Group(); g.name = nome; g.userData.pasta = pasta; scene.add(g); grupos.push(g);
+  const h = document.createElement('b'); h.textContent = nome; partsEl.appendChild(h);
+  await Promise.all(meta.pecas.map(async p=>{
+    let geo; try{ geo = await loader.loadAsync(`../enxuto/${pasta}/${encodeURIComponent(p.arquivo)}?t=${Date.now()}`); }catch(e){ console.warn('faltou', pasta, p.arquivo); return; } geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, (MAT[p.material]||MAT.impresso)()); m.name = p.rotulo; m.userData.p = p;
+    m.castShadow = m.receiveShadow = p.material!=='fantasma'; g.add(m); all.push(m);
+    geo.computeBoundingBox(); m.userData.c = geo.boundingBox.getCenter(new THREE.Vector3());
+  }));
+  for(const m of [...g.children].sort((a,b)=>a.name.localeCompare(b.name))){ const d=document.createElement('label'); d.innerHTML=`<input type=checkbox checked> ${m.name} <span style="color:#888">· ${m.userData.p.origem}</span>`; d.firstChild.onchange=e=>m.visible=e.target.checked; m.userData.chk=d.firstChild; partsEl.appendChild(d); }
+  const b=document.createElement('button'); b.dataset.v=pasta; b.textContent=nome; sel.appendChild(b);
+  const l=document.createElement('div'); l.className='lbl'; l.textContent=nome; document.body.appendChild(l); g.userData.lbl=l;
+}
+const GAP=340; function layout(){ const vis=grupos.filter(o=>o.visible); vis.forEach((o,i)=>o.position.x=(i-(vis.length-1)/2)*GAP); }
+layout();
+status.textContent = grupos.length ? grupos.map(g=>`${g.name}: ${g.children.length} peças`).join(' · ') : 'Nenhum modelo em ../enxuto/ ainda.';
+function setTipo(f, on){ for(const m of all) if(f(m.userData.p)){ m.visible=on; if(m.userData.chk) m.userData.chk.checked=on; } }
+cubo.onchange=e=>setTipo(p=>p.material==='fantasma', e.target.checked);
+punhos.onchange=e=>setTipo(p=>p.material==='punho', e.target.checked);
+
+let spin=false, lastDir=new THREE.Vector3(0.35,0.25,1);
+function frame(dir){ const objs=grupos.filter(o=>o.visible); if(!objs.length) return; const b=new THREE.Box3(); objs.forEach(o=>b.expandByObject(o));
+  const c=b.getCenter(new THREE.Vector3()), r=b.getSize(new THREE.Vector3()).length()/2; ctl.target.copy(c); cam.position.copy(c).add(dir.clone().normalize().multiplyScalar(r/Math.tan(THREE.MathUtils.degToRad(17.5))*1.05)); }
+sel.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; sel.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  grupos.forEach(g=>g.visible = b.dataset.v==='all'||b.dataset.v===g.userData.pasta); layout(); frame(lastDir); };
+front.onclick=()=>frame(lastDir=new THREE.Vector3(0,0,1)); back.onclick=()=>frame(lastDir=new THREE.Vector3(0.2,0.15,-1)); below.onclick=()=>frame(lastDir=new THREE.Vector3(0.001,-1,-0.35)); side.onclick=()=>frame(lastDir=new THREE.Vector3(1,0.15,0.15));
+document.getElementById('spin').onclick=e=>{spin=!spin; e.target.classList.toggle('on',spin)};
+exp.oninput=()=>{ const k=exp.value/100; for(const m of all){ const c=m.userData.c; m.position.set(c.x*0.4*k, c.y*0.4*k, (c.z+2)*2.2*k); } };
+frame(lastDir);
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+renderer.setAnimationLoop(()=>{ if(spin) grupos.forEach(o=>o.rotation.y+=0.006); ctl.update(); renderer.render(scene,cam);
+  for(const o of grupos){ const el=o.userData.lbl; el.style.display=o.visible?'':'none'; if(!o.visible) continue; const b=new THREE.Box3().setFromObject(o); const p=new THREE.Vector3((b.min.x+b.max.x)/2,b.max.y+15,(b.min.z+b.max.z)/2).project(cam);
+    el.style.left=(p.x+1)/2*innerWidth+'px'; el.style.top=(1-p.y)/2*innerHeight+'px'; } });
+window.__dbg={scene,grupos,cam,ctl,frame};
+</script></body></html>

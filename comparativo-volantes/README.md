@@ -51,3 +51,16 @@ para mostrar/ocultar.
 - `split.mjs` — separa um STL em corpos soltos (usado para tirar suporte e alavanca de `shifter.stl`/`clutch.stl`).
 - `comps.mjs` — lista os corpos de cada STL com a caixa envolvente.
 - `raster.mjs` — vista ortográfica de STLs em PNG, para medir furos e conferir encaixes.
+
+## Versão enxuta (`enxuto/`, 08/12/2026)
+
+Os mesmos três volantes reduzidos ao mais barato de construir: **chapa frontal de alumínio 4 mm** parafusada direto no
+cubo curto do Vectra (6 × 64), **botões pretos de 16 mm**, punhos impressos do próprio modelo, borboleta com ímã do
+próprio modelo sobre um **calço impresso** (no lugar da carcaça) e a Pico num berço simples. Sem carcaça, placa traseira,
+molduras nem rotativos.
+
+- `enxuto/ESPECIFICACAO.md` — regras comuns (referencial, peças, cubo, botão).
+- `enxuto/<modelo>/` — STLs já na posição de montagem, `pecas.json`, `NOTAS.md` (furos, parafusos, folgas, pendências)
+  e `gerar.py` (regenera tudo com `~/.venvs/cad/bin/python`).
+- Visor: http://localhost:8767/visor/enxuto.html (mesmo `visor/server.py`).
+- `chapas-frontais-mesma-escala.png` — as três chapas originais lado a lado, grade de 20 mm.

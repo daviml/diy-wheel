@@ -1,0 +1,108 @@
+== Pecas novas: estanques / corpo unico
+  chapa        estanque=True corpos=1 vol=136237 mm3 caixa=[[-145.5, -95.68, -4.0], [145.5, 85.22, 0.0]]
+  calco_dir    estanque=True corpos=1 vol=19283 mm3 caixa=[[46.35, -5.27, -30.0], [78.42, 26.89, -4.0]]
+  calco_esq    estanque=True corpos=1 vol=19283 mm3 caixa=[[-78.42, -5.27, -30.0], [-46.35, 26.89, -4.0]]
+  berco_pico   estanque=True corpos=1 vol=3835 mm3 caixa=[[-38.0, -72.5, -10.0], [38.0, -42.5, -4.0]]
+  pa_dir       estanque=True corpos=1 vol=6639 mm3 caixa=[[74.66, -34.41, -57.5], [116.02, 38.82, -53.5]]
+  pa_esq       estanque=True corpos=1 vol=6639 mm3 caixa=[[-116.02, -34.41, -57.5], [-74.66, 38.82, -53.5]]
+== Calco: paredes minimas em planta (mm)
+  furo M3 (71.59, 18.85): rasgo 3.05, canal 3.65, borda 4.60, outro_furo 10.60
+  furo M3 (69.37, 1.99): rasgo 3.01, canal 3.90, borda 4.60, outro_furo 10.60
+  furo M3 (57.71, 20.67): rasgo 10.16, canal 12.87, borda 3.74, outro_furo 10.60
+  furo M3 (55.49, 3.82): rasgo 10.17, canal 13.65, borda 3.74, outro_furo 10.60
+  rasgo x borda: borda 3.00
+== Interferencia (volume da intersecao booleana, mm3; > 0,01 e problema)
+  !! punho_frente_esq x punho_tras_esq: 0.070
+  !! punho_frente_dir x punho_tras_dir: 1.609
+  pares com interferencia: 2 (de 276)
+== Fim de curso (alavanca + pa + ima da alavanca girados no eixo do pivo)
+  dir: alavanca x microswitch_dir: 44.55 mm3
+  dir: deslocamento maximo da pa no fim de curso = 9.0 mm; Z da pa: repouso -57.5..-53.5, fim -57.1..-44.6
+  dir: alavanca toca pino SS-5 a partir de ~1.5 graus
+  dir: alavanca toca caixa SS-5 a partir de ~8.5 graus
+  dir: alavanca nao toca corpo do shifter ate 25 graus
+  dir: folga alavanca girada x corpo = 0.52 mm; alavanca girada x microswitch = 0.00 mm; repouso alavanca x microswitch = 0.25 mm
+  esq: alavanca x microswitch_esq: 44.55 mm3
+  esq: deslocamento maximo da pa no fim de curso = 9.0 mm; Z da pa: repouso -57.5..-53.5, fim -57.1..-44.6
+  esq: alavanca toca pino SS-5 a partir de ~1.5 graus
+  esq: alavanca toca caixa SS-5 a partir de ~8.5 graus
+  esq: alavanca nao toca corpo do shifter ate 25 graus
+  esq: folga alavanca girada x corpo = 0.52 mm; alavanca girada x microswitch = 0.00 mm; repouso alavanca x microswitch = 0.25 mm
+== Medidas
+  pa em repouso: Z -57.50..-53.50 -> face da frente da pa a 49.50 mm da face de tras da chapa (Z -4)
+  pa x face de tras da placa traseira original (Z -30): 23.50 mm
+  pa x punho_tras_dir: menor distancia = 31.54 mm; face de tras do punho Z min = -27.50 -> distancia em Z ate a pa = 26.00 mm
+  pa x punho_frente_dir: menor distancia = 49.50 mm; face de tras do punho Z min = -4.00 -> distancia em Z ate a pa = 49.50 mm
+  pa -> punho de tras, raio em +Z a partir da face da pa: menor 43.50 mm
+  mecanismo dir x cubo: 13.14 mm; x botoes: 19.70 mm; calco x cubo: 6.35 mm; calco x botoes: 4.26 mm
+  calco dir x zona reservada dos botoes (porca r 11,0; corpo+terminal+fio r 8 ate Z -24.9): interseccao 0.000 mm3
+  mecanismo esq x cubo: 13.14 mm; x botoes: 19.70 mm; calco x cubo: 6.35 mm; calco x botoes: 4.26 mm
+  calco esq x zona reservada dos botoes (porca r 11,0; corpo+terminal+fio r 8 ate Z -24.9): interseccao 0.000 mm3
+  pico+berco x cubo_ref: 6.00 mm
+  pico+berco x botoes: 15.95 mm
+  pico+berco x calco_dir: 45.33 mm
+  pico+berco x calco_esq: 45.33 mm
+  pico+berco x canto_frente_dir: 51.68 mm
+  pico+berco x shifter_corpo_dir: 52.56 mm
+  pico+berco x shifter_corpo_esq: 52.56 mm
+  pico+berco x canto_tras_dir: 53.76 mm
+  pico+berco x canto_frente_esq: 57.52 mm
+  pico+berco x canto_tras_esq: 60.00 mm
+  pico+berco x imas: 63.77 mm
+  pico+berco x shifter_alavanca_dir: 65.15 mm
+  pico+berco x shifter_alavanca_esq: 65.15 mm
+  pico+berco x pa_dir: 66.62 mm
+  pico+berco x microswitch_dir: 67.51 mm
+  pico+berco x microswitch_esq: 67.51 mm
+  pico+berco x pa_esq: 69.61 mm
+  pico+berco x punho_tras_dir: 70.41 mm
+  pico+berco x punho_frente_dir: 70.51 mm
+  pico+berco x punho_frente_esq: 70.67 mm
+  pico+berco x punho_tras_esq: 71.02 mm
+  pico+berco x zona dos botoes: interseccao 0.000 mm3
+== Botoes 16 mm: vizinhos (flange Ø 19 = 19,0 entre centros; porca 19 entre faces / 21,9 entre cantos)
+  ( 113.79; 60.11) x (  96.47; 50.11): 20.00 entre centros -> flanges +1.00, porcas face-face +1.00, canto-canto -1.94, parede de chapa 3.70
+  (  96.47; 50.11) x (  79.15; 40.11): 20.00 entre centros -> flanges +1.00, porcas face-face +1.00, canto-canto -1.94, parede de chapa 3.70
+  (  66.25;-19.72) x (  63.43;-41.19): 21.65 entre centros -> flanges +2.65, porcas face-face +2.65, canto-canto -0.28, parede de chapa 5.35
+  (-113.79; 60.11) x ( -96.47; 50.11): 20.00 entre centros -> flanges +1.00, porcas face-face +1.00, canto-canto -1.94, parede de chapa 3.70
+  ( -96.47; 50.11) x ( -79.15; 40.11): 20.00 entre centros -> flanges +1.00, porcas face-face +1.00, canto-canto -1.94, parede de chapa 3.70
+  ( -66.25;-19.72) x ( -63.43;-41.19): 21.65 entre centros -> flanges +2.65, porcas face-face +2.65, canto-canto -0.28, parede de chapa 5.35
+  flanges x punho_frente_esq: 6.50 mm
+  flanges x punho_frente_dir: 6.50 mm
+  flanges x punho_tras_esq: 7.73 mm
+  flanges x punho_tras_dir: 7.73 mm
+== Chapa: furos
+  botao 16 mm              ( 113.79;  60.11) Ø16.3: menor parede a outro furo/recorte 3.70, a borda 15.20
+  botao 16 mm              (  96.47;  50.11) Ø16.3: menor parede a outro furo/recorte 3.70, a borda 22.47
+  botao 16 mm              (  79.15;  40.11) Ø16.3: menor parede a outro furo/recorte 3.70, a borda 25.94
+  botao 16 mm              (  66.25; -19.72) Ø16.3: menor parede a outro furo/recorte 5.35, a borda 54.73
+  botao 16 mm              (  63.43; -41.19) Ø16.3: menor parede a outro furo/recorte 5.35, a borda 33.11
+  botao 16 mm              (-113.79;  60.11) Ø16.3: menor parede a outro furo/recorte 3.70, a borda 15.20
+  botao 16 mm              ( -96.47;  50.11) Ø16.3: menor parede a outro furo/recorte 3.70, a borda 22.47
+  botao 16 mm              ( -79.15;  40.11) Ø16.3: menor parede a outro furo/recorte 3.70, a borda 25.94
+  botao 16 mm              ( -66.25; -19.72) Ø16.3: menor parede a outro furo/recorte 5.35, a borda 54.73
+  botao 16 mm              ( -63.43; -41.19) Ø16.3: menor parede a outro furo/recorte 5.35, a borda 33.11
+  cubo M5                  (   0.00;  32.00) Ø5.2: menor parede a outro furo/recorte 26.80, a borda 28.96
+  cubo M5                  ( -27.71;  16.00) Ø5.2: menor parede a outro furo/recorte 26.03, a borda 44.96
+  cubo M5                  ( -27.71; -16.00) Ø5.2: menor parede a outro furo/recorte 26.80, a borda 58.96
+  cubo M5                  (  -0.00; -32.00) Ø5.2: menor parede a outro furo/recorte 26.80, a borda 41.90
+  cubo M5                  (  27.71; -16.00) Ø5.2: menor parede a outro furo/recorte 26.80, a borda 58.96
+  cubo M5                  (  27.71;  16.00) Ø5.2: menor parede a outro furo/recorte 26.03, a borda 44.96
+  calco/shifter M3 x 35    (  71.59;  18.85) Ø3.4: menor parede a outro furo/recorte 10.60, a borda 49.78
+  calco/shifter M3 x 35    (  69.37;   1.99) Ø3.4: menor parede a outro furo/recorte 10.60, a borda 65.01
+  calco/shifter M3 x 35    (  57.71;  20.67) Ø3.4: menor parede a outro furo/recorte 10.60, a borda 43.85
+  calco/shifter M3 x 35    (  55.49;   3.82) Ø3.4: menor parede a outro furo/recorte 10.60, a borda 59.75
+  calco/shifter M3 x 35    ( -71.59;  18.85) Ø3.4: menor parede a outro furo/recorte 10.60, a borda 49.78
+  calco/shifter M3 x 35    ( -69.37;   1.99) Ø3.4: menor parede a outro furo/recorte 10.60, a borda 65.01
+  calco/shifter M3 x 35    ( -57.71;  20.67) Ø3.4: menor parede a outro furo/recorte 10.60, a borda 43.85
+  calco/shifter M3 x 35    ( -55.49;   3.82) Ø3.4: menor parede a outro furo/recorte 10.60, a borda 59.75
+  berco da Pico M3 x 10    ( -33.00; -47.50) Ø3.4: menor parede a outro furo/recorte 21.23, a borda 28.95
+  berco da Pico M3 x 10    (  33.00; -47.50) Ø3.4: menor parede a outro furo/recorte 21.23, a borda 28.95
+  total de furos: 34  botao 16 mm: 10, punho M4 x 20 (original): 4, canto M3 x 20 (original): 4, cubo M5: 6, calco/shifter M3 x 35: 8, berco da Pico M3 x 10: 2
+== Recorte das maos livre (projecao XY menos punhos)
+  recorte original (dir): 49.4 x 105.8 mm, area 3696 mm2
+  livre com punhos: caixa 43.1 (X) x 105.5 (Y) mm, area 2888 mm2 (78%), X 78.3..121.4, Y -64.1..41.4
+    largura livre em Y = -40: 37.1 mm
+    largura livre em Y = -20: 37.4 mm
+    largura livre em Y = 0: 13.1 mm
+    largura livre em Y = 20: 34.6 mm

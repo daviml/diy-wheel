@@ -1,0 +1,119 @@
+{
+ "nome": "Audi DTM",
+ "pecas": [
+  {
+   "arquivo": "chapa.stl",
+   "rotulo": "Chapa frontal 4 mm",
+   "material": "aluminio",
+   "origem": "cortar"
+  },
+  {
+   "arquivo": "punho_frente_esq.stl",
+   "rotulo": "Punho esq. (frente)",
+   "material": "punho",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "punho_tras_esq.stl",
+   "rotulo": "Punho esq. (trás)",
+   "material": "punho",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "punho_frente_dir.stl",
+   "rotulo": "Punho dir. (frente)",
+   "material": "punho",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "punho_tras_dir.stl",
+   "rotulo": "Punho dir. (trás)",
+   "material": "punho",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "borboleta_suporte_dir.stl",
+   "rotulo": "Borboleta dir. · suporte (original ímã 15×2)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "borboleta_suporte_esq.stl",
+   "rotulo": "Borboleta esq. · suporte (original ímã 15×2)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "borboleta_alavanca_dir.stl",
+   "rotulo": "Borboleta dir. · alavanca",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "borboleta_alavanca_esq.stl",
+   "rotulo": "Borboleta esq. · alavanca",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "calco_dir.stl",
+   "rotulo": "Calço dir. (novo)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "calco_esq.stl",
+   "rotulo": "Calço esq. (novo)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "pa_dir.stl",
+   "rotulo": "Pá dir. alumínio 4 mm (plana)",
+   "material": "aluminio",
+   "origem": "cortar"
+  },
+  {
+   "arquivo": "pa_esq.stl",
+   "rotulo": "Pá esq. alumínio 4 mm (plana)",
+   "material": "aluminio",
+   "origem": "cortar"
+  },
+  {
+   "arquivo": "imas.stl",
+   "rotulo": "Ímãs Ø15 × 2 (4)",
+   "material": "ima",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "microswitch.stl",
+   "rotulo": "Microswitch (bloco 20 × 10 × 6,4)",
+   "material": "aco",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "botoes.stl",
+   "rotulo": "Botões pretos 16 mm (10)",
+   "material": "botao",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "berco_pico.stl",
+   "rotulo": "Berço da Pico (novo)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "pico.stl",
+   "rotulo": "Raspberry Pi Pico + plugue",
+   "material": "pcb",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "cubo_ref.stl",
+   "rotulo": "Cubo curto do Vectra (referência: aba Ø82, corpo Ø72, 45 mm)",
+   "material": "fantasma",
+   "origem": "referencia"
+  }
+ ]
+}

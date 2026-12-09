@@ -1,0 +1,128 @@
+# Conferência (gerada por gerar.py)
+centro do cubo na montagem do autor: (-151.10; -16.76), raio dos M5 = 35.00
+chapa original na montagem: z 2.10..6.60 (4.50 mm); espaçador 25.40 mm; deslocamento Z do mecanismo = -5.85
+
+## Estanqueidade (peças novas e todas as demais)
+- chapa.stl: estanque=True corpos=1 status=NoError vol=94623 mm³
+- punho_esq_frente.stl: estanque=True corpos=1 status=NoError vol=47084 mm³
+- punho_esq_tras.stl: estanque=True corpos=1 status=NoError vol=61676 mm³
+- punho_dir_frente.stl: estanque=True corpos=1 status=NoError vol=47017 mm³
+- punho_dir_tras.stl: estanque=True corpos=1 status=NoError vol=61605 mm³
+- borboleta_esq_base_inf.stl: estanque=True corpos=1 status=NoError vol=6560 mm³
+- borboleta_esq_base_sup.stl: estanque=True corpos=1 status=NoError vol=2861 mm³
+- borboleta_esq_alavanca.stl: estanque=True corpos=1 status=NoError vol=4013 mm³
+- borboleta_esq_ima_fixo.stl: estanque=True corpos=1 status=NoError vol=453 mm³
+- borboleta_esq_ima_movel.stl: estanque=True corpos=1 status=NoError vol=453 mm³
+- borboleta_esq_micro.stl: estanque=True corpos=1 status=NoError vol=1021 mm³
+- pa_esq.stl: estanque=True corpos=1 status=NoError vol=4650 mm³
+- calco_esq.stl: estanque=True corpos=1 status=NoError vol=17421 mm³
+- borboleta_dir_base_inf.stl: estanque=True corpos=1 status=NoError vol=6560 mm³
+- borboleta_dir_base_sup.stl: estanque=True corpos=1 status=NoError vol=2861 mm³
+- borboleta_dir_alavanca.stl: estanque=True corpos=1 status=NoError vol=4013 mm³
+- borboleta_dir_ima_fixo.stl: estanque=True corpos=1 status=NoError vol=453 mm³
+- borboleta_dir_ima_movel.stl: estanque=True corpos=1 status=NoError vol=453 mm³
+- borboleta_dir_micro.stl: estanque=True corpos=1 status=NoError vol=1021 mm³
+- pa_dir.stl: estanque=True corpos=1 status=NoError vol=4648 mm³
+- calco_dir.stl: estanque=True corpos=1 status=NoError vol=17419 mm³
+- botoes.stl: estanque=True corpos=10 status=NoError vol=39728 mm³
+- cubo_ref.stl: estanque=True corpos=1 status=NoError vol=185910 mm³
+- pico.stl: estanque=True corpos=1 status=NoError vol=2117 mm³
+- berco_pico.stl: estanque=True corpos=1 status=NoError vol=5015 mm³
+
+## Interferência (volume da interseção booleana, manifold3d) — limiar 0,01 mm³
+- contato de face (não é interferência; espessura numérica 0.0017 mm): chapa.stl × punho_dir_frente.stl (5.38 mm³)
+- contato de face (não é interferência; espessura numérica 0.0047 mm): punho_dir_frente.stl × punho_dir_tras.stl (8.32 mm³)
+- INTERFERÊNCIA borboleta_esq_base_inf.stl × borboleta_esq_micro.stl: 18.678 mm³ (espessura da caixa da interseção 0.32 mm)
+- INTERFERÊNCIA borboleta_dir_base_inf.stl × borboleta_dir_micro.stl: 18.678 mm³ (espessura da caixa da interseção 0.32 mm)
+
+## Fim de curso da alavanca (giro em torno do pino M4 × 40, eixo paralelo a Y)
+- esq PUXAR (ponta vem p/ o piloto): encosta em +15.3° em micro (0.01 mm³); curso na ponta da pá ≈ 17.9 mm
+    ignorando o microswitch, batente rígido em +19.4° em base_inf (0.04 mm³) (ponta ≈ 22.7 mm); folgas aí: cubo 11.4, chapa 37.0, punho_tras 25.8, calco 12.9
+    folgas no fim de curso: calco 15.0, chapa 39.6, cubo 11.4, punho_frente 41.7, punho_tras 29.8, botoes 26.7, pico 80.0, berco 80.0
+- esq empurrar (ponta afasta): encosta em -0.3° em base_sup (6.85 mm³); curso na ponta da pá ≈ 0.4 mm
+    folgas no fim de curso: calco 15.9, chapa 41.3, cubo 11.3, punho_frente 51.5, punho_tras 43.4, botoes 34.3, pico 80.0, berco 80.0
+- dir empurrar (ponta afasta): encosta em +0.3° em base_sup (6.85 mm³); curso na ponta da pá ≈ 0.4 mm
+    folgas no fim de curso: calco 15.9, chapa 41.3, cubo 11.4, punho_frente 51.4, punho_tras 43.3, botoes 34.3, pico 24.2, berco 23.2
+- dir PUXAR (ponta vem p/ o piloto): encosta em -15.3° em micro (0.01 mm³); curso na ponta da pá ≈ 17.9 mm
+    ignorando o microswitch, batente rígido em -19.4° em base_inf (0.04 mm³) (ponta ≈ 22.7 mm); folgas aí: cubo 11.5, chapa 37.0, punho_tras 25.5, calco 12.9
+    folgas no fim de curso: calco 15.0, chapa 39.6, cubo 11.4, punho_frente 41.7, punho_tras 29.5, botoes 26.7, pico 24.2, berco 23.2
+
+## Medidas
+- pá esq em repouso → face de trás do punho esq: 46.5 mm (menor distância 3D); → chapa: 56.0 mm; Z da pá -70.3..-60.0
+  (Z: face de trás do punho esq = -24.5; face da pá voltada ao piloto = -60.0)
+- mecanismo esq × cubo: 10.7 mm; calço esq × cubo: 6.0 mm
+- mecanismo esq × botão mais próximo (com 4 mm de terminal + 8 mm de fio): 4.4 mm; calço esq × botões+fio: 0.5 mm
+- pá dir em repouso → face de trás do punho dir: 46.3 mm (menor distância 3D); → chapa: 56.0 mm; Z da pá -70.3..-60.0
+  (Z: face de trás do punho dir = -24.5; face da pá voltada ao piloto = -60.0)
+- mecanismo dir × cubo: 10.7 mm; calço dir × cubo: 6.0 mm
+- mecanismo dir × botão mais próximo (com 4 mm de terminal + 8 mm de fio): 4.4 mm; calço dir × botões+fio: 0.5 mm
+- Pico × cubo_ref.stl: 9.6 mm
+- Pico × chapa.stl: 8.0 mm
+- Pico × punho_esq_tras.stl: 80.0 mm
+- Pico × punho_dir_tras.stl: 43.0 mm
+- Pico × calco_esq.stl: 80.0 mm
+- Pico × calco_dir.stl: 20.3 mm
+- Pico × borboleta_esq_base_inf.stl: 80.0 mm
+- Pico × borboleta_dir_base_inf.stl: 16.6 mm
+- Pico × pa_esq.stl: 80.0 mm
+- Pico × pa_dir.stl: 48.5 mm
+- Pico × botões (+terminal+fio): 10.6 mm; berço × botões+fio: 2.3 mm; berço × cubo: 4.0 mm
+- recorte esq centro (-108;38): na chapa 38.7 × 37.3 mm; livre com punho 31.0 × 33.0 mm (área 785 de 1130 mm²)
+- recorte esq centro (-106;-33): na chapa 51.6 × 74.5 mm; livre com punho 42.7 × 67.2 mm (área 2046 de 2963 mm²)
+- recorte dir centro (108;38): na chapa 38.7 × 37.3 mm; livre com punho 30.4 × 32.7 mm (área 765 de 1130 mm²)
+- recorte dir centro (106;-33): na chapa 51.6 × 74.5 mm; livre com punho 42.2 × 66.7 mm (área 2007 de 2963 mm²)
+
+## Punhos (meios frente/trás)
+- esq: lábio da frente 2.91 mm abaixo do fundo; lábio de trás 2.92 mm acima da face; vão para a chapa com lábios encostados = 5.83 mm (chapa 4 mm → sobra 1.83 mm); face do punho de trás em Z = -5.83; registro (erro médio) frente 0.075 / trás 0.078 mm
+- dir: lábio da frente 2.91 mm abaixo do fundo; lábio de trás 2.91 mm acima da face; vão para a chapa com lábios encostados = 5.82 mm (chapa 4 mm → sobra 1.82 mm); face do punho de trás em Z = -5.82; registro (erro médio) frente 0.067 / trás 0.081 mm
+
+## Furos da chapa nova
+- (  77.07;   38.81) Ø 16.3  botão 16 mm
+- ( -77.07;   38.81) Ø 16.3  botão 16 mm
+- (-109.95;   64.87) Ø 16.3  botão 16 mm
+- ( -68.29;  -31.37) Ø 16.3  botão 16 mm
+- (  83.48;   16.31) Ø 16.3  botão 16 mm
+- ( -78.21;   -8.43) Ø 16.3  botão 16 mm
+- (  68.29;  -31.37) Ø 16.3  botão 16 mm
+- (  78.21;   -8.43) Ø 16.3  botão 16 mm
+- ( -83.48;   16.31) Ø 16.3  botão 16 mm
+- ( 109.95;   64.87) Ø 16.3  botão 16 mm
+- (  27.71;   16.00) Ø 5.2  cubo M5
+- (   0.00;   32.00) Ø 5.2  cubo M5
+- ( -27.71;   16.00) Ø 5.2  cubo M5
+- ( -27.71;  -16.00) Ø 5.2  cubo M5
+- (  -0.00;  -32.00) Ø 5.2  cubo M5
+- (  27.71;  -16.00) Ø 5.2  cubo M5
+- (-134.58;   34.35) Ø 6.0  punho M5
+- ( 134.68;   34.35) Ø 6.0  punho M5
+- ( 112.89;  -72.71) Ø 6.0  punho M5
+- (-112.79;  -72.71) Ø 6.0  punho M5
+- (  62.84;   14.52) Ø 4.5  calço da borboleta M4
+- ( -54.84;   14.52) Ø 4.5  calço da borboleta M4
+- ( -62.84;   14.52) Ø 4.5  calço da borboleta M4
+- (  54.84;   14.52) Ø 4.5  calço da borboleta M4
+- (  47.00;  -35.00) Ø 3.4  berço da Pico M3
+- (  47.00;  -23.00) Ø 3.4  berço da Pico M3
+Fechados: (-103.09; 13.68) Ø 6.0; (103.09; 13.68) Ø 6.0 (sem uso) e os 4 do cubo antigo (Ø 5,5 escareados, padrão de 70); cubo novo: 6 × Ø 5,2 em círculo de 64.
+  ! parede pequena em (-110.0;64.9) botão 16 mm: 2.9 mm
+  ! parede pequena em (110.0;64.9) botão 16 mm: 2.9 mm
+  ! parede pequena em (112.9;-72.7) punho M5: 2.6 mm
+  ! parede pequena em (-112.8;-72.7) punho M5: 2.6 mm
+
+## Botão mantido sob a base da borboleta (±83,48; 16,31)
+- esq (-83.48; 16.31): flange × calço 4.5 / × mecanismo 29.3; porca × calço 0.49 / × mecanismo 22.3; corpo × calço 2.62 / × mecanismo 16.4; terminal+fio × calço 3.05 / × mecanismo 4.4 mm
+- dir (83.48; 16.31): flange × calço 4.5 / × mecanismo 29.3; porca × calço 0.49 / × mecanismo 22.3; corpo × calço 2.62 / × mecanismo 16.4; terminal+fio × calço 3.05 / × mecanismo 4.4 mm
+
+## Botões 16 mm: vizinhos e paredes
+- botão (  77.07;  38.81): vizinho mais perto a 23.4 mm entre centros (flange Ø19 pede 19,0; porca pede 19,0–21,9); parede até borda 7.5, até recorte 3.4, até outro furo 17.8 mm; flange fora da chapa 0.0 mm², porca (círculo entre cantos) fora 0.0 mm²
+- botão ( -77.07;  38.81): vizinho mais perto a 23.4 mm entre centros (flange Ø19 pede 19,0; porca pede 19,0–21,9); parede até borda 7.5, até recorte 3.4, até outro furo 17.8 mm; flange fora da chapa 0.0 mm², porca (círculo entre cantos) fora 0.0 mm²
+- botão (-109.95;  64.87): vizinho mais perto a 42.0 mm entre centros (flange Ø19 pede 19,0; porca pede 19,0–21,9); parede até borda 3.2, até recorte 2.9, até outro furo 28.1 mm; flange fora da chapa 0.0 mm², porca (círculo entre cantos) fora 0.0 mm²
+- botão ( -68.29; -31.37): vizinho mais perto a 25.0 mm entre centros (flange Ø19 pede 19,0; porca pede 19,0–21,9); parede até borda 17.5, até recorte 5.5, até outro furo 32.6 mm; flange fora da chapa 0.0 mm², porca (círculo entre cantos) fora 0.0 mm²
+- botão (  83.48;  16.31): vizinho mais perto a 23.4 mm entre centros (flange Ø19 pede 19,0; porca pede 19,0–21,9); parede até borda 29.5, até recorte 6.5, até outro furo 10.3 mm; flange fora da chapa 0.0 mm², porca (círculo entre cantos) fora 0.0 mm²
+- botão ( -78.21;  -8.43): vizinho mais perto a 25.0 mm entre centros (flange Ø19 pede 19,0; porca pede 19,0–21,9); parede até borda 42.3, até recorte 4.8, até outro furo 17.2 mm; flange fora da chapa 0.0 mm², porca (círculo entre cantos) fora 0.0 mm²
+- botão (  68.29; -31.37): vizinho mais perto a 25.0 mm entre centros (flange Ø19 pede 19,0; porca pede 19,0–21,9); parede até borda 17.5, até recorte 5.5, até outro furo 11.7 mm; flange fora da chapa 0.0 mm², porca (círculo entre cantos) fora 0.0 mm²
+- botão (  78.21;  -8.43): vizinho mais perto a 25.0 mm entre centros (flange Ø19 pede 19,0; porca pede 19,0–21,9); parede até borda 42.3, até recorte 4.8, até outro furo 17.2 mm; flange fora da chapa 0.0 mm², porca (círculo entre cantos) fora 0.0 mm²
+- botão ( -83.48;  16.31): vizinho mais perto a 23.4 mm entre centros (flange Ø19 pede 19,0; porca pede 19,0–21,9); parede até borda 29.5, até recorte 6.5, até outro furo 10.3 mm; flange fora da chapa 0.0 mm², porca (círculo entre cantos) fora 0.0 mm²
+- botão ( 109.95;  64.87): vizinho mais perto a 42.0 mm entre centros (flange Ø19 pede 19,0; porca pede 19,0–21,9); parede até borda 3.2, até recorte 2.9, até outro furo 28.1 mm; flange fora da chapa 0.0 mm², porca (círculo entre cantos) fora 0.0 mm²
+- pá esq: espessura original 3.00 mm; furos (local) [(-252.48, 2.7, np.float64(3.49)), (-252.48, -7.3, np.float64(3.49))]; furos do calço [(-62.84, 14.52, np.float64(4.49)), (-54.84, 14.52, np.float64(4.49))]
+- pá dir: espessura original 3.00 mm; furos (local) [(-40.58, -7.21, np.float64(3.49)), (-40.58, 2.79, np.float64(3.49))]; furos do calço [(62.84, 14.52, np.float64(4.49)), (54.84, 14.52, np.float64(4.49))]

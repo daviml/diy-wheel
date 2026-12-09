@@ -1,0 +1,149 @@
+{
+ "nome": "AMR (KODAI, versão do Davi)",
+ "pecas": [
+  {
+   "arquivo": "chapa.stl",
+   "rotulo": "Chapa frontal 4 mm",
+   "material": "aluminio",
+   "origem": "cortar"
+  },
+  {
+   "arquivo": "punho_frente_esq.stl",
+   "rotulo": "Punho frente esq. (GripLF FDM)",
+   "material": "punho",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "punho_frente_dir.stl",
+   "rotulo": "Punho frente dir. (GripRF FDM)",
+   "material": "punho",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "punho_tras_esq.stl",
+   "rotulo": "Punho trás esq. (GripLB FDM)",
+   "material": "punho",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "punho_tras_dir.stl",
+   "rotulo": "Punho trás dir. (GripRB FDM)",
+   "material": "punho",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "canto_frente_esq.stl",
+   "rotulo": "Canto frente esq. (CornerFL FDM)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "canto_frente_dir.stl",
+   "rotulo": "Canto frente dir. (CornerFR FDM)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "canto_tras_esq.stl",
+   "rotulo": "Canto trás esq. (CornerBL FDM)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "canto_tras_dir.stl",
+   "rotulo": "Canto trás dir. (CornerBR FDM)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "shifter_corpo_dir.stl",
+   "rotulo": "Shifter corpo dir. (Shifter_Body)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "shifter_alavanca_dir.stl",
+   "rotulo": "Shifter alavanca dir.",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "pa_dir.stl",
+   "rotulo": "Pá dir. alumínio 4 mm (plana)",
+   "material": "aluminio",
+   "origem": "cortar"
+  },
+  {
+   "arquivo": "microswitch_dir.stl",
+   "rotulo": "Microswitch Omron SS-5 dir.",
+   "material": "botao",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "shifter_corpo_esq.stl",
+   "rotulo": "Shifter corpo esq. (Shifter_Body espelhado)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "shifter_alavanca_esq.stl",
+   "rotulo": "Shifter alavanca esq. (espelhada)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "pa_esq.stl",
+   "rotulo": "Pá esq. alumínio 4 mm (plana)",
+   "material": "aluminio",
+   "origem": "cortar"
+  },
+  {
+   "arquivo": "microswitch_esq.stl",
+   "rotulo": "Microswitch Omron SS-5 esq.",
+   "material": "botao",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "imas.stl",
+   "rotulo": "Ímãs N52 Ø 15 × 5 (4)",
+   "material": "ima",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "calco_dir.stl",
+   "rotulo": "Calço do shifter dir. (novo)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "calco_esq.stl",
+   "rotulo": "Calço do shifter esq. (novo)",
+   "material": "impresso",
+   "origem": "imprimir"
+  },
+  {
+   "arquivo": "botoes.stl",
+   "rotulo": "Botões pretos 16 mm (10)",
+   "material": "botao",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "cubo_ref.stl",
+   "rotulo": "Cubo curto Vectra (ref.: aba Ø 82 × 7, corpo Ø 72, 45 mm)",
+   "material": "fantasma",
+   "origem": "referencia"
+  },
+  {
+   "arquivo": "pico.stl",
+   "rotulo": "Raspberry Pi Pico + plugue USB",
+   "material": "pcb",
+   "origem": "comprar"
+  },
+  {
+   "arquivo": "berco_pico.stl",
+   "rotulo": "Berço da Pico (novo)",
+   "material": "impresso",
+   "origem": "imprimir"
+  }
+ ]
+}
