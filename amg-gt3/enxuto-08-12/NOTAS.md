@@ -3,8 +3,8 @@
 Gerado por `gerar.py` (`~/.venvs/cad/bin/python gerar.py`; `--sem-vistas` pula as imagens). Saída completa da
 conferência em `vistas/conferencia.txt`; vistas em `vistas/*.png`.
 
-Fontes: montagem do autor já convertida (`visor/modelos/amg.json/.bin`, posições de montagem), DXF da chapa
-(`amg-gt3/Turn GT GT3 Front Plate.dxf`) e STLs soltos dos punhos. Referencial comum: origem no centro do círculo dos
+Fontes: montagem do autor já convertida (`../malha/amg.json/.bin`, posições de montagem), DXF da chapa
+(`../originais/Turn GT GT3 Front Plate.dxf`) e STLs soltos dos punhos. Referencial comum: origem no centro do círculo dos
 M5 do cubo original, que na montagem fica em (−151,10; −16,76) e está ~1,5 mm acima do centro da chapa. A montagem já
 vem com X = direita, Y = cima, Z = para o piloto: só translação, nada espelhado.
 

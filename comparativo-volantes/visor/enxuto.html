@@ -45,15 +45,16 @@ const MAT = {
  pcb:      ()=>new THREE.MeshStandardMaterial({color:0x1e7a3c, roughness:.5}),
  fantasma: ()=>new THREE.MeshStandardMaterial({color:0x6fa8dc, transparent:true, opacity:.25, depthWrite:false}),
 };
-const MODELOS = [['amg-gt3','AMG GT3 (Turn)'],['audi-dtm','Audi DTM'],['amr','Meu AMR']];
+// o AMG mudou para amg-gt3/enxuto-08-12 (09/12/2026); os outros continuam em ../enxuto/
+const MODELOS = [['../../amg-gt3/enxuto-08-12','AMG GT3 (Turn)'],['../enxuto/audi-dtm','Audi DTM'],['../enxuto/amr','Meu AMR']];
 const status = document.getElementById('status'), partsEl = document.getElementById('parts'), sel = document.getElementById('sel');
 const all = [], grupos = [], loader = new STLLoader();
 for(const [pasta, nome] of MODELOS){
-  let meta; try{ const r = await fetch(`../enxuto/${pasta}/pecas.json`, {cache:'no-store'}); if(!r.ok) throw 0; meta = await r.json(); }catch(e){ continue; }
+  let meta; try{ const r = await fetch(`${pasta}/pecas.json`, {cache:'no-store'}); if(!r.ok) throw 0; meta = await r.json(); }catch(e){ continue; }
   const g = new THREE.Group(); g.name = nome; g.userData.pasta = pasta; scene.add(g); grupos.push(g);
   const h = document.createElement('b'); h.textContent = nome; partsEl.appendChild(h);
   await Promise.all(meta.pecas.map(async p=>{
-    let geo; try{ geo = await loader.loadAsync(`../enxuto/${pasta}/${encodeURIComponent(p.arquivo)}?t=${Date.now()}`); }catch(e){ console.warn('faltou', pasta, p.arquivo); return; } geo.computeVertexNormals();
+    let geo; try{ geo = await loader.loadAsync(`${pasta}/${encodeURIComponent(p.arquivo)}?t=${Date.now()}`); }catch(e){ console.warn('faltou', pasta, p.arquivo); return; } geo.computeVertexNormals();
     const m = new THREE.Mesh(geo, (MAT[p.material]||MAT.impresso)()); m.name = p.rotulo; m.userData.p = p;
     m.castShadow = m.receiveShadow = p.material!=='fantasma'; g.add(m); all.push(m);
     geo.computeBoundingBox(); m.userData.c = geo.boundingBox.getCenter(new THREE.Vector3());

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>AMG GT3 (Turn GT) — visor</title>
+<style>
+ html,body{margin:0;height:100%;background:#2a2e35;color:#e8e8e8;font:14px system-ui,sans-serif;overflow:hidden}
+ #ui{position:absolute;top:12px;left:12px;background:#000a;padding:10px 12px;border-radius:8px;width:300px}
+ #ui h1{font-size:15px;margin:0 0 8px} button{background:#2b2f36;color:#eee;border:1px solid #444;border-radius:6px;padding:5px 9px;margin:2px;cursor:pointer}
+ button.on{background:#c0392b;border-color:#e74c3c} label{display:block;margin-top:6px} #status{margin-top:6px;color:#aaa;font-size:12px}
+ #exp{width:100%} #groups{font-size:12.5px;margin-top:6px} #groups label{margin-top:3px}
+ #info{position:absolute;bottom:12px;left:12px;background:#000a;padding:8px 12px;border-radius:8px;font-size:13px;display:none;max-width:420px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<div id="ui"><h1>AMG GT3 (Turn GT) — chapa direto no cubo</h1>
+ <div><button id="front">Frente</button><button id="back">Trás</button><button id="side">Lado</button><button id="iso">3/4 trás</button><button id="spin">Girar</button></div>
+ <label>Explodir <span id="pct">0%</span><input id="exp" type="range" min="0" max="100" value="0"></label>
+ <div><button id="anim">Montar / desmontar</button></div>
+ <div id="status">Carregando…</div>
+ <details><summary>Grupos (mostrar/ocultar)</summary><div id="groups"></div></details></div>
+<div id="info"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const renderer = new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(devicePixelRatio); renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x3a3f47);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, 1, 10000);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.0));
+for(const [x,y,z,i] of [[300,500,600,1.4],[-200,100,800,0.9],[100,200,-700,0.8],[-400,-200,-300,0.4]]){ const l=new THREE.DirectionalLight(0xffffff,i); l.position.set(x,y,z); scene.add(l); }
+
+const mat = c => new THREE.MeshStandardMaterial(c);
+const MAT = {
+ 'Chapa frontal':          mat({color:0x8d939b, metalness:.55, roughness:.45}),
+ 'Punhos':                 mat({color:0x3a3a40, roughness:.95}),
+ 'Botões':                 mat({color:0x26272b, roughness:.4}),
+ 'Eletrônica (BU0836A)':   mat({color:0x1f7a4d, roughness:.5}),
+ 'Cubo do Vectra (6 × 64 / 6 × 70)': mat({color:0xb8bcc2, metalness:.9, roughness:.3}),
+ 'Espaçadores das borboletas': mat({color:0x45464a, roughness:.6}),
+ 'Borboletas (mecanismo)': mat({color:0xc0392b, roughness:.45}),
+ 'Pás 488':                mat({color:0x2c3e50, metalness:.4, roughness:.35}),
+ 'Ímãs e microswitch':     mat({color:0xd4a017, metalness:.6, roughness:.4}),
+ 'Parafusos e porcas':     mat({color:0x777a80, metalness:.9, roughness:.35}),
+};
+const hiMat = mat({color:0x3daee9, emissive:0x0b3a55, roughness:.4});
+
+// Centro do círculo dos M5 do cubo; X = direita, Y = cima, Z = para o piloto (frente do volante).
+const CX = -151.1, CY = -16.8;
+
+// ---- nome e grupo de cada uma das 136 malhas (índices do amg.json, conferidos pela caixa de cada uma) ----
+function classify(i, p, side){
+  const lado = side > 0 ? 'dir.' : 'esq.';
+  const n = p.name;
+  if(i===0) return ['Chapa frontal','Chapa frontal (4,5 mm)'];
+  if(i===1) return ['Eletrônica (BU0836A)','Controladora BU0836A'];
+  if(i===89) return ['Eletrônica (BU0836A)','Chapinha sob a BU0836A'];
+  if(i===90) return ['Eletrônica (BU0836A)','Conector da BU0836A'];
+  if(i===91) return ['Eletrônica (BU0836A)','Conector KFV_40'];
+  if(i>=20&&i<=23) return ['Eletrônica (BU0836A)','Espaçador 2 mm da BU0836A'];
+  if(i>=24&&i<=39) return ['Parafusos e porcas', (p.size.z>1?'Porca':'Arruela')+' M3 da BU0836A'];
+  if(i>=68&&i<=88) return ['Botões', i===88?'Botão (duplicado no CAD)': (i%2===0?'Botão — corpo':'Botão — capa')];
+  if(i>=92&&i<=95) return ['Punhos', `Punho ${lado} — ${i>=94?'frente':'trás'}`];
+  if(i===96) return ['Cubo e placa traseira','Cubo (82 × 82 × 50)'];
+  if(i===97) return ['Cubo e placa traseira','Placa traseira'];
+  if(i===134||i===135) return ['Espaçadores das borboletas', `Shifter Spacer ${lado}`];
+  if(i===132||i===133) return ['Pás 488', `Pá 488 ${lado}`];
+  if(/Magnet|D2HW/.test(n)) return ['Ímãs e microswitch', (/Top/.test(n)?'Ímã de cima':/Bottom/.test(n)?'Ímã de baixo':'Microswitch D2HW')+' '+lado];
+  if(/^(Base|Lever)/.test(n)) return ['Borboletas (mecanismo)', ({'Base Bottom':'Base de baixo','Base Top':'Base de cima','Lever':'Alavanca'})[n]+' '+lado];
+  // fixadores
+  if(n) return ['Parafusos e porcas', n.replace(' Socket Head Screw',' cabeça cilíndrica').replace(' Socket Head',' cabeça cilíndrica').replace(' Flat Head',' cabeça chata').replace('M3 Hex Nut','Porca M3').replace('mm',' mm')];
+  const thin = Math.min(p.size.x,p.size.y,p.size.z) < 1.6;
+  const d = Math.max(p.size.x,p.size.y,p.size.z);
+  const m = d>8.5 ? 'M5' : d>6.6 ? 'M4' : 'M3';
+  return ['Parafusos e porcas', (thin?'Arruela ':'Porca ')+m];
+}
+
+// ---- explosão: deslocamento de cada peça a 100 %, pelo caminho de montagem (mm) ----
+// Frente (+Z): botões e os parafusos de cabeça chata que entram pela frente da chapa.
+// Lados: punhos para fora, com seus parafusos e porcas.
+// Trás (−Z), em camadas: BU0836A → espaçadores → borboletas abertas por partes → cubo → conector → placa traseira.
+function explodeOffset(i, p, side){
+  const V=(dx,dy,dz)=>new THREE.Vector3(dx,dy,dz), o=side; // o = para fora (sinal do lado)
+  const n=p.name, c=p.center;
+  if(i===0) return V(0,0,0);
+  // botões
+  if(i>=68&&i<=88) return (i%2===1) ? V(0,0,135) : V(0,0,95);
+  // punhos e seus fixadores (M5 × 25 / × 22 pela frente, porca e arruela por trás)
+  if(i===94||i===95) return V(o*80,0,50);
+  if(i===92||i===93) return V(o*80,0,-45);
+  if(i>=2&&i<=7) return V(o*80,0,110);
+  if(i>=8&&i<=19) return V(o*80,0, p.size.z<1 ? -80 : -100);
+  // parafusos de cabeça chata que atravessam a chapa: M5 × 70 (cubo) e M4 × 35 (espaçadores)
+  if(i>=40&&i<=43) return V(0,0,175);
+  if(i>=52&&i<=55) return V(o*20,0,160);
+  // BU0836A logo atrás da chapa (fica dentro do cubo)
+  if(i>=20&&i<=23) return V(0,0,-25);
+  if(i===1) return V(0,0,-45);
+  if(i>=32&&i<=39) return V(0,0, p.size.z<1 ? -62 : -58);
+  if(i===89||i===90) return V(0,0,-75);
+  if(i>=24&&i<=31) return V(0,0, p.size.z<1 ? -98 : -92);
+  // cubo, conector, placa traseira e porcas dos M5 × 70
+  if(i===96) return V(0,0,-170);
+  if(i===91) return V(0,0,-215);
+  if(i===97) return V(0,0,-255);
+  if(i>=44&&i<=51) return V(0,0, p.size.z<1 ? -290 : -275);
+  // espaçadores das borboletas
+  if(i===134||i===135) return V(o*45,0,-50);
+  // borboletas: conjunto vai para trás e para fora; dentro dele cada peça abre no seu eixo
+  const B = V(o*75,0,-110);
+  const add=(dx,dy,dz)=>B.clone().add(V(o*dx,dy,dz));
+  if(/Base Bottom/.test(n)) return add(0,0,0);
+  if(/D2HW/.test(n)) return add(-10,-45,25);
+  if(/Base Top/.test(n)) return add(15,0,-45);
+  if(/^Lever/.test(n)) return add(60,0,-45);
+  if(/Top Magnet/.test(n)) return add(95,0,-80);
+  if(/Bottom Magnet/.test(n)) return add(95,0,-15);
+  if(/M4 x 40/.test(n)) return add(0, i===104?-55:55, 0);   // eixo em Y; porca do outro lado
+  if(i===111||i===112) return add(0,(i===111?40:47)*1,0);
+  if(i===128||i===129) return add(0,-(i===128?40:47),0);
+  if(/M3 x 5/.test(n)) return add(15,Math.sign(c.y+2.2)*30,-45);
+  if(/M3 Hex Nut/.test(n)) return add(15,Math.sign(c.y+2.2)*12,-45);
+  if([107,108,109,110,124,125,126,127].includes(i)) return add(0,0, p.size.z<1 ? 30 : 40); // porcas dos M4 × 35
+  // pás 488 e seus M3 × 12 (cabeça por trás) com porca na frente
+  if(i===132||i===133) return add(60,0,-120);
+  if(i>=60&&i<=63) return add(60,0,-150);
+  if([56,57,58,59,64,65,66,67].includes(i)) return add(60,0, p.size.z<2 ? -75 : -85);
+  return V(0,0,0);
+}
+
+const status = document.getElementById('status');
+const base = '../malha/';
+const [meta, bin] = await Promise.all([fetch(base+'amg.json').then(r=>r.json()), fetch(base+'amg.bin').then(r=>r.arrayBuffer())]);
+const pivot = new THREE.Group(), root = new THREE.Group(); pivot.add(root); scene.add(pivot);
+const meshes = [], groups = {};
+// 09/12: saem o cubo do autor (Hub v1), a placa traseira, os 4 M5 × 70 com porcas e arruelas, o conector KFV_40
+// e a BU0836A com espaçadores e porcas (ficava dentro do Hub v1, onde agora está o cubo do Vectra).
+// Mesma lista da REMOVIDAS do amg-gt3/gerar.py. A chapa (#0) é trocada pela refurada (modelos/chapa.stl).
+const REMOVIDAS = new Set([96,97,91,1,89,90, ...Array.from({length:12},(_,k)=>40+k), ...Array.from({length:20},(_,k)=>20+k)]);
+const stl = new STLLoader(), NOVAS = {};
+await Promise.all(['chapa','cubo_vectra','parafusos_cubo'].map(async n=>{ NOVAS[n]=await stl.loadAsync('../modelos/'+n+'.stl'); }));
+function addMesh(g, grp, label, off, i, name=''){
+  g.computeBoundingBox(); const bb=g.boundingBox;
+  const info = {name, center:bb.getCenter(new THREE.Vector3()), size:bb.getSize(new THREE.Vector3())};
+  const m = new THREE.Mesh(g, MAT[grp]); m.userData = {i, grp, label, info, off, mat: MAT[grp]};
+  root.add(m); meshes.push(m); (groups[grp]??=[]).push(m); return m; }
+for(const n in NOVAS) NOVAS[n].computeVertexNormals();
+addMesh(NOVAS.chapa, 'Chapa frontal', 'Chapa frontal refurada: 6 × Ø5,5 em Ø64 (cubo do Vectra)', new THREE.Vector3(0,0,0), 'chapa.stl');
+addMesh(NOVAS.cubo_vectra, 'Cubo do Vectra (6 × 64 / 6 × 70)', 'Cubo curto do Vectra: aba Ø82 × 7, corpo Ø72, 45 mm; frente 6 × M5 em Ø64, base 6 × Ø70', new THREE.Vector3(0,0,-90), 'cubo_vectra.stl');
+addMesh(NOVAS.parafusos_cubo, 'Parafusos e porcas', '6 × M5 × 10 cabeça abaulada (chapa → aba do cubo, rosca no cubo)', new THREE.Vector3(0,0,70), 'parafusos_cubo.stl');
+meta.forEach((p,i)=>{
+  if(i===0 || REMOVIDAS.has(i)) return;
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(bin,p.p[0],p.p[1]),3));
+  g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(bin,p.n[0],p.n[1]),3));
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(bin,p.i[0],p.i[1]),1));
+  g.computeBoundingBox(); const bb=g.boundingBox;
+  const info = {name:p.name, center:bb.getCenter(new THREE.Vector3()), size:bb.getSize(new THREE.Vector3())};
+  const side = Math.sign(info.center.x - CX) || 1;
+  const [grp, label] = classify(i, info, side);
+  const m = new THREE.Mesh(g, MAT[grp]);
+  m.userData = {i, grp, label, info, off: explodeOffset(i, info, side), mat: MAT[grp]};
+  root.add(m); meshes.push(m); (groups[grp]??=[]).push(m);
+});
+root.position.set(-CX, -CY, 0);   // centro do cubo na origem
+
+const gEl = document.getElementById('groups');
+for(const k of Object.keys(MAT)){ const ms=groups[k]; if(!ms) continue;
+  const d=document.createElement('label'); const sw='#'+MAT[k].color.getHexString();
+  d.innerHTML=`<input type=checkbox checked> <span style="display:inline-block;width:10px;height:10px;background:${sw};border-radius:2px"></span> ${k} (${ms.length})`;
+  d.firstChild.onchange=e=>ms.forEach(m=>m.visible=e.target.checked); gEl.appendChild(d); }
+status.textContent = `${meshes.length} peças, posições do autor; cubo trocado pelo do Vectra. Clique numa peça para ver o nome. Arraste gira, scroll zoom, botão direito move.`;
+
+// explosão
+let k=0; const exp=document.getElementById('exp'), pct=document.getElementById('pct');
+function applyExplode(v){ k=v; pct.textContent=Math.round(v*100)+'%'; exp.value=Math.round(v*100);
+  for(const m of meshes) m.position.copy(m.userData.off).multiplyScalar(v); }
+exp.oninput=()=>applyExplode(exp.value/100);
+let animT=null; document.getElementById('anim').onclick=()=>{ const from=k, to=k>0.5?0:1, t0=performance.now();
+  animT=t=>{ const u=Math.min(1,(t-t0)/1600), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; applyExplode(from+(to-from)*e); if(u>=1) animT=null; }; };
+
+// câmera
+function frame(dir){ scene.updateMatrixWorld(true); const b=new THREE.Box3(); meshes.forEach(m=>m.visible&&b.expandByObject(m));
+  const c=b.getCenter(new THREE.Vector3()), r=b.getSize(new THREE.Vector3()).length()/2; ctl.target.copy(c);
+  cam.position.copy(c).add(dir.clone().normalize().multiplyScalar(r/Math.tan(THREE.MathUtils.degToRad(17.5))*1.25)); }
+let lastDir=new THREE.Vector3(0.6,0.35,1);
+front.onclick=()=>frame(lastDir=new THREE.Vector3(0,0,1)); back.onclick=()=>frame(lastDir=new THREE.Vector3(0,0.1,-1));
+side.onclick=()=>frame(lastDir=new THREE.Vector3(1,0.12,0.02)); iso.onclick=()=>frame(lastDir=new THREE.Vector3(0.8,0.45,-0.9));
+let spin=false; document.getElementById('spin').onclick=e=>{spin=!spin; e.target.classList.toggle('on',spin)};
+
+// clique = identificar peça
+const ray=new THREE.Raycaster(), infoEl=document.getElementById('info'); let sel=null, down=null;
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4) return;
+  ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1), cam);
+  const h=ray.intersectObjects(meshes.filter(m=>m.visible))[0];
+  if(sel) sel.material=sel.userData.mat; sel=h?.object||null;
+  if(!sel){ infoEl.style.display='none'; return; }
+  sel.material=hiMat; const u=sel.userData, s=u.info.size, c=u.info.center;
+  infoEl.style.display='block';
+  infoEl.innerHTML=`<b>${u.label}</b> · ${u.grp}<br>Caixa: ${s.x.toFixed(1)} × ${s.y.toFixed(1)} × ${s.z.toFixed(1)} mm · centro (${(c.x-CX).toFixed(1)}; ${(c.y-CY).toFixed(1)}; ${c.z.toFixed(1)})<br><span style="color:#999">malha #${u.i}${u.info.name?' · CAD: '+u.info.name:''}</span>`; });
+
+frame(lastDir);
+// desloca o centro da imagem para a direita do painel
+function fitView(){ cam.aspect=innerWidth/innerHeight; const w=document.getElementById('ui').offsetWidth+24;
+  if(innerWidth>700) cam.setViewOffset(innerWidth,innerHeight,-w/2,0,innerWidth,innerHeight); else cam.clearViewOffset();
+  cam.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); }
+fitView(); addEventListener('resize',fitView);
+renderer.setAnimationLoop(t=>{ if(animT) animT(t); if(spin) pivot.rotation.y+=0.005; ctl.update(); renderer.render(scene,cam); });
+window.__amg={scene,meshes,applyExplode,frame,cam,ctl};
+</script></body></html>

@@ -1,6 +1,6 @@
 // Converte a montagem STEP do AMG GT3 em malha para o visor (amg.bin + amg.json), agrupando por subconjunto.
 // Uso (dentro de ferramentas/, depois de `npm install`):
-//   node conv.mjs "../amg-gt3/Turn GT GT3 Complete Assembly.step" ../visor/modelos/amg
+//   node conv.mjs "../../amg-gt3/originais/Turn GT GT3 Complete Assembly.step" ../../amg-gt3/malha/amg
 import fs from 'fs';
 import occt from 'occt-import-js';
 const o = await occt();

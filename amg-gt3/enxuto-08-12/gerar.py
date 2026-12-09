@@ -4,9 +4,9 @@
 Uso:  ~/.venvs/cad/bin/python gerar.py            (gera STLs + pecas.json + conferência + vistas PNG)
 
 Fontes (só leitura):
-  ../../visor/modelos/amg.json + amg.bin  — montagem completa do autor convertida em malha (posições de montagem)
-  ../../amg-gt3/Turn GT GT3 Front Plate.dxf — contorno e furos da chapa (o DXF vem com X espelhado nos splines)
-  ../../amg-gt3/{Left,Right} Grip {Front,Back}.stl — punhos (a malha do punho esq. de trás na montagem está quebrada)
+  ../malha/amg.json + amg.bin  — montagem completa do autor convertida em malha (posições de montagem)
+  ../originais/Turn GT GT3 Front Plate.dxf — contorno e furos da chapa (o DXF vem com X espelhado nos splines)
+  ../originais/{Left,Right} Grip {Front,Back}.stl — punhos (a malha do punho esq. de trás na montagem está quebrada)
 
 Referencial comum: mm, X = direita do piloto, Y = cima, Z = para o piloto, origem no eixo do cubo,
 chapa em Z = -4..0. A montagem do autor já tem X = direita, Y = cima, Z = para o piloto; só translada.
@@ -18,9 +18,9 @@ from shapely.geometry import Polygon, Point, box
 from shapely import affinity
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-CV = os.path.normpath(os.path.join(AQUI, '..', '..'))
-ORIG = os.path.join(CV, 'amg-gt3')
-VIS = os.path.join(CV, 'visor', 'modelos')
+AMG = os.path.normpath(os.path.join(AQUI, '..'))          # amg-gt3/
+ORIG = os.path.join(AMG, 'originais')
+VIS = os.path.join(AMG, 'malha')
 OUT = AQUI
 VISTAS = os.path.join(OUT, 'vistas')
 
