@@ -1,0 +1,635 @@
+{
+ "obs": "Gerado por borboleta.py. Peças no referencial mec; T leva mec → malha (visor) em cada lado, por linhas.",
+ "eixo": {
+  "p": [
+   -7.186424995629232,
+   0,
+   19.57874951973449
+  ],
+  "d": [
+   0,
+   1,
+   0
+  ]
+ },
+ "micro": {
+  "modelo": "Omron SS-5GL / SS-01GL",
+  "eixo_p": [
+   15.533967058495094,
+   -11.3,
+   14.5
+  ],
+  "eixo_d": [
+   1,
+   0,
+   0
+  ],
+  "phi_livre": 4.546075487132839,
+  "dy_embolo": 5.800000000000001,
+  "desl": -0.15,
+  "z_pinos": 6.0,
+  "alav_r": 18.3,
+  "alav_desl": 0.15,
+  "h_eixo": 8.5
+ },
+ "T": {
+  "dir": [
+   1.0,
+   0.0,
+   0.0,
+   -92.26364517211914,
+   0.0,
+   -1.0,
+   0.0,
+   -2.2430660128593445,
+   0.0,
+   0.0,
+   -1.0,
+   -23.296,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "esq": [
+   -1.0,
+   0.0,
+   0.0,
+   -209.9393310546875,
+   0.0,
+   1.0,
+   0.0,
+   -2.2430660128593445,
+   0.0,
+   0.0,
+   -1.0,
+   -23.296,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "ang": {
+  "toque": 10.014963150024414,
+  "clique": 13.678503036499023,
+  "clique_cedo": 11.427640914916992,
+  "clique_tarde": 15.825414657592773,
+  "batente": 15.485931396484375,
+  "ttp": 16.756582260131836,
+  "batente_autor": 19.345306396484375
+ },
+ "braco_pa": 67.3872624201799,
+ "tabela": [
+  [
+   0.0,
+   4.546
+  ],
+  [
+   0.5,
+   4.546
+  ],
+  [
+   1.0,
+   4.546
+  ],
+  [
+   1.5,
+   4.546
+  ],
+  [
+   2.0,
+   4.546
+  ],
+  [
+   2.5,
+   4.546
+  ],
+  [
+   3.0,
+   4.546
+  ],
+  [
+   3.5,
+   4.546
+  ],
+  [
+   4.0,
+   4.546
+  ],
+  [
+   4.5,
+   4.546
+  ],
+  [
+   5.0,
+   4.546
+  ],
+  [
+   5.5,
+   4.546
+  ],
+  [
+   5.99,
+   4.546
+  ],
+  [
+   6.49,
+   4.546
+  ],
+  [
+   6.99,
+   4.546
+  ],
+  [
+   7.49,
+   4.546
+  ],
+  [
+   7.99,
+   4.546
+  ],
+  [
+   8.49,
+   4.546
+  ],
+  [
+   8.99,
+   4.546
+  ],
+  [
+   9.49,
+   4.546
+  ],
+  [
+   9.99,
+   4.546
+  ],
+  [
+   10.49,
+   4.018
+  ],
+  [
+   10.99,
+   3.463
+  ],
+  [
+   11.49,
+   2.907
+  ],
+  [
+   11.99,
+   2.352
+  ],
+  [
+   12.49,
+   1.796
+  ],
+  [
+   12.99,
+   1.24
+  ],
+  [
+   13.49,
+   0.683
+  ],
+  [
+   13.99,
+   0.125
+  ],
+  [
+   14.49,
+   -0.442
+  ],
+  [
+   14.99,
+   -1.011
+  ],
+  [
+   15.49,
+   -1.582
+  ]
+ ],
+ "pecas": [
+  {
+   "arq": "base_inferior.stl",
+   "nome": "Base inferior (impressa) — batente e fixação do SS-5GL",
+   "grupo": "Borboletas (mecanismo)",
+   "mat": "impresso",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    0,
+    0
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "base_superior.stl",
+   "nome": "Base superior (impressa) — ímã Ø12 × 3 embutido",
+   "grupo": "Borboletas (mecanismo)",
+   "mat": "impresso",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    0,
+    45
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "alavanca.stl",
+   "nome": "Alavanca (impressa) — ímã Ø12 × 3 embutido e dente do micro",
+   "grupo": "Borboletas (mecanismo)",
+   "mat": "impresso",
+   "move": "alavanca",
+   "lado": "ambos",
+   "expl": [
+    60,
+    0,
+    45
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "calco_dir.stl",
+   "nome": "Calço direito (impresso) — com rebaixo dos terminais do micro",
+   "grupo": "Calços das borboletas",
+   "mat": "impresso",
+   "move": "fixo",
+   "lado": "dir",
+   "expl": [
+    0,
+    0,
+    0
+   ],
+   "gexpl": "calco"
+  },
+  {
+   "arq": "calco_esq.stl",
+   "nome": "Calço esquerdo (impresso) — com rebaixo dos terminais do micro",
+   "grupo": "Calços das borboletas",
+   "mat": "impresso",
+   "move": "fixo",
+   "lado": "esq",
+   "expl": [
+    0,
+    0,
+    0
+   ],
+   "gexpl": "calco"
+  },
+  {
+   "arq": "pa_dir.stl",
+   "nome": "Pá 488 direita (3 mm)",
+   "grupo": "Pás 488",
+   "mat": "aluminio",
+   "move": "alavanca",
+   "lado": "dir",
+   "expl": [
+    60,
+    0,
+    120
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "pa_esq.stl",
+   "nome": "Pá 488 esquerda (3 mm)",
+   "grupo": "Pás 488",
+   "mat": "aluminio",
+   "move": "alavanca",
+   "lado": "esq",
+   "expl": [
+    60,
+    0,
+    120
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "ima_fixo.stl",
+   "nome": "Ímã fixo — neodímio Ø12 × 3 (N35)",
+   "grupo": "Ímãs",
+   "mat": "ima",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    0,
+    85
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "ima_movel.stl",
+   "nome": "Ímã móvel — neodímio Ø12 × 3 (N35)",
+   "grupo": "Ímãs",
+   "mat": "ima",
+   "move": "alavanca",
+   "lado": "ambos",
+   "expl": [
+    60,
+    0,
+    18
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "micro_corpo.stl",
+   "nome": "Microswitch Omron SS-5GL / SS-01GL — corpo 19,8 × 6,4 × 9,5 e terminais de solda",
+   "grupo": "Microswitch",
+   "mat": "micro",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    32,
+    0,
+    0
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "micro_alavanca.stl",
+   "nome": "Microswitch — alavanquinha de inox (t 0,3 × 3,6)",
+   "grupo": "Microswitch",
+   "mat": "inox",
+   "move": "micro_alavanca",
+   "lado": "ambos",
+   "expl": [
+    32,
+    0,
+    14
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "micro_embolo.stl",
+   "nome": "Microswitch — êmbolo",
+   "grupo": "Microswitch",
+   "mat": "embolo",
+   "move": "micro_embolo",
+   "lado": "ambos",
+   "expl": [
+    32,
+    0,
+    7
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "micro_m2x10_a.stl",
+   "nome": "Micro: M2 × 10 Allen cabeça cilíndrica (furo de báscula)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    55,
+    0,
+    0
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "micro_m2x10_b.stl",
+   "nome": "Micro: M2 × 10 Allen cabeça cilíndrica (furo de regulagem)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    55,
+    0,
+    0
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "micro_porca_a.stl",
+   "nome": "Micro: porca M2 embutida na parede",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    16,
+    0,
+    0
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "micro_porca_b.stl",
+   "nome": "Micro: porca M2 embutida na parede (corre no canal)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    16,
+    0,
+    0
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "eixo_m4x40.stl",
+   "nome": "Eixo: M4 × 40 Allen cabeça cilíndrica (DIN 912)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    55,
+    0
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "eixo_porca.stl",
+   "nome": "Eixo: porca travante M4 (DIN 985)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    -40,
+    0
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "trava_m3x5_a.stl",
+   "nome": "Trava da base superior: M3 × 5 Allen cabeça cilíndrica",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    40,
+    45
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "trava_m3x5_b.stl",
+   "nome": "Trava da base superior: M3 × 5 Allen cabeça cilíndrica",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    -40,
+    45
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "trava_porca_a.stl",
+   "nome": "Trava da base superior: porca M3 comum (DIN 934)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    22,
+    45
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "trava_porca_b.stl",
+   "nome": "Trava da base superior: porca M3 comum (DIN 934)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    -22,
+    45
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "calco_m4_a.stl",
+   "nome": "Calço: M4 × 40 Allen cabeça chata (DIN 7991), pela frente da chapa",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    0,
+    0
+   ],
+   "gexpl": "frente"
+  },
+  {
+   "arq": "calco_m4_b.stl",
+   "nome": "Calço: M4 × 40 Allen cabeça chata (DIN 7991), pela frente da chapa",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    0,
+    0
+   ],
+   "gexpl": "frente"
+  },
+  {
+   "arq": "calco_porca_a.stl",
+   "nome": "Calço: porca travante M4 presa no alojamento da base",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    0,
+    22
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "calco_porca_b.stl",
+   "nome": "Calço: porca travante M4 presa no alojamento da base",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "fixo",
+   "lado": "ambos",
+   "expl": [
+    0,
+    0,
+    22
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "pa_m3x12_a.stl",
+   "nome": "Pá: M3 × 12 Allen cabeça chata (DIN 7991)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "alavanca",
+   "lado": "ambos",
+   "expl": [
+    60,
+    0,
+    150
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "pa_m3x12_b.stl",
+   "nome": "Pá: M3 × 12 Allen cabeça chata (DIN 7991)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "alavanca",
+   "lado": "ambos",
+   "expl": [
+    60,
+    0,
+    150
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "pa_porca_a.stl",
+   "nome": "Pá: porca travante M3 (DIN 985)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "alavanca",
+   "lado": "ambos",
+   "expl": [
+    60,
+    0,
+    18
+   ],
+   "gexpl": "mec"
+  },
+  {
+   "arq": "pa_porca_b.stl",
+   "nome": "Pá: porca travante M3 (DIN 985)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "move": "alavanca",
+   "lado": "ambos",
+   "expl": [
+    60,
+    0,
+    18
+   ],
+   "gexpl": "mec"
+  }
+ ]
+}

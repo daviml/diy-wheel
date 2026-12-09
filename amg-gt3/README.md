@@ -32,6 +32,38 @@ comprimento, a menor folga até a borboleta é 5,7 mm (Base Bottom/Base Top) e 6
 e a medida da rosca dos 6 furos da frente (supõe M5 × 8); o lado da base (o modelo mantém 6 × Ø70 com defasagem de 30° e
 um furo grande de Ø56 no meio, ≈ 70 % do Ø78 do núcleo, com 4,25 mm de parede até os furos de Ø70 — a confirmar).
 
+**09/12/2026 — borboletas 1:1 com peças fáceis de comprar** (`borboleta.py`, saída em `modelos/borboleta/` e
+`imprimir/`). O micro e os ímãs do autor foram trocados por modelos comuns do AliExpress e as peças impressas foram
+redesenhadas em volta deles:
+
+- **Microswitch Omron SS-5GL / SS-01GL** (datasheet da série SS): corpo 19,8 × 6,4 × 9,5, dois furos de Ø2,35 a 9,5 mm,
+  alavanquinha de inox com a ponta a 14,5 mm do primeiro furo, clique com a ponta a 8,8 ± 0,8 mm acima dos furos. O
+  D2HW-BR213MR do autor não se acha no AliExpress (e o sólido dele no CAD nem era o modelo com alavanquinha).
+- **Fixação:** 2 × M2 × 10 por fora, com porcas M2 embutidas na parede da base inferior. Um furo é redondo e o outro é
+  um rasgo de ±0,7: o micro bascula e a ponta da alavanquinha sobe ou desce ±1,07 mm, o que cobre a tolerância do clique.
+- **Dente na alavanca** (1,5 mm) que toca só a ponta da alavanquinha. Sem ele, depois do clique a alavanca apertaria a
+  lâmina perto do eixo dela.
+- **Curso:** encosta no micro a 10,0°, clica a 13,7° (16,1 mm na ponta da pá) e bate no batente a 15,5° (18,2 mm). O
+  batente é um ressalto de 1,33 mm na base inferior; o do autor só segurava a 19,35°.
+- **Ímãs: neodímio Ø12 × 3 N35, embutidos.** Bolsos de Ø12,2 com fundo de 0,75; o ímã fica abaixo da face nas duas
+  peças (no autor ficava até 1,8 mm para fora). Os ímãs ficam a 1,62 mm um do outro; força calculada ≈ 1,07 kgf, contra
+  ≈ 1,25 kgf do 7/16" × 3/16" do autor.
+- **Parafusos, sem arruela nem rolamento:** eixo M4 × 40 cabeça cilíndrica + porca travante; trava da base superior
+  2 × M3 × 5 + porca M3 comum (M3 × 6 encostaria na alavanca); calço 2 × **M4 × 40** cabeça chata + porca travante
+  presa no alojamento sextavado da base (o M4 × 35 do autor entra só 3,3 mm na porca e não chega ao nylon); pá
+  2 × M3 × 12 cabeça chata + porca travante. As "arruelas" que apareciam no visor eram o anel de nylon das porcas.
+- **Calço:** rebaixo de 3 mm sob os terminais de solda do micro. No volante o calço encosta na chapa (o autor deixava
+  0,32 mm de vão) e a base assenta reta (no CAD do autor estava 0,78° torta).
+- **Mesmas peças nos dois lados:** o mecanismo esquerdo é o direito girado 180°, não espelhado. Só calço e pá têm lado.
+  As pás são de alumínio de 3 mm, cortadas.
+- **Folgas** (todas em `modelos/borboleta/conferencia.txt`, sem falhas): furos M4 Ø4,4/4,5; M3 Ø3,2/3,5; M2 Ø2,4;
+  alavanca 0,2 por lado dentro da base superior; no batente o conjunto móvel fica a 6,2 mm do cubo.
+
+**A conferir com a peça na mão:** a posição do eixo da alavanquinha do micro e a altura livre da ponta (tirei do desenho
+do datasheet e das cotas de clique; o datasheet só dá o máximo de 13,6); se vier uma cópia (KW11/KW12), medir a altura
+do clique. O rasgo de regulagem existe para absorver essas diferenças. Conferir também o diâmetro real do ímã (bolso de
+12,2) e o botão de 12 mm ao lado do micro (o conjunto fixo passa a 3,7 mm do botão antigo do autor).
+
 ## Compras
 
 **Botões (09/12/2026):** 10 × botão de metal 12 mm, **cabeça alta**, anel de LED, 3–6 V, momentâneo.
@@ -51,6 +83,9 @@ Tudo do AMG GT3 fica aqui (mudado de `comparativo-volantes/` em 09/12/2026):
 | `originais/` | Arquivos do autor (STEP, STL, F3Z, DXF da chapa, PDF da página). Mesmo conteúdo do zip `turn-amg-gt3-diy-sim-racing-wheel-model_files.zip` (conferido arquivo por arquivo). |
 | `malha/amg.bin` + `amg.json` | Montagem completa convertida em malha (136 peças, posições do autor), feita por `../comparativo-volantes/ferramentas/conv.mjs`. Lida pelo visor daqui, pelo `gerar.py`, pelo enxuto e pelo visor do comparativo. |
 | `modelos/` | Peças novas deste projeto (chapa refurada, cubo do Vectra, parafusos do cubo), geradas por `gerar.py`. |
+| `borboleta.py` | Borboletas 1:1: peças impressas alteradas, microswitch, ímãs, parafusos, conferência de folgas. |
+| `modelos/borboleta/` | Saída do `borboleta.py` para o visor (STL no referencial do mecanismo + `borboleta.json`), `conferencia.txt` e `corte.png`. |
+| `imprimir/` | STL e STEP das peças das borboletas já na posição de imprimir, com `LEIA-ME.md` (orientação, ajustes, compras). |
 | `visor/` | Visor só do AMG (porta 8768). |
 | `enxuto-08-12/` | Primeira versão enxuta, feita no comparativo de 08/12 (chapa 4 mm no cubo curto, botões de 16 mm, calço no lugar do Shifter Spacer), com `NOTAS.md` e o próprio `gerar.py`. Serve de referência; continua aparecendo no visor `comparativo-volantes/visor/enxuto.html`. |
 
@@ -64,6 +99,12 @@ node conv.mjs "../../amg-gt3/originais/Turn GT GT3 Complete Assembly.step" ../..
 
 ```bash
 ~/.venvs/cad/bin/python amg-gt3/gerar.py
+```
+
+Borboletas (leva uns 4 minutos; grava STL, JSON do visor, arquivos de impressão e a conferência):
+
+```bash
+~/.venvs/cad/bin/python amg-gt3/borboleta.py
 ```
 
 ## Visor
@@ -80,3 +121,6 @@ three.js vem do CDN, precisa de internet.
   o conector e a placa traseira; as borboletas abrem por partes (base, alavanca, ímãs, microswitch, parafusos no
   próprio eixo). Os deslocamentos estão na função `explodeOffset` do `visor/index.html`.
 - **Clique numa peça** para ver nome, grupo e medidas; a lista de grupos liga e desliga cada conjunto.
+- **Puxar borboleta:** o controle leva do repouso ao batente (15,5°) e mostra quando encosta no micro, quando clica e
+  quando bate; "Puxar" anima ida e volta; dá para mexer um lado só. O botão "Borboleta" aproxima no mecanismo.
+- Peças impressas (mecanismo, calços, punhos) em preto; micro, ímãs e parafusos nas cores reais.
