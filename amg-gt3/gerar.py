@@ -36,11 +36,17 @@ ANG = [np.radians(90 + 60 * k) for k in range(6)]          # um furo às 12h (co
 ANG_BASE = [a + np.radians(30) for a in ANG]               # A MEDIR: defasagem dos 6 × 70 da base
 FURO_M5 = 5.5
 
-# ---- cubo curto do Vectra (mesmos números do diy-dd/viewer: P.lowv) ----
-ABA_R, ABA_E, CORPO_R, COMP, FUNDO_E, OCO_R, MIOLO_R = 41.0, 7.0, 36.0, 45.0, 6.0, 30.0, 24.0
-FRENTE_FURO_R = 26.0  # A MEDIR: furo do meio na face da frente (aba). Os M5 em Ø64 precisam de parede por dentro;
-                      # com o oco de Ø60 do diy-dd os furos rasgavam 0,5 mm para dentro do oco (visto em 09/12)
-FUNDO_R = 41.0      # A MEDIR: aba do fundo; com corpo Ø72 os 6 × Ø70 da base não caberiam, então o fundo tem aba igual à da frente
+# ---- cubo do Vectra real: Lowv 01 (fotos e medidas do anúncio, 09/12/2026) ----
+# Ø82 × 54, frente 6 × M5 em Ø64. Núcleo de alumínio (face da frente com recorte em estrela: 6 ressaltos por dentro
+# dos furos e 6 rasgos entre eles) dentro de uma capa preta com frisos.
+DIAM, COMP = 82.0, 54.0
+NUC_R = 39.0           # núcleo de alumínio; a capa vai de 39 a 41
+ABERT_R = 28.5         # recorte da face (A MEDIR): círculo base
+RESS_R, RESS_L = 25.0, 13.0   # ressaltos sob cada furo (parede dos M5): até r 25, 13 mm de largura
+RASGO_R, RASGO_L = 34.0, 9.0  # rasgos entre furos: até r 34, 9 mm de largura
+FACE_E = 8.0           # profundidade da rosca M5 na face (A MEDIR)
+FUNDO_E = 8.0          # fundo do lado da base (A MEDIR)
+FUNDO_FURO_R = 28.0   # furo do meio no fundo (lado da base): Ø56 ≈ 70 % do Ø78 do núcleo; 4,25 mm de parede até os furos de Ø70
 
 def mf_de(tm): return mf.Manifold(mf.Mesh(vert_properties=np.asarray(tm.vertices, np.float32), tri_verts=np.asarray(tm.faces, np.uint32)))
 def tm_de(m): g = m.to_mesh(); return trimesh.Trimesh(np.asarray(g.vert_properties)[:, :3], np.asarray(g.tri_verts))
@@ -68,17 +74,42 @@ def gera_chapa():
     assert removidos == 4 * (len(zs) - 1), removidos
     return tot
 
+def _abertura():
+    """Recorte da face da frente (e das paredes por dentro), no plano XY com centro em C."""
+    q = Point(0, 0).buffer(ABERT_R, 96)
+    for a in ANG:
+        t = Polygon([(RESS_R, -RESS_L / 2 + 1.5), (ABERT_R + 2, -RESS_L / 2 - 1), (ABERT_R + 2, RESS_L / 2 + 1), (RESS_R, RESS_L / 2 - 1.5)])
+        q = q.difference(affinity.rotate(t, a, origin=(0, 0), use_radians=True))
+    for a in ANG_BASE:
+        r = Polygon([(ABERT_R - 2, -RASGO_L / 2), (RASGO_R, -RASGO_L / 2), (RASGO_R, RASGO_L / 2), (ABERT_R - 2, RASGO_L / 2)])
+        q = q.union(affinity.rotate(r, a, origin=(0, 0), use_radians=True))
+    return q
+
 def gera_cubo():
+    """Núcleo de alumínio do Lowv 01."""
     z1 = Z_TRAS; z0 = z1 - COMP
-    perfil = [(MIOLO_R, 0), (FUNDO_R, 0), (FUNDO_R, FUNDO_E), (CORPO_R, FUNDO_E), (CORPO_R, COMP - ABA_E), (ABA_R, COMP - ABA_E),
-              (ABA_R, COMP), (FRENTE_FURO_R, COMP), (FRENTE_FURO_R, COMP - ABA_E), (OCO_R, COMP - ABA_E), (OCO_R, FUNDO_E), (MIOLO_R, FUNDO_E)]
-    cs = mf.CrossSection([np.array(perfil)])
-    c = mf.Manifold.revolve(cs, 128).translate((C[0], C[1], z0))
-    for a in ANG:       # frente: 6 × M5 roscados em Ø64 (passantes na aba)
-        c = c - cil(2.5, z1 - ABA_E - 1, z1 + 1, C[0] + FURACAO_VOL / 2 * np.cos(a), C[1] + FURACAO_VOL / 2 * np.sin(a), 24)
+    c = cil(NUC_R, z0, z1, n=128)
+    ab = _abertura()
+    cs = mf.CrossSection([np.asarray(ab.exterior.coords[:-1])], mf.FillRule.EvenOdd)
+    c = c - mf.Manifold.extrude(cs, COMP - FUNDO_E + 1).translate((0, 0, z0 + FUNDO_E))
+    c = c - cil(FUNDO_FURO_R, z0 - 1, z0 + FUNDO_E + 1, n=128)                   # furo grande do fundo
+    c = c.translate((C[0], C[1], 0))
+    for a in ANG:       # frente: 6 × M5 roscados em Ø64
+        c = c - cil(2.5, z1 - FACE_E, z1 + 1, C[0] + FURACAO_VOL / 2 * np.cos(a), C[1] + FURACAO_VOL / 2 * np.sin(a), 24)
     for a in ANG_BASE:  # base: 6 × Ø5,5 em Ø70 no fundo
         c = c - cil(2.75, z0 - 1, z0 + FUNDO_E + 1, C[0] + FURACAO_BASE / 2 * np.cos(a), C[1] + FURACAO_BASE / 2 * np.sin(a), 24)
     return c
+
+def gera_capa():
+    """Capa preta Ø82 × 54 com frisos; t = distância a partir da face da frente."""
+    z1 = Z_TRAS; R = DIAM / 2
+    perfil_t = [(0, R - 0.6), (0.6, R), (6, R), (6.6, R - 1.2), (7.6, R - 1.2), (8.2, R), (19.5, R), (20.1, R - 1.0), (21.3, R - 1.0),
+                (21.9, R), (33.5, R), (34.1, R - 1.0), (35.3, R - 1.0), (35.9, R), (45, R), (COMP - 0.6, R - 1.6), (COMP, R - 2.0)]
+    pts = [(NUC_R, COMP)] + [(r, COMP - t) for t, r in perfil_t] + [(NUC_R, 0)]
+    pts = [(r, h) for r, h in pts]
+    cs = mf.CrossSection([np.array(pts[::-1])])
+    if cs.area() < 0: cs = mf.CrossSection([np.array(pts)])
+    return mf.Manifold.revolve(cs, 160).translate((C[0], C[1], z1 - COMP))
 
 def gera_parafusos():
     # ISO 7380 M5 × 10: cabeça Ø9,5 × 2,75 (abaulada, aqui em 3 degraus), sextavado interno 3 mm, haste 10 mm
@@ -112,11 +143,11 @@ def conferir(pecas):
 REMOVIDAS = {96, 97, 91} | set(range(40, 52)) | {1, 89, 90} | set(range(20, 40))
 
 if __name__ == '__main__':
-    pecas = {'chapa': gera_chapa(), 'cubo_vectra': gera_cubo(), 'parafusos_cubo': gera_parafusos()}
+    pecas = {'chapa': gera_chapa(), 'cubo_vectra': gera_cubo(), 'cubo_capa': gera_capa(), 'parafusos_cubo': gera_parafusos()}
     for n, m in pecas.items():
         tm = tm_de(m); tm.export(os.path.join(OUT, n + '.stl'))
         print(f'{n}.stl: {m.volume() / 1000:.1f} cm³, sólido válido (manifold)={m.status() == mf.Error.NoError}, corpos={len(m.decompose())}, caixa={np.round(tm.extents, 1)}')
-    a, b = pecas['chapa'], pecas['cubo_vectra']
+    a, b = pecas['chapa'], pecas['cubo_vectra'] + pecas['cubo_capa']
     print('chapa × cubo (volume comum, mm³):', round((a ^ b).volume(), 3))
     print('chapa × parafusos (mm³):', round((a ^ pecas['parafusos_cubo']).volume(), 3), ' cubo × parafusos (mm³):', round((b ^ pecas['parafusos_cubo']).volume(), 3))
     print('interferência zero com as peças que ficaram' if conferir(pecas) else 'HÁ INTERFERÊNCIA')

@@ -38,13 +38,14 @@ const MAT = {
  'Punhos':                 mat({color:0x3a3a40, roughness:.95}),
  'Botões':                 mat({color:0x26272b, roughness:.4}),
  'Eletrônica (BU0836A)':   mat({color:0x1f7a4d, roughness:.5}),
- 'Cubo do Vectra (6 × 64 / 6 × 70)': mat({color:0xb8bcc2, metalness:.9, roughness:.3}),
+ 'Cubo do Vectra (Lowv 01, Ø82 × 54)': mat({color:0xc9cdd2, metalness:.85, roughness:.35}),
  'Espaçadores das borboletas': mat({color:0x45464a, roughness:.6}),
  'Borboletas (mecanismo)': mat({color:0xc0392b, roughness:.45}),
- 'Pás 488':                mat({color:0x2c3e50, metalness:.4, roughness:.35}),
+ 'Pás 488':                mat({color:0x8d939b, metalness:.55, roughness:.45}),   // alumínio, igual à chapa
  'Ímãs e microswitch':     mat({color:0xd4a017, metalness:.6, roughness:.4}),
  'Parafusos e porcas':     mat({color:0x777a80, metalness:.9, roughness:.35}),
 };
+const MAT_CAPA = mat({color:0x1c1d20, roughness:.7});
 const hiMat = mat({color:0x3daee9, emissive:0x0b3a55, roughness:.4});
 
 // Centro do círculo dos M5 do cubo; X = direita, Y = cima, Z = para o piloto (frente do volante).
@@ -140,15 +141,16 @@ const meshes = [], groups = {};
 // Mesma lista da REMOVIDAS do amg-gt3/gerar.py. A chapa (#0) é trocada pela refurada (modelos/chapa.stl).
 const REMOVIDAS = new Set([96,97,91,1,89,90, ...Array.from({length:12},(_,k)=>40+k), ...Array.from({length:20},(_,k)=>20+k)]);
 const stl = new STLLoader(), NOVAS = {};
-await Promise.all(['chapa','cubo_vectra','parafusos_cubo'].map(async n=>{ NOVAS[n]=await stl.loadAsync('../modelos/'+n+'.stl'); }));
-function addMesh(g, grp, label, off, i, name=''){
+await Promise.all(['chapa','cubo_vectra','cubo_capa','parafusos_cubo'].map(async n=>{ NOVAS[n]=await stl.loadAsync('../modelos/'+n+'.stl'); }));
+function addMesh(g, grp, label, off, i, name='', mt=MAT[grp]){
   g.computeBoundingBox(); const bb=g.boundingBox;
   const info = {name, center:bb.getCenter(new THREE.Vector3()), size:bb.getSize(new THREE.Vector3())};
-  const m = new THREE.Mesh(g, MAT[grp]); m.userData = {i, grp, label, info, off, mat: MAT[grp]};
+  const m = new THREE.Mesh(g, mt); m.userData = {i, grp, label, info, off, mat: mt};
   root.add(m); meshes.push(m); (groups[grp]??=[]).push(m); return m; }
 for(const n in NOVAS) NOVAS[n].computeVertexNormals();
 addMesh(NOVAS.chapa, 'Chapa frontal', 'Chapa frontal refurada: 6 × Ø5,5 em Ø64 (cubo do Vectra)', new THREE.Vector3(0,0,0), 'chapa.stl');
-addMesh(NOVAS.cubo_vectra, 'Cubo do Vectra (6 × 64 / 6 × 70)', 'Cubo curto do Vectra: aba Ø82 × 7, corpo Ø72, 45 mm; frente 6 × M5 em Ø64, base 6 × Ø70', new THREE.Vector3(0,0,-90), 'cubo_vectra.stl');
+addMesh(NOVAS.cubo_vectra, 'Cubo do Vectra (Lowv 01, Ø82 × 54)', 'Cubo Lowv 01 — núcleo de alumínio: frente 6 × M5 em Ø64 (recorte em estrela), base 6 × Ø70', new THREE.Vector3(0,0,-90), 'cubo_vectra.stl');
+addMesh(NOVAS.cubo_capa, 'Cubo do Vectra (Lowv 01, Ø82 × 54)', 'Cubo Lowv 01 — capa preta Ø82 × 54 com frisos', new THREE.Vector3(0,0,-90), 'cubo_capa.stl', '', MAT_CAPA);
 addMesh(NOVAS.parafusos_cubo, 'Parafusos e porcas', '6 × M5 × 10 cabeça abaulada (chapa → aba do cubo, rosca no cubo)', new THREE.Vector3(0,0,70), 'parafusos_cubo.stl');
 meta.forEach((p,i)=>{
   if(i===0 || REMOVIDAS.has(i)) return;

@@ -22,9 +22,25 @@ aba Ø82 × 7 encostada atrás da chapa, corpo Ø72, 45 mm, **frente 6 × M5 em 
 A face da frente do cubo agora tem furo do meio de Ø52 nos 7 mm da aba (parede de 3,5 mm por dentro dos furos);
 o Ø82 de fora continua. Furos da chapa e do cubo conferidos: mesmos 6 centros.
 
-**A medir no cubo real:** o Ø do furo do meio na face da frente (o modelo usa 52); se os 6 × M5 da frente são roscados (o modelo supõe que sim) e a profundidade da rosca; o Ø do
-corpo (72 é estimado); o fundo do lado da base. Com corpo Ø72 os furos de Ø70 não cabem, então o modelo tem uma aba
-Ø82 × 6 no fundo; a defasagem entre os furos de 64 e os de 70 (o modelo usa 30°).
+**Cubo real (09/12, fotos do anúncio): Lowv 01, Ø82 × 54, frente 6 × M5 em Ø64.** Compatível com a chapa refurada
+(mesmos 6 furos em Ø64, um às 12 h). O modelo agora tem duas peças: núcleo de alumínio (`cubo_vectra.stl`, Ø78, face da
+frente com recorte em estrela: 6 ressaltos por dentro dos furos e 6 rasgos entre eles), capa preta com frisos
+(`cubo_capa.stl`, Ø82 × 54); o fio da buzina foi tirado. Mesmo com Ø82 em todo o
+comprimento, a menor folga até a borboleta é 5,7 mm (Base Bottom/Base Top) e 6,0 mm (Shifter Spacer).
+
+**A medir no cubo real:** o recorte da face (o modelo usa círculo Ø57, ressaltos até Ø50, rasgos até Ø68); a profundidade
+e a medida da rosca dos 6 furos da frente (supõe M5 × 8); o lado da base (o modelo mantém 6 × Ø70 com defasagem de 30° e
+um furo grande de Ø56 no meio, ≈ 70 % do Ø78 do núcleo, com 4,25 mm de parede até os furos de Ø70 — a confirmar).
+
+## Compras
+
+**Botões (09/12/2026):** 10 × botão de metal 12 mm, **cabeça alta**, anel de LED, 3–6 V, momentâneo.
+Escolhido: [T-Button Switches Store, item 1005007561966074](https://pt.aliexpress.com/item/1005007561966074.html),
+variação **GTHX-R** (GTHX = cabeça alta; HX = cabeça plana), **3-6V**, **5 pcs**, **Momentary reset** — comprar
+2 pacotes. Preço visto: R$ 21,03 o pacote de 5 (R$ 16,29 com o desconto de novo usuário), frete grátis, mais
+impostos estimados. Alternativa: [Beisais, item 1005007611442937](https://pt.aliexpress.com/item/1005007611442937.html)
+("cabeça estendida", Red, 3-9V, 12mm, Self Reset) a R$ 9,23 cada com 10 ou mais, frete grátis.
+Furo da chapa para esses botões: Ø12,3 (hoje o modelo tem Ø13,6, do autor).
 
 ## O que tem nesta pasta
 
