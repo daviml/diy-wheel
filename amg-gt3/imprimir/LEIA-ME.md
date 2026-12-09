@@ -5,13 +5,12 @@ posição de imprimir**, com a face de apoio em Z = 0. Os `.step` são as mesmas
 
 | Arquivo | Qtde | Tamanho | Como imprimir |
 |---|---|---|---|
-| `base_inferior.stl` | 2 | 24,4 × 32,9 × 28,1 | Fundo na mesa (a face que encosta no calço). Sem suporte. |
+| `base_inferior.stl` | 2 | 24,4 × 32,9 × 53,5 | Base e calço numa peça só. Em pé, com a face da chapa na mesa. Sem suporte. |
 | `base_superior.stl` | 2 | 44,8 × 26,6 × 10,2 | Face do ímã na mesa (bolso virado para baixo). Sem suporte: o teto do bolso é uma ponte de 12 mm. |
 | `alavanca.stl` | 2 | 53,3 × 17,3 × 17,6 | Deitada de lado, com o lado do dente na mesa. O furo do eixo fica em pé (sai redondo) e as camadas correm ao longo da alavanca, que é o sentido do esforço. Sem suporte. |
-| `calco_dir.stl` / `calco_esq.stl` | 1 + 1 | 31,8 × 25,4 × 25,4 | Face da chapa na mesa, rebaixo do microswitch para cima. Sem suporte. |
 
-As três peças do mecanismo são iguais nos dois lados (o lado esquerdo é o direito girado, não espelhado). Só o calço e
-a pá têm direita e esquerda. As pás são de alumínio de 3 mm, cortadas, não impressas.
+As três peças do mecanismo são iguais nos dois lados (o lado esquerdo é o direito girado, não espelhado). Só a pá
+tem direita e esquerda. As pás são de alumínio de 3 mm, cortadas, não impressas.
 
 **Ajuste sugerido:** PETG ou ABS/ASA (PLA amolece no carro ou no sol), bico 0,4, camada 0,2, 4 paredes, 40 % ou mais de
 preenchimento; a alavanca e a base superior podem ir a 100 %, são pequenas.
@@ -28,9 +27,12 @@ preenchimento; a alavanca e a base superior podem ir a 100 %, são pequenas.
 - **Batente na base inferior:** ressalto de 1,33 mm no topo da parede. A alavanca para em 15,5° (antes 19,35°).
 - **Ímãs embutidos:** bolsos de Ø12,2 para ímã Ø12 × 3, com fundo de 0,75 mm. O ímã fica 0,25 mm (base superior) e
   0,8 mm (alavanca) abaixo da face; no projeto do autor ficava 1,2 a 1,8 mm para fora.
-- **Calço:** rebaixo de 3 mm sob os terminais de solda do microswitch.
-- **Parafusos do calço na vertical:** os 2 M4 ficam um acima do outro, a 16 mm (no autor: lado a lado a 8 mm, cabeças
-  coladas). Mudam os furos da base inferior, do calço e da chapa; cada porca tem o próprio alojamento sextavado.
+- **Base inferior e calço numa peça só:** o calço (Shifter Spacer) deixou de existir como peça. O contorno de fora da
+  base inferior desce reto 25,4 mm até a chapa e os arredondados do fundo da base foram preenchidos, então a parede é
+  lisa de cima a baixo. Por dentro nada mudou. O recorte do botão e a aba sob o microswitch sumiram: os terminais de
+  solda ficam soltos ao lado do bloco, a 25 mm da chapa. A peça é igual nos dois lados.
+- **Parafusos da chapa na vertical:** os 2 M4 ficam um acima do outro, a 16 mm (no autor: lado a lado a 8 mm, cabeças
+  coladas). Mudam os furos da base inferior e da chapa; cada porca tem o próprio alojamento sextavado.
 
 ## Montagem do microswitch
 
@@ -62,7 +64,7 @@ preenchimento; a alavanca e a base superior podem ir a 100 %, são pequenas.
 | Parafuso **M2 × 10** Allen cabeça cilíndrica (DIN 912) | 4 | microswitch |
 | Porca **M2** comum (DIN 934) | 4 | por dentro da base inferior, embutidas na face interna da parede |
 | Parafuso **M4 × 40** Allen cabeça cilíndrica (DIN 912), de preferência meia rosca | 2 | eixo |
-| Parafuso **M4 × 40** Allen cabeça chata (DIN 7991) | 4 | chapa → calço → base inferior |
+| Parafuso **M4 × 40** Allen cabeça chata (DIN 7991) | 4 | chapa → base inferior (atravessa o pé de 25,4 mm) |
 | Porca travante **M4** (DIN 985) | 6 | 2 dos eixos + 4 presas no fundo da base inferior (2 por lado, na vertical) |
 | Parafuso **M3 × 5** Allen cabeça cilíndrica (DIN 912) | 4 | trava da base superior (não usar M3 × 6: encosta na alavanca) |
 | Porca **M3** comum (DIN 934) | 4 | alojamento sextavado da base superior |
@@ -72,4 +74,4 @@ preenchimento; a alavanca e a base superior podem ir a 100 %, são pequenas.
 Nenhuma arruela, nenhum rolamento. Os kits de ímã e de microswitch vêm com 5 a 10 peças: sobram reservas.
 
 A conferência completa, com todos os números, está em `../modelos/borboleta/conferencia.txt`; os cortes que mostram
-os M4 do calço na vertical e as porcas M2 por dentro, em `../modelos/borboleta/corte.png` (refeito por `corte.py`).
+os M4 da chapa na vertical e as porcas M2 por dentro, em `../modelos/borboleta/corte.png` (refeito por `corte.py`).

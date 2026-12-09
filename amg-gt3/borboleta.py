@@ -9,17 +9,17 @@ Parte dos STEP do autor (originais/Turn 3d Shifter Assembly (STEP).step e os doi
 - prende o microswitch real (Omron SS-5GL / SS-01GL, comum no AliExpress) com 2 × M2 por fora e porcas por dentro da carcaça,
   com um dos furos em rasgo para regular o ponto do clique;
 - cria o batente da alavanca e o dente que toca só a ponta da alavanquinha do micro;
-- rebaixa o calço sob os terminais de solda do microswitch;
+- funde o calço (Shifter Spacer) na base inferior: uma peça só, com o contorno de fora da base descendo reto até a chapa;
 - modela o microswitch pelo datasheet da Omron (série SS, en-ss.pdf), os ímãs e cada parafuso e porca por norma;
 - confere folgas e interferências no curso todo e grava STL, JSON do visor e arquivos de impressão.
 
-Referencial "mec" (mecanismo, mm): origem no meio dos dois furos M4 do fundo do Base Bottom, na face que
-encosta no calço. +Z sai do calço (para trás do volante), +X vai do eixo para a ponta da pá, Y é o eixo de giro.
+Referencial "mec" (mecanismo, mm): origem no meio dos dois furos M4 do fundo do Base Bottom do autor, na face que
+encostava no calço (hoje é onde o pé começa; a chapa fica em Z = −25,4). +Z sai da chapa (para trás do volante), +X vai do eixo para a ponta da pá, Y é o eixo de giro.
 Puxar a borboleta = rotação positiva em torno de +Y (a ponta desce, na direção da chapa).
 """
 import json, math, os, sys
 import numpy as np
-from build123d import (Axis, Box, Cylinder, Cone, GeomType, Location, Plane, Pos, Rot, Solid, Compound,
+from build123d import (Axis, Box, Cylinder, Cone, GeomType, Location, Plane, Polygon, Pos, Rot, Solid, Compound,
                        RegularPolygon, extrude, import_step, export_stl, export_step, Vector, Sphere, Align)
 from OCP.BRepExtrema import BRepExtrema_DistShapeShape
 
@@ -41,14 +41,13 @@ RASGO = 0.7                     # ± curso do furo de regulagem (o micro bascula
 BOLSO_PORCA = (4.2, 2.2)        # alojamento da porca M2 na face de DENTRO da parede (por dentro da carcaça): entre faces × fundo
 ENTRADA_PORCA = 2.6             # o sextavado do alojamento continua isto para dentro da cavidade (abre o canto arredondado e o piso): a porca M2 entra reta
 CALCO_DY = 8.0                  # os 2 M4 do calço ficam na VERTICAL (ao longo do eixo de giro), em Y = ±8: 16 mm entre centros (o autor: lado a lado, a 8 mm, cabeças coladas)
-FURO_M4 = 4.5                   # furo passante dos M4 do calço (chapa, calço e fundo da base)
+FURO_M4 = 4.5                   # furo passante dos M4 que prendem a base na chapa (chapa e base inferior, de ponta a ponta do pé)
 BOLSO_M4 = 7.2                  # alojamento sextavado das porcas travantes M4 no piso da base: entre faces
 FURO_M2 = 2.4                   # furo passante do M2 na parede
 DENTE_Z = 14.14                 # face de baixo do dente da alavanca, com a alavanca no batente (clique 0,66 mm antes)
 DENTE_X = (13.2, 17.9)          # o dente cobre a largura da lâmina (3,6) com 0,5 de sobra de cada lado
 DENTE_Y0, DENTE_R = 5.8, 1.2    # começa em Y 5,8 com canto arredondado; vai até a face lateral da alavanca
-REBAIXO_CALCO = 3.0             # rebaixo do calço sob os terminais do microswitch (eles descem 0,4 abaixo do topo do calço)
-CHAPA_E, CALCO_H = 4.5, 25.4    # espessura da chapa e altura do calço
+CHAPA_E, CALCO_H = 4.5, 25.4    # espessura da chapa e altura do pé da base (o antigo calço, agora fundido na base inferior: uma peça só)
 
 # Microswitch Omron SS-5GL / SS-01GL (alavanca articulada, terminais de solda) — datasheet da série SS (en-ss.pdf).
 # u = ao longo do corpo, a partir do furo do lado do eixo da alavanquinha; v = altura acima do centro dos furos.
@@ -233,6 +232,7 @@ class Mec:
         self.y_alav = planos(lv, (0, 1, 0), 50)[-1][0]
         ft = cilindros(bt, 3.5)[0][2]; self.trava = (float(ft[0]), float(ft[2]))
         self.pecas = {}; self.info = {}
+        self._pe = self.pe()
         self._impressas(); self._micro(); self._fixadores()
 
     def gira(self, s, ang): return s.rotate(self.EIXO, ang) if ang else s
@@ -249,17 +249,43 @@ class Mec:
         self.info['bolso_' + nome] = dict(eixo=a, piso=piso, prof=float((face - piso) @ u), d_autor=d, prof_autor=L)
         return um_solido(novo, nome), um_solido(ima, 'ima')
 
+    def pe(self):
+        """Pé da base: o antigo calço, agora continuação da base inferior. O contorno de fora da base (o do piso: retângulo de cantos
+        chanfrados, com o recuo de trás por onde a alavanca passa) desce reto até a chapa, e os arredondados do fundo da base
+        são preenchidos para a parede ficar lisa de cima a baixo. Não mexe em nada de dentro da base."""
+        b = self.AUT['BaseBottom']; bx = b.bounding_box(); X0, X1, Y = bx.min.X, bx.max.X, bx.max.Y
+        fx0, fx1, fy0, fy1 = planos(b, (0, 0, -1), 400)[0][2][:4]                      # face de apoio do autor (z = 0): sem os arredondados
+        ch = Y - fy1                                                                   # chanfro de 0,5 das arestas
+        eixo_y = [c for c in cilindros(b, 8.0) if abs(c[1][1]) > 0.99]                 # arredondados R4 do fundo, dos dois lados
+        z_dir = max(c[2][2] for c in eixo_y if c[2][0] > 0); z_tras = max(c[2][2] for c in eixo_y if c[2][0] < 0)
+        vert = sorted((c for c in cilindros(b, 8.0) if abs(c[1][2]) > 0.99 and c[2][0] < X0), key=lambda c: c[2][1])   # cantos R4 do recuo de trás
+        assert len(vert) == 2 and abs(vert[0][2][1] + vert[1][2][1]) < 0.01 and abs(vert[0][2][0] + 4 - fx0) < 0.01, vert
+        cx, yn = float(vert[0][2][0]), float(vert[1][2][1])
+        pts = [(X0 + ch, -Y), (X1 - ch, -Y), (X1, -Y + ch), (X1, Y - ch), (X1 - ch, Y), (X0 + ch, Y), (X0, Y - ch), (X0, -Y + ch)]
+        def prisma(z0, z1):
+            p = Pos(0, 0, z0) * extrude(Polygon(*pts, align=None), z1 - z0)
+            return p - (caixa(X0 - 2, fx0, -yn, yn, z0 - 1, z1 + 1) + cil(8.0, (cx, -yn, z0 - 1), (cx, -yn, z1 + 1)) + cil(8.0, (cx, yn, z0 - 1), (cx, yn, z1 + 1)))
+        fora = float(sum(q.volume for q in ((b & caixa(X0 - 1, X1 + 1, -Y - 1, Y + 1, 0, z_tras)) - prisma(-1, z_tras + 1)).solids()))
+        assert fora < 0.05, f'o contorno do pé não cobre a base do autor: {fora:.3f} mm³ de fora'
+        zp = self.z_piso - 0.1
+        enche = prisma(0, z_tras) & (caixa(fx1 - 0.3, X1 + 1, -Y - 1, Y + 1, 0, zp)                 # sob o arredondado do lado do micro
+                                     + caixa(X0 - 1, fx0 + 0.3, -Y - 1, Y + 1, 0, zp)               # sob o chanfro e o arredondado de trás
+                                     + caixa(X0 - 1, fx0 + 0.3, self.y_dentro, Y + 1, zp - 0.1, z_tras) + caixa(X0 - 1, fx0 + 0.3, -Y - 1, -self.y_dentro, zp - 0.1, z_tras)
+                                     + caixa(X0 - 1, X1 + 1, fy1 - 0.3, Y + 1, 0, ch) + caixa(X0 - 1, X1 + 1, -Y - 1, -fy1 + 0.3, 0, ch))   # chanfros das laterais
+        self.info['pe'] = dict(x=(X0, X1), y=Y, recuo=(fx0, yn), z_enche=(z_dir, z_tras))
+        return prisma(-CALCO_H, 0.05) + enche
+
     def base_inf(self, h):
-        """Base do autor + ressalto do batente (h) + M4 do calço na vertical + fixação do SS-5GL (fecha os furos do D2HW; furo, rasgo e
-        alojamentos das porcas M2 na face de dentro da parede)."""
-        b = self.AUT['BaseBottom']; xw, xw0, zh = self.xw, self.xw0, self.zp
+        """Base do autor + pé até a chapa (o antigo calço, na mesma peça) + ressalto do batente (h) + M4 do pé na vertical + fixação do
+        SS-5GL (fecha os furos do D2HW; furo, rasgo e alojamentos das porcas M2 na face de dentro da parede)."""
+        b = self.AUT['BaseBottom'] + self._pe; xw, xw0, zh = self.xw, self.xw0, self.zp
         if h > 0: b = b + caixa(xw0 + 0.1, xw - 0.1, BAT_Y[0], BAT_Y[1], self.zt - 0.5, self.zt + h)
         for y in self.yp_aut: b = b + cil(3.8, (xw0, y, self.zp_aut), (xw, y, self.zp_aut))    # Ø3,8 cobre também o escareado de Ø3,6
         # calço: fecha os 2 furos lado a lado e o alojamento duplo do autor; 2 furos novos na vertical, cada um com seu sextavado (cantos em ±X)
         zf = self.z_piso
         b = b + caixa(-8.0, 8.0, -4.4, 4.4, 0, zf)
         for y in (-CALCO_DY, CALCO_DY):
-            b = b - cil(FURO_M4, (0, y, -1), (0, y, zf + 1)) - Pos(0, y, self.z_porca) * prisma_hex(BOLSO_M4, zf - self.z_porca + 1)
+            b = b - cil(FURO_M4, (0, y, -CALCO_H - 1), (0, y, zf + 1)) - Pos(0, y, self.z_porca) * prisma_hex(BOLSO_M4, zf - self.z_porca + 1)
         af, pf = BOLSO_PORCA; r = af / math.sqrt(3); yb, yr = self.yp
         # Alojamentos das porcas M2: sextavados (canto para cima), na face de DENTRO da parede. O sextavado segue para dentro da cavidade
         # por ENTRADA_PORCA: abre o canto arredondado da cavidade (que cobria parte do alojamento) e o piso, e a porca entra reta.
@@ -440,10 +466,10 @@ def folga_malhas(a, b, busca=60.0):
     return float(cKDTree(pb).query(pa)[0].min()), 'amostrada'
 
 class Volante:
-    """Passagens mec ↔ malha para os dois lados. Posição real: Base Bottom encostado no calço, calço encostado na chapa."""
+    """Passagens mec ↔ malha para os dois lados. Posição real: o pé da base inferior (antigo calço) encostado na chapa."""
     def __init__(self, M):
         self.M = M; n = M.norm
-        zs = Z_TRAS - CALCO_H                                       # face do calço onde o mecanismo apoia
+        zs = Z_TRAS - CALCO_H                                       # z = 0 do mec: onde o pé da base vira a base do autor
         par = {'dir': (52, 53), 'esq': (54, 55)}                    # M4 × 35 do autor: dão o centro dos furos da chapa
         self.T = {}; self.autor = {}
         th = math.radians(-n['beta']); c, s_ = math.cos(th), math.sin(th)
@@ -467,24 +493,6 @@ class Volante:
     def pa_mec(self, lado):
         t = malha(133 if lado == 'dir' else 132); t.apply_transform(self.autor[lado]['malha2mec']); return t
 
-    def calco_mec(self, lado):
-        """Calço do autor levado ao mec (topo em z = 0, face da chapa em z = −25,4), com os furos M4 na vertical e o rebaixo do micro."""
-        M = self.M
-        s = import_step(os.path.join(ORIG, ('Right' if lado == 'dir' else 'Left') + ' Shifter Spacer.step')).solids()[0]
-        bm = malha(135 if lado == 'dir' else 134).bounds; b = s.bounding_box()
-        assert np.abs(np.array([b.size.X, b.size.Y, b.size.Z]) - (bm[1] - bm[0])).max() < 0.05
-        s = s.translate(tuple(bm[0] - v3(b.min))).translate((0, 0, Z_TRAS - bm[1, 2]))      # encosta na chapa (o autor deixou 0,32 de vão)
-        T = self.T[lado]
-        s = s.rotate(Axis.X, 180).translate((-T[0, 3], T[1, 3], T[2, 3])) if lado == 'dir' else s.rotate(Axis.Y, 180).translate((T[0, 3], -T[1, 3], T[2, 3]))
-        fx = sorted(round(c[2][0], 2) for c in cilindros(s, 4.5)); fy = [round(c[2][1], 2) for c in cilindros(s, 4.5)]
-        assert abs(fx[0] + 4) < 0.03 and abs(fx[-1] - 4) < 0.03 and max(abs(y) for y in fy) < 0.06, (lado, fx, fy)
-        b = s.bounding_box(); assert abs(b.max.Z) < 1e-6 and abs(b.min.Z + CALCO_H) < 1e-3
-        reb = caixa(M.xw - 0.3, b.max.X + 1, M.mic_y[0] - 1.0, M.mic_y[1] + 1.0, -REBAIXO_CALCO, 1)
-        autor = s
-        for x in (-4.0, 4.0): s = s + cil(FURO_M4 + 0.3, (x, 0, -CALCO_H), (x, 0, 0))          # fecha os furos lado a lado do autor
-        for y in (-CALCO_DY, CALCO_DY): s = s - cil(FURO_M4, (0, y, -CALCO_H - 1), (0, y, 1))
-        return um_solido(autor, 'calco_autor'), um_solido(s - reb, 'calco_' + lado)
-
 # ───────────────────────── conferência ─────────────────────────
 class Conf:
     def __init__(self): self.linhas = []; self.falhas = []
@@ -505,7 +513,7 @@ def confere(M, V, out):
         out.ok(len(ds) == 1 and d - real >= minimo - 1e-9, f'{nome}: furo Ø{mm(d)} × peça Ø{mm(real)} → folga {mm(d - real)} no diâmetro')
     furo('Eixo M4 na base inferior', P['base_inferior'], 4.4, 4.0, 0.3); furo('Eixo M4 na base superior', P['base_superior'], 4.4, 4.0, 0.3)
     furo('Eixo M4 na alavanca', P['alavanca'], 4.4, 4.0, 0.3)
-    furo('M4 do calço no fundo da base', P['base_inferior'], 4.5, 4.0, 0.3)
+    furo('M4 da chapa atravessando o pé da base', P['base_inferior'], 4.5, 4.0, 0.3)
     furo('M3 da trava no rasgo da base', P['base_inferior'], 3.2, 3.0, 0.2); furo('Cabeça do M3 da trava no rebaixo', P['base_inferior'], 6.2, DIN912['M3']['dk'], 0.5)
     furo('M3 da trava na base superior', P['base_superior'], 3.5, 3.0, 0.3); furo('M3 da pá na alavanca', P['alavanca'], 3.5, 3.0, 0.3)
     furo('M2 do micro na parede da base (furo de báscula)', P['base_inferior'], FURO_M2, 2.0, 0.3)
@@ -541,28 +549,35 @@ def confere(M, V, out):
            f'M3 × {L_TRAVA} da trava: entra {mm(engate)} na porca de 2,40 ({mm(engate / 0.5)} fios); ponta a {mm(M.y_reb - L_TRAVA - M.y_alav)} da alavanca '
            f'(a {mm(M.y_reb - L_TRAVA - (M.y_dentro - M.yt_fora) - M.y_alav)} com as paredes fechadas no aperto). M3 × 6 encostaria na alavanca.')
     ponta = -(CALCO_H + CHAPA_E) + L_CALCO; topo_p = M.z_porca + DIN985['M4']['m']
-    out.ok(ponta >= topo_p, f'M4 × {L_CALCO} cabeça chata do calço: chapa {mm(CHAPA_E)} + calço {mm(CALCO_H)} + fundo {mm(M.z_porca)} = {mm(CHAPA_E + CALCO_H + M.z_porca)}; '
+    out.ok(ponta >= topo_p, f'M4 × {L_CALCO} cabeça chata: chapa {mm(CHAPA_E)} + pé da base {mm(CALCO_H)} + fundo {mm(M.z_porca)} = {mm(CHAPA_E + CALCO_H + M.z_porca)}; '
                             f'atravessa a porca travante de 5 e sobra {mm(ponta - topo_p)}')
     p35 = -(CALCO_H + CHAPA_E) + 35 - M.z_porca
     out(f'       com o M4 × 35 do autor entrariam só {mm(p35)} na porca de 5,00: não chega ao anel de nylon (começa a ≈ 3,1).')
-    out.ok(0.1 <= M.af_calco - 7.0 <= 0.5, f'Porcas M4 do calço: alojamento sextavado de {mm(M.af_calco)} entre faces para porca de 7,00 → {mm(M.af_calco - 7)} de folga; a porca fica presa, aperta-se pela frente da chapa')
-    dk = DIN7991['M4']['dk']; bc = V.calcos['dir'][1].bounding_box(); borda = min(bc.max.Y, -bc.min.Y) - CALCO_DY - FURO_M4 / 2; dn = dist(P['calco_porca_a'], P['calco_porca_b'])[0]
-    out.ok(2 * CALCO_DY - dk >= 4 and borda >= 2.0 and dn >= 3 and len(cilindros(V.calcos['dir'][1], FURO_M4)) == 2 and len(cilindros(V.calcos['esq'][1], FURO_M4)) == 2,
-           f'M4 do calço na VERTICAL (ao longo do eixo de giro): {mm(2 * CALCO_DY)} entre centros (o autor: 8,00 lado a lado, cabeças de Ø8 coladas); sobram {mm(2 * CALCO_DY - dk)} entre as cabeças, '
-           f'{mm(dn)} entre as porcas e {mm(borda)} de parede do furo até a borda do calço; os furos antigos foram fechados na base, no calço e na chapa')
+    out.ok(0.1 <= M.af_calco - 7.0 <= 0.5, f'Porcas M4 da fixação na chapa: alojamento sextavado de {mm(M.af_calco)} entre faces para porca de 7,00 → {mm(M.af_calco - 7)} de folga; a porca fica presa, aperta-se pela frente da chapa')
+    dk = DIN7991['M4']['dk']; bc = P['base_inferior'].bounding_box(); borda = min(bc.max.Y, -bc.min.Y) - CALCO_DY - FURO_M4 / 2; dn = dist(P['calco_porca_a'], P['calco_porca_b'])[0]
+    out.ok(2 * CALCO_DY - dk >= 4 and borda >= 2.0 and dn >= 3 and len({round(float(c[2][1]), 2) for c in cilindros(P['base_inferior'], FURO_M4) if abs(c[1][2]) > 0.99}) == 2,
+           f'M4 da chapa na VERTICAL (ao longo do eixo de giro): {mm(2 * CALCO_DY)} entre centros (o autor: 8,00 lado a lado, cabeças de Ø8 coladas); sobram {mm(2 * CALCO_DY - dk)} entre as cabeças, '
+           f'{mm(dn)} entre as porcas e {mm(borda)} de parede do furo até a lateral da base; os furos antigos foram fechados na base e na chapa')
     dmn = min(dist(P[a], P[b])[0] for a in ('micro_porca_a', 'micro_porca_b') for b in ('calco_porca_a', 'calco_porca_b'))
-    out.ok(dmn >= 2.0, f'porcas M2 do micro × porcas M4 do calço, todas dentro da cavidade: menor distância {mm(dmn)} (com os M4 lado a lado a porca M4 ficava a ≈ 1 mm da parede do micro)')
+    out.ok(dmn >= 2.0, f'porcas M2 do micro × porcas M4 da chapa, todas dentro da cavidade: menor distância {mm(dmn)} (com os M4 lado a lado a porca M4 ficava a ≈ 1 mm da parede do micro)')
     q = M.furos_pa[0]; emp = q[3] / 2 + M.t_pa
     out.ok(L_PA - emp >= DIN985['M3']['m'], f'M3 × {L_PA} cabeça chata da pá: pá 3,00 + alavanca {mm(emp - 3)} (com o ressalto de apoio) = {mm(emp)}; sobra {mm(L_PA - emp)} para a porca travante de 4,00')
     eixo_emp = 2 * M.y_fora; out.ok(L_EIXO - eixo_emp >= DIN985['M4']['m'], f'M4 × {L_EIXO} do eixo: base com {mm(eixo_emp)} de largura; sobra {mm(L_EIXO - eixo_emp)} para a porca travante de 5,00')
     out(f'       folga lateral: alavanca dentro da base superior {mm(M.yt_dentro - M.y_alav)} por lado; base superior dentro da inferior {mm(M.y_dentro - M.yt_fora)} por lado')
+    q = M.info['pe']; bi = P['base_inferior']; bz = bi.bounding_box(); ba_ = M.AUT['BaseBottom'].bounding_box()
+    dentro = vol_comum(bi, caixa(q['recuo'][0] + 0.01, M.xw0 - 0.01, -M.y_dentro + 0.01, M.y_dentro - 0.01, M.z_piso + 0.01, bz.max.Z + 1) - caixa(-9, 9, -9, 9, 0, M.z_piso + 3.3))
+    dentro_a = vol_comum(M.AUT['BaseBottom'], caixa(q['recuo'][0] + 0.01, M.xw0 - 0.01, -M.y_dentro + 0.01, M.y_dentro - 0.01, M.z_piso + 0.01, bz.max.Z + 1) - caixa(-9, 9, -9, 9, 0, M.z_piso + 3.3))
+    out.ok(len(bi.solids()) == 1 and abs(bz.min.Z + CALCO_H) < 1e-3 and abs(bz.min.X - ba_.min.X) < 1e-3 and abs(bz.max.X - ba_.max.X) < 1e-3 and abs(bz.max.Y - ba_.max.Y) < 1e-3 and dentro <= dentro_a + 0.05,
+           f'Base inferior e calço numa PEÇA SÓ: o contorno de fora da base ({mm(bz.size.X)} × {mm(bz.size.Y)}, cantos chanfrados, com o recuo de trás) desce reto {mm(CALCO_H)} até a chapa; '
+           f'os arredondados do fundo foram preenchidos (até Z {mm(q["z_enche"][0])} do lado do micro e {mm(q["z_enche"][1])} atrás); nada entrou na cavidade ({dentro:.2f} mm³ ali, {dentro_a:.2f} na base do autor); '
+           f'altura total {mm(bz.size.Z)}, {bi.volume / 1000:.1f} cm³')
     out('')
     out('2. MICROSWITCH Omron SS-5GL / SS-01GL (datasheet da série SS) no lugar do D2HW do autor')
     ba = M.AUT['D2HW'].bounding_box(); bn = P['micro_corpo'].bounding_box()
     out(f'   D2HW do autor: X {mm(ba.min.X)}…{mm(ba.max.X)}  Y {mm(ba.min.Y)}…{mm(ba.max.Y)}  Z {mm(ba.min.Z)}…{mm(ba.max.Z)}  (pinos Ø2,5 a 8 mm; furos fechados na base nova)')
     out(f'   SS-5GL       : X {mm(bn.min.X)}…{mm(bn.max.X)}  Y {mm(bn.min.Y)}…{mm(bn.max.Y)}  Z {mm(bn.min.Z)}…{mm(bn.max.Z)}  (corpo {mm(MIC["comp"])} × {mm(MIC["esp"])} × {mm(MIC["alt"])}, encostado na parede)')
     out(f'   furos de fixação em Z {mm(M.zp)}, Y {mm(M.yp[0])} e {mm(M.yp[1])}; êmbolo em Y {mm(M.y_emb)}; eixo da alavanquinha em Y {mm(M.piv_mic[1])}; ponta A em Y {mm(MICRO_YA)}')
-    out(f'   terminais de solda descem até Z {mm(M.mic_fundo)} (o topo do calço é 0): rebaixo de {mm(REBAIXO_CALCO)} no calço, sobram {mm(REBAIXO_CALCO + M.mic_fundo)} para o fio')
+    out(f'   terminais de solda descem até Z {mm(M.mic_fundo)}, ao lado do pé da base (que acaba na parede do micro, X {mm(M.xw)}): ficam soltos, a {mm(CALCO_H + M.mic_fundo)} da chapa, com o fio livre')
     out.ok(abs(M.z_embolo(M.phi_de_h(MIC['op'])) - M.zp - MIC['emb_op']) < 0.05, f'modelo da alavanquinha coerente com o datasheet: com a ponta A em {mm(MIC["op"])} o êmbolo fica em {mm(M.z_embolo(M.phi_de_h(MIC["op"])) - M.zp)} (OP do êmbolo: {mm(MIC["emb_op"])})')
     out('')
     out('3. CURSO (ângulo da alavanca; altura da ponta A da alavanquinha acima do centro dos furos do micro)')
@@ -593,8 +608,8 @@ def confere(M, V, out):
         phi = M.phi_para_ang(ang); lam = M.alavanquinha(phi); emb = M.embolo(phi)
         for m in moveis:
             sm = M.gira(P[m], ang)
-            for f in fixas + ['calco']:
-                sf = V.calcos['dir'][1] if f == 'calco' else P[f]
+            for f in fixas:
+                sf = P[f]
                 d = dist(sm, sf)[0]
                 if d < pior.get((m, f), (9e9,))[0]: pior[(m, f)] = (d, nome, vol_comum(sm, sf) if d < 1e-6 else 0.0)
             pior[(m, 'micro_alavanca @' + nome)] = (dist(sm, lam)[0], nome, vol_comum(sm, lam))
@@ -614,21 +629,21 @@ def confere(M, V, out):
     out('   micro nos extremos do rasgo de regulagem:')
     alb = M.gira(P['alavanca'], M.ang_bat)
     for dz in (-RASGO, RASGO):
-        mc = M.micro_basculado(dz); dc = dist(mc, V.calcos['dir'][1])[0]; da = dist(mc, alb)[0]; vb = vol_comum(mc, P['base_inferior'])
-        out.ok(dc > 0.8 and da > 0.3 and vb < 0.05, f'rasgo em {dz:+.1f}: micro × calço {mm(dc)}, micro × alavanca no batente {mm(da)}, micro × base {vb:.3f} mm³ em comum')
+        mc = M.micro_basculado(dz); da = dist(mc, alb)[0]; vb = vol_comum(mc, P['base_inferior'])
+        out.ok(da > 0.3 and vb < 0.05, f'rasgo em {dz:+.1f}: micro × alavanca no batente {mm(da)}, micro × base {vb:.3f} mm³ em comum')
     resto = [(d, m, f, n) for (m, f), (d, n, _) in pior.items() if d > 1.0 and not f.startswith('micro_alavanca')]
     d, m, f, n = min(resto); out(f'   demais pares: todos acima de 1 mm (menor: {m} × {f}, {mm(d)} em {n})')
     # peças fixas entre si
     out('   peças fixas entre si:')
-    fx = fixas + ['calco']; S = {f: (V.calcos['dir'][1] if f == 'calco' else P[f]) for f in fx}
+    fx = fixas; S = {f: P[f] for f in fx}
     proj = {('base_inferior', 'micro_corpo'): 'micro encostado na parede', ('micro_corpo', 'micro_m2x10_a'): 'cabeça apoiada', ('micro_corpo', 'micro_m2x10_b'): 'cabeça apoiada', ('base_inferior', 'eixo_m4x40'): 'cabeça apoiada', ('base_inferior', 'eixo_porca'): 'porca apoiada',
-            ('base_inferior', 'calco'): 'apoio', ('base_superior', 'ima_fixo'): 'ímã no bolso', ('eixo_m4x40', 'eixo_porca'): 'parafuso na porca', ('base_superior', 'trava_porca_a'): 'porca no alojamento', ('base_superior', 'trava_porca_b'): 'porca no alojamento'}
+            ('base_superior', 'ima_fixo'): 'ímã no bolso', ('eixo_m4x40', 'eixo_porca'): 'parafuso na porca', ('base_superior', 'trava_porca_a'): 'porca no alojamento', ('base_superior', 'trava_porca_b'): 'porca no alojamento'}
     for i, a in enumerate(fx):
         for b in fx[i + 1:]:
             d = dist(S[a], S[b])[0]
             if d > 0.3: continue
             vc = vol_comum(S[a], S[b]); mot = proj.get((a, b)) or ('parafuso na porca' if 'porca' in b and a.replace('m3x5', 'porca').replace('m2x10', 'porca').replace('m4', 'porca') == b else None) \
-                or ('fixador no furo' if a.startswith('base') or b.startswith('calco') else None)
+                or ('fixador no furo' if a.startswith('base') else None)
             out.ok(vc < 0.05 if mot else False, f'{a} × {b}: {mm(d)}, volume comum {vc:.3f} mm³' + (f' ({mot})' if mot else ' — NÃO PREVISTO'))
     out('')
     out('5. REGULAGEM DA BASE SUPERIOR (rasgo em arco: gira até −14,7° na direção da chapa, encurtando o curso)')
@@ -644,7 +659,7 @@ def confere(M, V, out):
     out.ok(menor[0] >= ref - 0.01, f'base superior no rasgo todo: menor folga {mm(menor[0])} ({menor[2]}, com a base superior a {mm(menor[1])}°); nas peças do autor: {mm(ref)} (o ressalto não piora)')
     out(f'   para o micro ficar solto em repouso, a base superior pode descer até ≈ {mm(K["toque"] - 1)}° (1° antes de encostar na alavanquinha livre; encurta o curso até o clique para ≈ {mm(K["op"] - K["toque"] + 1)}°)')
     out('')
-    out('6. NO VOLANTE (posição real: calço encostado na chapa; o autor deixou 0,32 mm de vão e a base 0,78° torta)')
+    out('6. NO VOLANTE (posição real: pé da base encostado na chapa; o autor deixou 0,32 mm de vão e a base 0,78° torta)')
     ctx = {'chapa': trimesh.load(os.path.join(AQUI, 'modelos', 'chapa.stl')), 'cubo (capa Ø82)': trimesh.load(os.path.join(AQUI, 'modelos', 'cubo_capa.stl'))}
     for i in range(92, 96): ctx[f'punho #{i}'] = malha(i)
     ctx['botões'] = trimesh.util.concatenate([malha(i) for i in range(68, 88, 2)])
@@ -660,12 +675,12 @@ def confere(M, V, out):
         Rb = trimesh.transformations.rotation_matrix(math.radians(M.ang_bat), (0, 1, 0), (M.PX, 0, M.PZ))
         for nome, ang_m in (('repouso', np.eye(4)), ('batente', Rb)):
             movel = trimesh.util.concatenate([pa] + [tm_de(P[k]) for k in moveis]); movel.apply_transform(ang_m)
-            fixo = trimesh.util.concatenate([tm_de(P[k]) for k in fixas] + [tm_de(M.alavanquinha(M.phi_fp)), tm_de(V.calcos[lado][1])])
+            fixo = trimesh.util.concatenate([tm_de(P[k]) for k in fixas] + [tm_de(M.alavanquinha(M.phi_fp))])
             for parte, tmv in (('conjunto móvel', movel), ('conjunto fixo', fixo)):
                 if parte == 'conjunto fixo' and nome == 'batente': continue
                 w = V.para_malha(tmv, lado); res = []
                 for cn, cm in ctx.items():
-                    if parte == 'conjunto fixo' and cn == 'chapa': continue     # calço e parafusos encostam na chapa de propósito
+                    if parte == 'conjunto fixo' and cn == 'chapa': continue     # o pé da base e os parafusos encostam na chapa de propósito
                     if lado == 'dir' and cn in ('punho #92', 'punho #94') or lado == 'esq' and cn in ('punho #93', 'punho #95'):
                         if abs(cm.bounds.mean(axis=0)[0] - w.bounds.mean(axis=0)[0]) > 150: continue
                     d, modo = folga_malhas(w, cm); res.append((d, cn, modo))
@@ -697,11 +712,9 @@ def cinematica(M, V):
 
 # ───────────────────────── exportação ─────────────────────────
 PECAS = [  # chave, nome no visor, grupo, material, quem move, lado, explosão (mec), grupo de explosão
-    ('base_inferior', 'Base inferior (impressa) — batente, M4 na vertical e fixação do SS-5GL', 'Borboletas (mecanismo)', 'impresso', 'fixo', 'ambos', (0, 0, 0), 'mec'),
+    ('base_inferior', 'Base inferior com o pé até a chapa, peça única (impressa) — batente, M4 na vertical e fixação do SS-5GL', 'Borboletas (mecanismo)', 'impresso', 'fixo', 'ambos', (0, 0, 0), 'mec'),
     ('base_superior', 'Base superior (impressa) — ímã Ø12 × 3 embutido', 'Borboletas (mecanismo)', 'impresso', 'fixo', 'ambos', (0, 0, 45), 'mec'),
     ('alavanca', 'Alavanca (impressa) — ímã Ø12 × 3 embutido e dente do micro', 'Borboletas (mecanismo)', 'impresso', 'alavanca', 'ambos', (60, 0, 45), 'mec'),
-    ('calco_dir', 'Calço direito (impresso) — com rebaixo dos terminais do micro', 'Calços das borboletas', 'impresso', 'fixo', 'dir', (0, 0, 0), 'calco'),
-    ('calco_esq', 'Calço esquerdo (impresso) — com rebaixo dos terminais do micro', 'Calços das borboletas', 'impresso', 'fixo', 'esq', (0, 0, 0), 'calco'),
     ('pa_dir', 'Pá 488 direita (3 mm)', 'Pás 488', 'aluminio', 'alavanca', 'dir', (60, 0, 120), 'mec'),
     ('pa_esq', 'Pá 488 esquerda (3 mm)', 'Pás 488', 'aluminio', 'alavanca', 'esq', (60, 0, 120), 'mec'),
     ('ima_fixo', 'Ímã fixo — neodímio Ø12 × 3 (N35)', 'Ímãs', 'ima', 'fixo', 'ambos', (0, 0, 85), 'mec'),
@@ -719,10 +732,10 @@ PECAS = [  # chave, nome no visor, grupo, material, quem move, lado, explosão (
     ('trava_m3x5_b', 'Trava da base superior: M3 × 5 Allen cabeça cilíndrica', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, -40, 45), 'mec'),
     ('trava_porca_a', 'Trava da base superior: porca M3 comum (DIN 934)', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, 22, 45), 'mec'),
     ('trava_porca_b', 'Trava da base superior: porca M3 comum (DIN 934)', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, -22, 45), 'mec'),
-    ('calco_m4_a', 'Calço: M4 × 40 Allen cabeça chata (DIN 7991), pela frente da chapa', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, 0, 0), 'frente'),
-    ('calco_m4_b', 'Calço: M4 × 40 Allen cabeça chata (DIN 7991), pela frente da chapa', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, 0, 0), 'frente'),
-    ('calco_porca_a', 'Calço: porca travante M4 presa no alojamento da base', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, 0, 22), 'mec'),
-    ('calco_porca_b', 'Calço: porca travante M4 presa no alojamento da base', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, 0, 22), 'mec'),
+    ('calco_m4_a', 'Base na chapa: M4 × 40 Allen cabeça chata (DIN 7991), pela frente da chapa', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, 0, 0), 'frente'),
+    ('calco_m4_b', 'Base na chapa: M4 × 40 Allen cabeça chata (DIN 7991), pela frente da chapa', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, 0, 0), 'frente'),
+    ('calco_porca_a', 'Base na chapa: porca travante M4 presa no alojamento da base', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, 0, 22), 'mec'),
+    ('calco_porca_b', 'Base na chapa: porca travante M4 presa no alojamento da base', 'Parafusos e porcas', 'aco', 'fixo', 'ambos', (0, 0, 22), 'mec'),
     ('pa_m3x12_a', 'Pá: M3 × 12 Allen cabeça chata (DIN 7991)', 'Parafusos e porcas', 'aco', 'alavanca', 'ambos', (60, 0, 150), 'mec'),
     ('pa_m3x12_b', 'Pá: M3 × 12 Allen cabeça chata (DIN 7991)', 'Parafusos e porcas', 'aco', 'alavanca', 'ambos', (60, 0, 150), 'mec'),
     ('pa_porca_a', 'Pá: porca travante M3 (DIN 985)', 'Parafusos e porcas', 'aco', 'alavanca', 'ambos', (60, 0, 18), 'mec'),
@@ -743,7 +756,7 @@ def area_na_mesa(s):
 
 def exporta(M, V, out):
     os.makedirs(OUT, exist_ok=True); os.makedirs(IMP, exist_ok=True)
-    S = dict(M.pecas); S['calco_dir'] = V.calcos['dir'][1]; S['calco_esq'] = V.calcos['esq'][1]
+    S = dict(M.pecas)
     S['micro_alavanca'] = M.alav0; S['micro_embolo'] = Pos(M.mic_xc, M.y_emb, 0) * M.emb0
     lista = []
     for k, nome, grupo, mat, move, lado, expl, gex in PECAS:
@@ -764,7 +777,7 @@ def exporta(M, V, out):
         braco_pa=K['braco_pa'], tabela=K['tabela'], pecas=lista)
     json.dump(J, open(os.path.join(OUT, 'borboleta.json'), 'w'), ensure_ascii=False, indent=1)
     out(''); out('7. ARQUIVOS DE IMPRESSÃO (imprimir/, já na posição de imprimir, face de apoio em z = 0)')
-    for k, modo, qt in (('base_inferior', '', 2), ('base_superior', 'boca', 2), ('alavanca', 'lado', 2), ('calco_dir', 'calco', 1), ('calco_esq', 'calco', 1)):
+    for k, modo, qt in (('base_inferior', '', 2), ('base_superior', 'boca', 2), ('alavanca', 'lado', 2)):
         s = deita(S[k], modo, M); b = s.bounding_box()
         export_stl(s, os.path.join(IMP, k + '.stl'), tolerance=0.01, angular_tolerance=0.12); export_step(s, os.path.join(IMP, k + '.step'))
         out(f'   {k + ".stl":20s} × {qt}: {b.size.X:.1f} × {b.size.Y:.1f} × {b.size.Z:.1f} mm, {s.volume / 1000:.2f} cm³, área apoiada na mesa {area_na_mesa(s):.0f} mm², 1 corpo válido')
@@ -773,7 +786,6 @@ def exporta(M, V, out):
 if __name__ == '__main__':
     np.set_printoptions(precision=3, suppress=True)
     M = Mec(); V = Volante(M)
-    V.calcos = {l: V.calco_mec(l) for l in ('dir', 'esq')}
     M.cine = cinematica(M, V)
     out = Conf(); confere(M, V, out)
     exporta(M, V, out)

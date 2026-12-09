@@ -6,7 +6,7 @@ Referencial: montagem do autor endireitada em 0,78° (o Base Bottom estava torto
   OK    Eixo M4 na base inferior: furo Ø4,40 × peça Ø4,00 → folga 0,40 no diâmetro
   OK    Eixo M4 na base superior: furo Ø4,40 × peça Ø4,00 → folga 0,40 no diâmetro
   OK    Eixo M4 na alavanca: furo Ø4,40 × peça Ø4,00 → folga 0,40 no diâmetro
-  OK    M4 do calço no fundo da base: furo Ø4,50 × peça Ø4,00 → folga 0,50 no diâmetro
+  OK    M4 da chapa atravessando o pé da base: furo Ø4,50 × peça Ø4,00 → folga 0,50 no diâmetro
   OK    M3 da trava no rasgo da base: furo Ø3,20 × peça Ø3,00 → folga 0,20 no diâmetro
   OK    Cabeça do M3 da trava no rebaixo: furo Ø6,20 × peça Ø5,50 → folga 0,70 no diâmetro
   OK    M3 da trava na base superior: furo Ø3,50 × peça Ø3,00 → folga 0,50 no diâmetro
@@ -25,20 +25,21 @@ Referencial: montagem do autor endireitada em 0,78° (o Base Bottom estava torto
   OK    distância entre os dois ímãs em repouso: 1,62 (dois fundos de 0,75 + folga; não se tocam). Força calculada ≈ 1,07 kgf com N35 (autor: ≈ 1,25 kgf; Ø10 × 5 nos bolsos do autor: ≈ 1,07 kgf)
   OK    Porca M3 da trava: alojamento sextavado de 5,90 entre faces × 2,70 de fundo para porca 5,50 × 2,40 → 0,40 de folga, não gira, fica 0,30 abaixo da face
   OK    M3 × 5 da trava: entra 1,54 na porca de 2,40 (3,08 fios); ponta a 1,36 da alavanca (a 0,96 com as paredes fechadas no aperto). M3 × 6 encostaria na alavanca.
-  OK    M4 × 40 cabeça chata do calço: chapa 4,50 + calço 25,40 + fundo 1,84 = 31,74; atravessa a porca travante de 5 e sobra 3,26
+  OK    M4 × 40 cabeça chata: chapa 4,50 + pé da base 25,40 + fundo 1,84 = 31,74; atravessa a porca travante de 5 e sobra 3,26
        com o M4 × 35 do autor entrariam só 3,26 na porca de 5,00: não chega ao anel de nylon (começa a ≈ 3,1).
-  OK    Porcas M4 do calço: alojamento sextavado de 7,20 entre faces para porca de 7,00 → 0,20 de folga; a porca fica presa, aperta-se pela frente da chapa
-  OK    M4 do calço na VERTICAL (ao longo do eixo de giro): 16,00 entre centros (o autor: 8,00 lado a lado, cabeças de Ø8 coladas); sobram 8,00 entre as cabeças, 9,00 entre as porcas e 2,45 de parede do furo até a borda do calço; os furos antigos foram fechados na base, no calço e na chapa
-  OK    porcas M2 do micro × porcas M4 do calço, todas dentro da cavidade: menor distância 5,16 (com os M4 lado a lado a porca M4 ficava a ≈ 1 mm da parede do micro)
+  OK    Porcas M4 da fixação na chapa: alojamento sextavado de 7,20 entre faces para porca de 7,00 → 0,20 de folga; a porca fica presa, aperta-se pela frente da chapa
+  OK    M4 da chapa na VERTICAL (ao longo do eixo de giro): 16,00 entre centros (o autor: 8,00 lado a lado, cabeças de Ø8 coladas); sobram 8,00 entre as cabeças, 9,00 entre as porcas e 6,22 de parede do furo até a lateral da base; os furos antigos foram fechados na base e na chapa
+  OK    porcas M2 do micro × porcas M4 da chapa, todas dentro da cavidade: menor distância 5,16 (com os M4 lado a lado a porca M4 ficava a ≈ 1 mm da parede do micro)
   OK    M3 × 12 cabeça chata da pá: pá 3,00 + alavanca 4,06 (com o ressalto de apoio) = 7,06; sobra 4,94 para a porca travante de 4,00
   OK    M4 × 40 do eixo: base com 32,94 de largura; sobra 7,06 para a porca travante de 5,00
        folga lateral: alavanca dentro da base superior 0,20 por lado; base superior dentro da inferior 0,40 por lado
+  OK    Base inferior e calço numa PEÇA SÓ: o contorno de fora da base (24,44 × 32,94, cantos chanfrados, com o recuo de trás) desce reto 25,40 até a chapa; os arredondados do fundo foram preenchidos (até Z 4,00 do lado do micro e 4,66 atrás); nada entrou na cavidade (204.72 mm³ ali, 205.60 na base do autor); altura total 53,49, 24.6 cm³
 
 2. MICROSWITCH Omron SS-5GL / SS-01GL (datasheet da série SS) no lugar do D2HW do autor
    D2HW do autor: X 7,14…17,44  Y -6,65…11,65  Z 0,01…15,81  (pinos Ø2,5 a 8 mm; furos fechados na base nova)
    SS-5GL       : X 12,33…18,73  Y -12,60…7,20  Z -0,40…13,30  (corpo 19,80 × 6,40 × 9,50, encostado na parede)
    furos de fixação em Z 6,00, Y -7,50 e 2,00; êmbolo em Y -5,50; eixo da alavanquinha em Y -11,30; ponta A em Y 7,00
-   terminais de solda descem até Z -0,40 (o topo do calço é 0): rebaixo de 3,00 no calço, sobram 2,60 para o fio
+   terminais de solda descem até Z -0,40, ao lado do pé da base (que acaba na parede do micro, X 12,33): ficam soltos, a 25,00 da chapa, com o fio livre
   OK    modelo da alavanquinha coerente com o datasheet: com a ponta A em 8,80 o êmbolo fica em 8,40 (OP do êmbolo: 8,40)
 
 3. CURSO (ângulo da alavanca; altura da ponta A da alavanquinha acima do centro dos furos do micro)
@@ -94,8 +95,8 @@ Referencial: montagem do autor endireitada em 0,78° (o Base Bottom estava torto
   OK    pa_m3x12_b × alavanquinha do micro (repouso): 20,90 mm, volume comum 0.000 mm³
   OK    pa_m3x12_a × alavanquinha do micro (repouso): 21,18 mm, volume comum 0.000 mm³
    micro nos extremos do rasgo de regulagem:
-  OK    rasgo em -0.7: micro × calço 1,67, micro × alavanca no batente 2,22, micro × base 0.000 mm³ em comum
-  OK    rasgo em +0.7: micro × calço 1,90, micro × alavanca no batente 0,51, micro × base 0.000 mm³ em comum
+  OK    rasgo em -0.7: micro × alavanca no batente 2,22, micro × base 0.000 mm³ em comum
+  OK    rasgo em +0.7: micro × alavanca no batente 0,51, micro × base 0.000 mm³ em comum
    demais pares: todos acima de 1 mm (menor: alavanca × trava_m3x5_a, 1,36 em repouso)
    peças fixas entre si:
   OK    base_inferior × micro_corpo: 0,00, volume comum 0.000 mm³ (micro encostado na parede)
@@ -111,7 +112,6 @@ Referencial: montagem do autor endireitada em 0,78° (o Base Bottom estava torto
   OK    base_inferior × calco_porca_a: 0,00, volume comum 0.000 mm³ (fixador no furo)
   OK    base_inferior × calco_m4_b: 0,25, volume comum 0.000 mm³ (fixador no furo)
   OK    base_inferior × calco_porca_b: 0,00, volume comum 0.000 mm³ (fixador no furo)
-  OK    base_inferior × calco: 0,00, volume comum 0.000 mm³ (apoio)
   OK    base_superior × ima_fixo: 0,00, volume comum 0.000 mm³ (ímã no bolso)
   OK    base_superior × eixo_m4x40: 0,20, volume comum 0.000 mm³ (fixador no furo)
   OK    base_superior × trava_m3x5_a: 0,25, volume comum 0.000 mm³ (fixador no furo)
@@ -126,37 +126,33 @@ Referencial: montagem do autor endireitada em 0,78° (o Base Bottom estava torto
   OK    trava_m3x5_a × trava_porca_a: 0,00, volume comum 0.000 mm³ (parafuso na porca)
   OK    trava_m3x5_b × trava_porca_b: 0,00, volume comum 0.000 mm³ (parafuso na porca)
   OK    calco_m4_a × calco_porca_a: 0,00, volume comum 0.000 mm³ (parafuso na porca)
-  OK    calco_m4_a × calco: 0,25, volume comum 0.000 mm³ (fixador no furo)
   OK    calco_m4_b × calco_porca_b: 0,00, volume comum 0.000 mm³ (parafuso na porca)
-  OK    calco_m4_b × calco: 0,25, volume comum 0.000 mm³ (fixador no furo)
 
 5. REGULAGEM DA BASE SUPERIOR (rasgo em arco: gira até −14,7° na direção da chapa, encurtando o curso)
   OK    base superior no rasgo todo: menor folga 0,07 (base_superior × base_inferior, com a base superior a 14,70°); nas peças do autor: 0,07 (o ressalto não piora)
    para o micro ficar solto em repouso, a base superior pode descer até ≈ 9,01° (1° antes de encostar na alavanquinha livre; encurta o curso até o clique para ≈ 4,66°)
 
-6. NO VOLANTE (posição real: calço encostado na chapa; o autor deixou 0,32 mm de vão e a base 0,78° torta)
-  OK    dir: pá do autor × alavanca: distância 0,01, volume comum 0.00 mm³ (a pá apoia na alavanca)
+6. NO VOLANTE (posição real: pé da base encostado na chapa; o autor deixou 0,32 mm de vão e a base 0,78° torta)
+  OK    dir: pá do autor × alavanca: distância 0,00, volume comum 0.00 mm³ (a pá apoia na alavanca)
   OK    dir: face de trás da pá a 5,28 do meio do furo (PA_FACE = 5,28); escareado da pá Ø6,50 para cabeça Ø6,00
   OK    dir: pa_m3x12_a × pá: volume comum 0.00 mm³ (cabeça no escareado da pá)
   OK    dir: pa_m3x12_b × pá: volume comum 0.00 mm³ (cabeça no escareado da pá)
   OK    dir, repouso: conjunto móvel → menor folga 6,16 até cubo (capa Ø82) (amostrada); botões 33,54, chapa 41,04, punho #92 42,54
-  OK    dir, repouso: conjunto fixo → menor folga 4,25 até botões (amostrada); cubo (capa Ø82) 5,58, punho #92 17,30, punho #94 18,41
-  OK    dir, batente: conjunto móvel → menor folga 6,22 até cubo (capa Ø82) (amostrada); botões 24,70, punho #92 30,46, chapa 36,35
-  OK    esq: pá do autor × alavanca: distância 0,00, volume comum 0.00 mm³ (a pá apoia na alavanca)
+  OK    dir, repouso: conjunto fixo → menor folga 4,16 até botões (amostrada); cubo (capa Ø82) 5,58, punho #92 24,06, punho #94 24,98
+  OK    dir, batente: conjunto móvel → menor folga 6,20 até cubo (capa Ø82) (amostrada); botões 24,70, punho #92 30,46, chapa 36,35
+  OK    esq: pá do autor × alavanca: distância 0,01, volume comum 0.00 mm³ (a pá apoia na alavanca)
   OK    esq: face de trás da pá a 5,28 do meio do furo (PA_FACE = 5,28); escareado da pá Ø6,50 para cabeça Ø6,00
   OK    esq: pa_m3x12_a × pá: volume comum 0.00 mm³ (cabeça no escareado da pá)
   OK    esq: pa_m3x12_b × pá: volume comum 0.00 mm³ (cabeça no escareado da pá)
-  OK    esq, repouso: conjunto móvel → menor folga 6,18 até cubo (capa Ø82) (amostrada); botões 32,87, chapa 41,04, punho #93 42,66
-  OK    esq, repouso: conjunto fixo → menor folga 3,71 até botões (amostrada); cubo (capa Ø82) 5,58, punho #93 17,72, punho #95 18,98
-  OK    esq, batente: conjunto móvel → menor folga 6,22 até cubo (capa Ø82) (amostrada); botões 24,63, punho #93 30,58, chapa 36,35
+  OK    esq, repouso: conjunto móvel → menor folga 6,18 até cubo (capa Ø82) (amostrada); botões 32,87, chapa 41,05, punho #93 42,66
+  OK    esq, repouso: conjunto fixo → menor folga 3,78 até botões (amostrada); cubo (capa Ø82) 5,58, punho #93 24,62, punho #95 25,58
+  OK    esq, batente: conjunto móvel → menor folga 6,23 até cubo (capa Ø82) (amostrada); botões 24,63, punho #93 30,58, chapa 36,36
 
 RESULTADO: sem falhas.
 
 7. ARQUIVOS DE IMPRESSÃO (imprimir/, já na posição de imprimir, face de apoio em z = 0)
-   base_inferior.stl    × 2: 24.4 × 32.9 × 28.1 mm, 6.57 cm³, área apoiada na mesa 525 mm², 1 corpo válido
+   base_inferior.stl    × 2: 24.4 × 32.9 × 53.5 mm, 24.58 cm³, área apoiada na mesa 703 mm², 1 corpo válido
    base_superior.stl    × 2: 44.8 × 26.6 × 10.2 mm, 2.79 cm³, área apoiada na mesa 344 mm², 1 corpo válido
    alavanca.stl         × 2: 53.3 × 17.3 × 17.6 mm, 3.95 cm³, área apoiada na mesa 201 mm², 1 corpo válido
-   calco_dir.stl        × 1: 31.8 × 25.4 × 25.4 mm, 17.35 cm³, área apoiada na mesa 627 mm², 1 corpo válido
-   calco_esq.stl        × 1: 31.8 × 25.4 × 25.4 mm, 17.33 cm³, área apoiada na mesa 627 mm², 1 corpo válido
 
 RESULTADO FINAL: sem falhas.

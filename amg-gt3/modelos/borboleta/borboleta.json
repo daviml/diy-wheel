@@ -213,7 +213,7 @@
  "pecas": [
   {
    "arq": "base_inferior.stl",
-   "nome": "Base inferior (impressa) — batente, M4 na vertical e fixação do SS-5GL",
+   "nome": "Base inferior com o pé até a chapa, peça única (impressa) — batente, M4 na vertical e fixação do SS-5GL",
    "grupo": "Borboletas (mecanismo)",
    "mat": "impresso",
    "move": "fixo",
@@ -252,34 +252,6 @@
     45
    ],
    "gexpl": "mec"
-  },
-  {
-   "arq": "calco_dir.stl",
-   "nome": "Calço direito (impresso) — com rebaixo dos terminais do micro",
-   "grupo": "Calços das borboletas",
-   "mat": "impresso",
-   "move": "fixo",
-   "lado": "dir",
-   "expl": [
-    0,
-    0,
-    0
-   ],
-   "gexpl": "calco"
-  },
-  {
-   "arq": "calco_esq.stl",
-   "nome": "Calço esquerdo (impresso) — com rebaixo dos terminais do micro",
-   "grupo": "Calços das borboletas",
-   "mat": "impresso",
-   "move": "fixo",
-   "lado": "esq",
-   "expl": [
-    0,
-    0,
-    0
-   ],
-   "gexpl": "calco"
   },
   {
    "arq": "pa_dir.stl",
@@ -521,7 +493,7 @@
   },
   {
    "arq": "calco_m4_a.stl",
-   "nome": "Calço: M4 × 40 Allen cabeça chata (DIN 7991), pela frente da chapa",
+   "nome": "Base na chapa: M4 × 40 Allen cabeça chata (DIN 7991), pela frente da chapa",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
    "move": "fixo",
@@ -535,7 +507,7 @@
   },
   {
    "arq": "calco_m4_b.stl",
-   "nome": "Calço: M4 × 40 Allen cabeça chata (DIN 7991), pela frente da chapa",
+   "nome": "Base na chapa: M4 × 40 Allen cabeça chata (DIN 7991), pela frente da chapa",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
    "move": "fixo",
@@ -549,7 +521,7 @@
   },
   {
    "arq": "calco_porca_a.stl",
-   "nome": "Calço: porca travante M4 presa no alojamento da base",
+   "nome": "Base na chapa: porca travante M4 presa no alojamento da base",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
    "move": "fixo",
@@ -563,7 +535,7 @@
   },
   {
    "arq": "calco_porca_b.stl",
-   "nome": "Calço: porca travante M4 presa no alojamento da base",
+   "nome": "Base na chapa: porca travante M4 presa no alojamento da base",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
    "move": "fixo",

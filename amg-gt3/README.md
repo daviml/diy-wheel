@@ -50,13 +50,15 @@ redesenhadas em volta deles:
   peças (no autor ficava até 1,8 mm para fora). Os ímãs ficam a 1,62 mm um do outro; força calculada ≈ 1,07 kgf, contra
   ≈ 1,25 kgf do 7/16" × 3/16" do autor.
 - **Parafusos, sem arruela nem rolamento:** eixo M4 × 40 cabeça cilíndrica + porca travante; trava da base superior
-  2 × M3 × 5 + porca M3 comum (M3 × 6 encostaria na alavanca); calço 2 × **M4 × 40** cabeça chata + porca travante
+  2 × M3 × 5 + porca M3 comum (M3 × 6 encostaria na alavanca); fixação na chapa 2 × **M4 × 40** cabeça chata + porca travante
   presa no alojamento sextavado da base, **na vertical, a 16 mm um do outro** (o autor punha os dois lado a lado a 8 mm,
-  com as cabeças de Ø8 coladas; base, calço e chapa foram refurados e os furos antigos fechados; o M4 × 35 do autor entra só 3,3 mm na porca e não chega ao nylon); pá
+  com as cabeças de Ø8 coladas; base e chapa foram refuradas e os furos antigos fechados; o M4 × 35 do autor entra só 3,3 mm na porca e não chega ao nylon); pá
   2 × M3 × 12 cabeça chata + porca travante. As "arruelas" que apareciam no visor eram o anel de nylon das porcas.
-- **Calço:** rebaixo de 3 mm sob os terminais de solda do micro. No volante o calço encosta na chapa (o autor deixava
-  0,32 mm de vão) e a base assenta reta (no CAD do autor estava 0,78° torta).
-- **Mesmas peças nos dois lados:** o mecanismo esquerdo é o direito girado 180°, não espelhado. Só calço e pá têm lado.
+- **Base inferior e calço numa peça só (09/12, noite):** o calço deixou de ser peça. O contorno de fora da base desce
+  reto 25,4 mm até a chapa (24,4 × 32,9 × 53,5 no total), com os arredondados do fundo preenchidos; por dentro nada
+  mudou. Sem o recorte do botão e sem a aba sob o micro: os terminais ficam soltos ao lado do bloco. No volante o pé
+  encosta na chapa (o autor deixava 0,32 mm de vão) e a base assenta reta (no CAD do autor estava 0,78° torta).
+- **Mesmas peças nos dois lados:** o mecanismo esquerdo é o direito girado 180°, não espelhado. Só a pá tem lado.
   As pás são de alumínio de 3 mm, cortadas.
 - **Folgas** (todas em `modelos/borboleta/conferencia.txt`, sem falhas): furos M4 Ø4,4/4,5; M3 Ø3,2/3,5; M2 Ø2,4;
   alavanca 0,2 por lado dentro da base superior; no batente o conjunto móvel fica a 6,2 mm do cubo.
@@ -125,4 +127,4 @@ three.js vem do CDN, precisa de internet.
 - **Clique numa peça** para ver nome, grupo e medidas; a lista de grupos liga e desliga cada conjunto.
 - **Puxar borboleta:** o controle leva do repouso ao batente (15,5°) e mostra quando encosta no micro, quando clica e
   quando bate; "Puxar" anima ida e volta; dá para mexer um lado só. O botão "Borboleta" aproxima no mecanismo.
-- Peças impressas (mecanismo, calços, punhos) em preto; micro, ímãs e parafusos nas cores reais.
+- Peças impressas (mecanismo, punhos) em preto; micro, ímãs e parafusos nas cores reais.
