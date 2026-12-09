@@ -34,25 +34,25 @@
   {
    "arquivo": "canto_frente_esq.stl",
    "rotulo": "Canto frente esq. (CornerFL FDM)",
-   "material": "impresso",
+   "material": "punho",
    "origem": "imprimir"
   },
   {
    "arquivo": "canto_frente_dir.stl",
    "rotulo": "Canto frente dir. (CornerFR FDM)",
-   "material": "impresso",
+   "material": "punho",
    "origem": "imprimir"
   },
   {
    "arquivo": "canto_tras_esq.stl",
    "rotulo": "Canto trás esq. (CornerBL FDM)",
-   "material": "impresso",
+   "material": "punho",
    "origem": "imprimir"
   },
   {
    "arquivo": "canto_tras_dir.stl",
    "rotulo": "Canto trás dir. (CornerBR FDM)",
-   "material": "impresso",
+   "material": "punho",
    "origem": "imprimir"
   },
   {
