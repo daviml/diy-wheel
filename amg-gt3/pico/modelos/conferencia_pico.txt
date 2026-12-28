@@ -1,0 +1,12 @@
+SUPORTE DA PICO
+  OK    suporte_pico.stl: 66,96 × 33,00 × 7,00 mm, 4.7 cm³, fechado, apoiado na mesa, sem suporte de impressão
+  OK    suporte × espaçadores: 0,60 de folga (encaixa sem girar)
+  OK    Pico, parafusos e plugue × espaçadores: 3,91 (pico_placa × espaçador 5)
+  OK    pico_placa × suporte: não se cruzam (0,00)
+  OK    pico_soldas × suporte: não se cruzam (0,30)
+  OK    pico_plugue × suporte: não se cruzam (1,21)
+  OK    atrás da Pico: a peça mais funda fica a 11,80 da chapa e o suporte do ímã começa a 41,00: sobram 29,20 (só com as 4 porcas de hoje, 12 mm, não cabe)
+  OK    AMG GT3: peça do volante mais perto da Pico a 21,45 (pico_chips × alavanca.stl esq)
+  OK    GT Edition: peça do volante mais perto da Pico a 21,07 (pico_chips × alavanca.stl esq)
+  OK    plugue do USB vai até 56,54 do centro, para baixo e à direita (visto pelo piloto)
+RESULTADO: sem falhas.

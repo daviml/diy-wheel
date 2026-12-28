@@ -11,8 +11,8 @@ posição de imprimir**, com a face de apoio em Z = 0. Os `.step` são as mesmas
 | `punho_dir_tras.stl`, `punho_esq_tras.stl` | 1 de cada | 74,3 × 144,9 × 20,6 | Punho de trás (dedos). **Já orientado em `Z = 0`:** lábio na mesa, curva dos dedos e sextavados M5 para cima. Usar **suporte só tocando a mesa** (apoia o degrau plano de 1,9 mm que fica escondido contra a chapa). |
 | `punho_dir_frente.stl`, `punho_esq_frente.stl` | 1 de cada | 74,0 × 144,5 × 13,5 | Punho da frente (palma). **Já orientado em `Z = 0`:** lábio na mesa, curva da palma e rebaixos M5 para cima. Usar **suporte só tocando a mesa** (apoia o degrau plano de 1,9 mm). |
 
-As três peças do mecanismo são iguais nos dois lados (o lado esquerdo é o direito girado, não espelhado). Só a pá
-tem direita e esquerda. As pás são de alumínio de 3 mm, cortadas, não impressas.
+As três peças do mecanismo são iguais nos dois lados (o lado esquerdo é o direito girado, não espelhado). As pás
+também são iguais entre si, e são de alumínio de 3 mm, cortadas, não impressas.
 
 **Ajuste sugerido:** PETG ou ABS/ASA (PLA amolece no carro ou no sol), bico 0,4, camada 0,2, 4 paredes, 40 % ou mais de
 preenchimento; a alavanca e a base superior podem ir a 100 %, são pequenas.
@@ -77,7 +77,7 @@ chapa ficava solta entre elas. Agora as duas metades apertam a chapa de 4 mm e s
 1. Faça os 4 escareados de 90° nos furos Ø4,5 pela **frente** da chapa, testando até a cabeça do M4 × 40 chato ficar rente (pela ISO 10642 a cabeça pode vir entre Ø8,0 e Ø8,9 mm; sobram ≈ 1,8–2,1 mm de parede reta na chapa de 4 mm).
 2. **Instale e aperte os 10 botões de 12 mm ANTES de parafusar as borboletas:** nos 4 botões próximos ao centro `(±78,2; −8,4)` e `(±77,1; +38,8)` a porca M12 traseira passa a 1,2–1,4 mm da parede da `base_inferior` — cabe sem encostar, mas a chave não entra depois que a borboleta estiver no lugar. Monte os botões **sem o O-ring grosso** na frente para sobrar rosca M12 na chapa de 4 mm.
 3. Nos **2 botões centrais `(±83,5; +16,3)`**, dobre os fios soldados a 90° com termo-retrátil (a 25–29,5 mm atrás da chapa ficam o corpo do microswitch e a cabeça do M2 × 10).
-4. Parafuse as duas borboletas pela frente da chapa (`4 × M4 × 40` cabeça chata), monte os punhos (`4 × M5 × 25` + `2 × M5 × 20`) e fixe o conjunto no cubo do Vectra (`6 × M5 × 10` ou `M5 × 12`).
+4. Parafuse as duas borboletas pela frente da chapa (`4 × M4 × 40` cabeça chata), monte os punhos (`4 × M5 × 25` + `2 × M5 × 20`) e rosqueie os 6 espaçadores M5 × 50 nos parafusos do motor e fixe o conjunto neles (`6 × M5 × 12`).
 
 ## Compras para os dois lados
 
@@ -101,7 +101,8 @@ Nenhuma arruela, nenhum rolamento. Os kits de ímã e de microswitch vêm com 5 
 
 | Item | Qtde | Onde vai |
 |---|---|---|
-| Parafuso **M5 × 10** Allen cabeça abaulada (ISO 7380) — **medir antes a rosca do cubo real**: se tiver ≥ 8,5 mm de rosca útil (ou furo passante na aba), prefira **M5 × 12** (pega 8 mm em vez de 6 mm) | 6 | chapa → rosca do cubo |
+| Parafuso **M5 × 12** Allen cabeça abaulada (ISO 7380) | 6 | chapa → espaçadores |
+| **Espaçador sextavado M5 × 50 fêmea-fêmea, rosca passante**, de metal | 6 | no lugar do cubo: um lado no parafuso do motor, o outro recebe o M5 × 12 |
 | Parafuso **M5 × 25** Allen cabeça cilíndrica (DIN 912, cabeça Ø8,5) | 4 | punhos: em cima e no meio da pegada |
 | Porca travante **M5** (DIN 985, altura 5 mm) | 4 | punhos de trás: em cima e no meio da pegada |
 | Parafuso **M5 × 20** Allen cabeça cilíndrica (DIN 912, cabeça Ø8,5) | 2 | punhos: em baixo (fica 100 % embutido na curva do dedo mínimo) |

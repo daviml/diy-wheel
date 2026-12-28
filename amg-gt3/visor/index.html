@@ -9,11 +9,13 @@
  select{background:#2b2f36;color:#eee;border:1px solid #444;border-radius:6px;padding:4px 6px}
  #pull{margin-top:8px;padding-top:6px;border-top:1px solid #444} #estado{font-size:12.5px;margin-top:4px;min-height:34px}
  #estado b{padding:1px 6px;border-radius:4px;background:#333} #estado b.clique{background:#1e8e3e} #estado b.bat{background:#c0392b} #estado b.toque{background:#b7791f}
+ #abas{display:flex;gap:4px;margin:0 0 9px} #abas button{flex:1;margin:0;padding:7px 6px} #abas button.on{background:#1f5f8b;border-color:#3daee9}
  #info{position:absolute;bottom:12px;left:12px;background:#000a;padding:8px 12px;border-radius:8px;font-size:13px;display:none;max-width:460px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head><body>
-<div id="ui"><h1>AMG GT3 (Turn GT) — borboletas 1:1</h1>
+<div id="ui"><div id="abas"><button id="aba_orig" class="on">AMG GT3</button><button id="aba_gt">GT Edition</button></div>
+ <h1 id="titulo">AMG GT3 (Turn GT) — borboletas 1:1</h1>
  <div><button id="front">Frente</button><button id="back">Trás</button><button id="side">Lado</button><button id="iso">3/4 trás</button><button id="zoomb">Borboleta</button><button id="spin">Girar</button></div>
  <label>Explodir <span id="pct">0%</span><input id="exp" type="range" min="0" max="100" value="0"></label>
  <div><button id="anim">Montar / desmontar</button></div>
@@ -31,6 +33,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { criaPico, criaFios } from '../pico/pico3d.js';
 
 const renderer = new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(devicePixelRatio); renderer.setSize(innerWidth,innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(renderer.domElement);
@@ -48,7 +51,7 @@ const MAT = {
  'Chapa frontal':          mat({color:0x8d939b, metalness:.55, roughness:.45}),
  'Punhos':                 IMPRESSO,
  'Botões':                 mat({color:0x26272b, roughness:.4}),
- 'Cubo do Vectra (Lowv 01, Ø82 × 54)': mat({color:0xc9cdd2, metalness:.85, roughness:.35}),
+ 'Espaçadores M5 × 50': mat({color:0xd3d6da, metalness:.8, roughness:.32}),
  'Calços das borboletas':  IMPRESSO,
  'Borboletas (mecanismo)': IMPRESSO,
  'Pás 488':                mat({color:0x8d939b, metalness:.55, roughness:.45}),   // alumínio, igual à chapa
@@ -62,11 +65,15 @@ const MATP = {
  inox: mat({color:0xd5d8da, metalness:.95, roughness:.28}), fio_azul: mat({color:0x1f5fd6, roughness:.6}), fio_preto: mat({color:0x08080a, roughness:.6}), embolo: mat({color:0xb3261e, roughness:.5}),
 };
 MAT['Fios do microswitch'] = MATP.fio_azul;
-const OCULTOS = new Set(['Fios do microswitch']);   // escondidos ao abrir; a caixa em Grupos mostra de novo
+MAT['Raspberry Pi Pico e suporte'] = mat({color:0x1f7a3a, roughness:.5}); MAT['Fios dos botões'] = mat({color:0xf2c21a, roughness:.5});
+// Pico no centro, atrás da chapa (pico/gerar_pico.py): a mesma peça nos dois volantes
+const PICO = { suporte_pico:['Suporte da Pico (impresso, 1 peça)', IMPRESSO, 60], fita:['Fita dupla-face de espuma (VHB) entre a chapa e o suporte', mat({color:0x9aa0a8, roughness:.9}), 30], pico_parafusos:['4 × M2 × 5 autoatarraxante', MATP.aco, 105] };
+const OCULTOS = new Set(['Fios do microswitch']);
+// escondidos ao abrir; a caixa em Grupos mostra de novo
 const MAT_CAPA = mat({color:0x1c1d20, roughness:.7});
 const hiMat = mat({color:0x3daee9, emissive:0x0b3a55, roughness:.4});
 
-// Centro do círculo dos M5 do cubo; X = direita, Y = cima, Z = para o piloto (frente do volante).
+// Centro do volante (eixo do motor); X = direita, Y = cima, Z = para o piloto (frente do volante).
 const CX = -151.1, CY = -16.8;
 
 // ---- nome e grupo das malhas do autor que continuam na montagem (índices do amg.json) ----
@@ -94,14 +101,14 @@ function explodeOffset(i, p, side){
   return V(0,0,0);
 }
 // explosão das borboletas: o conjunto todo sai para trás e para fora; dentro dele cada peça abre pelo campo "expl" do JSON
-const GEXPL = { mec:[75,0,-110], calco:[45,0,-50], frente:[20,0,160] };
+const GEXPL = { mec:[75,0,-110], calco:[45,0,-50], frente:[20,0,160], gt:[60,0,-95] };
 
 const status = document.getElementById('status');
 const [meta, bin, CH, BJ] = await Promise.all([fetch('../malha/amg.json').then(r=>r.json()), fetch('../malha/amg.bin').then(r=>r.arrayBuffer()),
   fetch('../modelos/chapa.json', {cache:'no-store'}).then(r=>r.json()),
   fetch('../modelos/borboleta/borboleta.json', {cache:'no-store'}).then(r=>r.json())]);
 const pivot = new THREE.Group(), root = new THREE.Group(); pivot.add(root); scene.add(pivot);
-const meshes = [], groups = {};
+let meshes = [], groups = {};
 // Saem da malha do autor: cubo (Hub v1), placa traseira, M5 × 70, KFV_40, BU0836A (09/12, mesma lista do gerar.py) e tudo das
 // borboletas (#98–135, M4 × 35 #52–55, parafusos e porcas das pás #56–67), que agora vem de modelos/borboleta (borboleta.py).
 const R = (a,b)=>Array.from({length:b-a+1},(_,k)=>a+k);
@@ -109,17 +116,25 @@ const R = (a,b)=>Array.from({length:b-a+1},(_,k)=>a+k);
 const REMOVIDAS = new Set([96,97,91,1,89,90, 92,93,94,95, ...R(40,51), ...R(20,39), ...R(52,67), ...R(98,135)]);
 const stl = new STLLoader(), NOVAS = {};
 const PUNHOS = {punho_dir_tras:['dir.','trás',1,-45], punho_dir_frente:['dir.','frente',1,50], punho_esq_tras:['esq.','trás',-1,-45], punho_esq_frente:['esq.','frente',-1,50]};
-await Promise.all(['chapa','cubo_vectra','cubo_capa','parafusos_cubo', ...Object.keys(PUNHOS).map(n=>'punhos/'+n)].map(async n=>{ NOVAS[n]=await stl.loadAsync('../modelos/'+n+'.stl?v='+Date.now()); }));
+await Promise.all(['chapa','espacadores','parafusos_cubo', ...Object.keys(PUNHOS).map(n=>'punhos/'+n)].map(async n=>{ NOVAS[n]=await stl.loadAsync('../modelos/'+n+'.stl?v='+Date.now()); }));
 function addMesh(g, grp, label, off, i, name='', mt=MAT[grp]){
   g.computeBoundingBox(); const bb=g.boundingBox;
   const info = {name, center:bb.getCenter(new THREE.Vector3()), size:bb.getSize(new THREE.Vector3())};
   const m = new THREE.Mesh(g, mt); m.userData = {i, grp, label, info, off, mat: mt};
   root.add(m); meshes.push(m); (groups[grp]??=[]).push(m); return m; }
 for(const n in NOVAS) NOVAS[n].computeVertexNormals();
-addMesh(NOVAS.chapa, 'Chapa frontal', `Chapa frontal de ${CH.esp} mm, lisa: 6 × Ø5,5 em Ø64 (cubo), 4 × Ø4,5 escareados (borboletas), 10 × Ø12,3 (botões), 6 × Ø6 (punhos)`, new THREE.Vector3(0,0,0), 'chapa.stl');
-addMesh(NOVAS.cubo_vectra, 'Cubo do Vectra (Lowv 01, Ø82 × 54)', 'Cubo Lowv 01 — núcleo de alumínio: frente 6 × M5 em Ø64 (recorte em estrela), base 6 × Ø70', new THREE.Vector3(0,0,-90), 'cubo_vectra.stl');
-addMesh(NOVAS.cubo_capa, 'Cubo do Vectra (Lowv 01, Ø82 × 54)', 'Cubo Lowv 01 — capa preta Ø82 × 54 com frisos', new THREE.Vector3(0,0,-90), 'cubo_capa.stl', '', MAT_CAPA);
-addMesh(NOVAS.parafusos_cubo, 'Parafusos e porcas', '6 × M5 × 10 cabeça abaulada (chapa → aba do cubo, rosca no cubo)', new THREE.Vector3(0,0,70), 'parafusos_cubo.stl');
+await Promise.all(Object.keys(PICO).map(async n=>{ const g=await stl.loadAsync('../pico/modelos/'+n+'.stl?v='+Date.now()); g.computeVertexNormals(); g.computeBoundingBox(); g.translate(-151.10,-16.76,2.104); PICO[n].push(g); }));
+// Pico detalhada e fiação (pico/pico3d.js): cada fio sai do terminal e termina no pino dele; clique no fio ou no pino para ver o nome
+async function poePico(pai, vol, add){
+  for(const n in PICO){ const [l,m,dz,g]=PICO[n], bb=g.boundingBox, x=new THREE.Mesh(g,m); x.userData={i:n+'.stl',grp:'Raspberry Pi Pico e suporte',label:l,info:{name:'',center:bb.getCenter(new THREE.Vector3()),size:bb.getSize(new THREE.Vector3())},off:new THREE.Vector3(0,0,-dz),mat:m,base:new THREE.Vector3()}; pai.add(x); add(x); }
+  const F=await criaFios(stl,'../pico/',vol), cx=new THREE.Box3();
+  for(const [G,grp,off] of [[criaPico(F.usados),'Raspberry Pi Pico e suporte',85],[F.grupo,'Fios dos botões',0]]){ const w=new THREE.Group(); w.position.set(-151.10,-16.76,2.104); w.add(G); pai.add(w); w.updateWorldMatrix(true,true); const q=pai.getWorldPosition(new THREE.Vector3());
+    G.traverse(m=>{ if(!m.isMesh) return; cx.setFromObject(m); let c=m.parent, cabo=false; while(c&&c!==G){ cabo||=c.name==='cabo'; c=c.parent; }
+      Object.assign(m.userData,{i:off?'Pico':'fiação',grp,label:m.userData.nome,info:{name:'',center:cx.getCenter(new THREE.Vector3()).sub(q),size:cx.getSize(new THREE.Vector3())},off:new THREE.Vector3(0,0,off),mat:m.material,base:m.position.clone(),semQuadro:cabo}); add(m); }); } }
+await poePico(root,'amg',m=>{ meshes.push(m); (groups[m.userData.grp]??=[]).push(m); });
+addMesh(NOVAS.chapa, 'Chapa frontal', `Chapa frontal de ${CH.esp} mm, lisa: 6 × Ø5,5 em Ø70 (parafusos do motor), 4 × Ø4,5 escareados (borboletas), 10 × Ø12,3 (botões), 6 × Ø6 (punhos)`, new THREE.Vector3(0,0,0), 'chapa.stl');
+addMesh(NOVAS.espacadores, 'Espaçadores M5 × 50', '6 espaçadores sextavados M5 × 50, rosca passante: um lado no parafuso do motor, o outro recebe o parafuso do volante', new THREE.Vector3(0,0,-90), 'espacadores.stl');
+addMesh(NOVAS.parafusos_cubo, 'Parafusos e porcas', '6 × M5 × 12 cabeça abaulada (chapa → espaçador)', new THREE.Vector3(0,0,70), 'parafusos_cubo.stl');
 for(const [n,[lado,pos,o,dz]] of Object.entries(PUNHOS)) addMesh(NOVAS['punhos/'+n], 'Punhos', `Punho ${lado} — ${pos} (impresso), lábio rebaixado para a chapa de ${CH.esp} mm`, new THREE.Vector3(o*80,0,dz), n+'.stl');
 // Com a chapa de 4 mm a face da frente recuou: botões, cabeças dos M5 dos punhos (com o punho da frente) e porcas (com o de trás) acompanham.
 const dzAutor = i => (i>=68&&i<=88)||(i>=2&&i<=7) ? CH.dz_frente : (i>=8&&i<=19) ? CH.dz_tras : 0;
@@ -141,17 +156,18 @@ meta.forEach((p,i)=>{
 // ---- borboletas 1:1 (modelos/borboleta, referencial "mec"; T leva ao referencial da malha em cada lado) ----
 const GEO = {};
 await Promise.all([...new Set(BJ.pecas.map(p=>p.arq))].map(async a=>{ const g=await stl.loadAsync('../modelos/borboleta/'+a+'?v='+Date.now()); g.computeVertexNormals(); g.computeBoundingBox(); GEO[a]=g; }));
-const LADOS = {};
-for(const lado of ['dir','esq']){
-  const T = new THREE.Matrix4().set(...BJ.T[lado]);
-  const lg = new THREE.Group(); lg.matrixAutoUpdate=false; lg.matrix.copy(T); root.add(lg);
+let LADOS = {};
+// monta as duas borboletas em `pai` a partir de um borboleta.json (J) e das malhas dele (G)
+function montaBorboletas(pai, J, G){ for(const lado of ['dir','esq']){
+  const T = new THREE.Matrix4().set(...J.T[lado]);
+  const lg = new THREE.Group(); lg.matrixAutoUpdate=false; lg.matrix.copy(T); pai.add(lg);
   const giro = (p)=>{ const a=new THREE.Group(), b=new THREE.Group(); a.position.set(...p); b.position.set(-p[0],-p[1],-p[2]); a.add(b); lg.add(a); return [a,b]; };
-  const [pivA, inA] = giro(BJ.eixo.p), [pivM, inM] = giro(BJ.micro.eixo_p);
+  const [pivA, inA] = giro(J.eixo.p), [pivM, inM] = giro(J.micro.eixo_p);
   const L = LADOS[lado] = {lg, pivA, pivM, emb:null, ang:0};
   const Rm = new THREE.Matrix3().setFromMatrix4(T);            // diagonal ±1: a inversa é ela mesma
-  for(const p of BJ.pecas){
-    if(p.lado!=='ambos' && p.lado!==lado) continue;
-    const g = GEO[p.arq], mt = MATP[p.mat], bb = g.boundingBox;
+  for(const p of J.pecas){
+    if((p.lado!=='ambos' && p.lado!==lado) || p.mat.startsWith('fio')) continue;      // os fios do micro agora vêm da fiação completa
+    const g = G[p.arq], mt = MATP[p.mat], bb = g.boundingBox;
     const m = new THREE.Mesh(g, mt);
     const gw = GEXPL[p.gexpl], o = lado==='dir'?1:-1;
     const off = new THREE.Vector3(gw[0]*o, gw[1], gw[2]).applyMatrix3(Rm).add(new THREE.Vector3(...p.expl));
@@ -162,56 +178,82 @@ for(const lado of ['dir','esq']){
     if(p.move==='micro_embolo') L.emb = m;
     meshes.push(m); (groups[grp]??=[]).push(m);
   }
-}
+} }
+montaBorboletas(root, BJ, GEO);
 root.position.set(-CX, -CY, 0);   // centro do cubo na origem
 
 // ---- movimento da borboleta ----
-const rad = THREE.MathUtils.degToRad, A = BJ.ang, mm = x=>x.toFixed(1).replace('.',',');
-function phiDe(ang){ const t=BJ.tabela; if(ang<=t[0][0]) return t[0][1]; for(let i=1;i<t.length;i++) if(ang<=t[i][0]){ const u=(ang-t[i-1][0])/(t[i][0]-t[i-1][0]); return t[i-1][1]+u*(t[i][1]-t[i-1][1]); } return t[t.length-1][1]; }
+// dados da borboleta da aba aberta
+const bj = ()=>ABA.BJ||BJ;
+const rad = THREE.MathUtils.degToRad, mm = x=>x.toFixed(1).replace('.',',');
+function phiDe(ang){ const t=bj().tabela; if(ang<=t[0][0]) return t[0][1]; for(let i=1;i<t.length;i++) if(ang<=t[i][0]){ const u=(ang-t[i-1][0])/(t[i][0]-t[i-1][0]); return t[i-1][1]+u*(t[i][1]-t[i-1][1]); } return t[t.length-1][1]; }
 function puxa(lado, ang){
-  const L = LADOS[lado], M = BJ.micro; ang = Math.max(0, Math.min(A.batente, ang)); L.ang = ang;
+  const L = LADOS[lado], M = bj().micro, A = bj().ang; ang = Math.max(0, Math.min(A.batente, ang)); L.ang = ang;
   L.pivA.rotation.y = rad(ang);                                  // giro positivo em +Y = puxar
-  const phi = phiDe(ang); L.pivM.rotation.x = rad(phi)*M.eixo_d[0];   // a alavanquinha foi exportada deitada (φ = 0)
-  L.emb.userData.base.set(0, 0, M.eixo_p[2] + M.dy_embolo*Math.tan(rad(phi)) + M.desl/Math.cos(rad(phi)));
+  const phi = phiDe(ang); L.pivM.quaternion.setFromAxisAngle(new THREE.Vector3(...M.eixo_d), rad(phi));   // a alavanquinha foi exportada deitada (φ = 0)
+  L.emb.userData.base.set(...(M.emb_dir||[0,0,1])).multiplyScalar((M.n_eixo??M.eixo_p[2]) + M.dy_embolo*Math.tan(rad(phi)) + M.desl/Math.cos(rad(phi)));
   L.emb.position.copy(L.emb.userData.off).multiplyScalar(k).add(L.emb.userData.base);
   return phi;
 }
 const pux=document.getElementById('pux'), ppct=document.getElementById('ppct'), estado=document.getElementById('estado'), ladoSel=document.getElementById('lado');
 let pull=0;
 function setPull(v){ pull=Math.max(0,Math.min(1,v)); pux.value=Math.round(pull*100); ppct.textContent=Math.round(pull*100)+'%';
-  const ang=pull*A.batente, quais=ladoSel.value; let phi=0;
+  const A=bj().ang, Mi=bj().micro, ang=pull*A.batente, quais=ladoSel.value; let phi=0;
   for(const l of ['dir','esq']) phi = puxa(l, (quais==='ambos'||quais===l) ? ang : 0) || phi;
   const [cls,txt] = ang>=A.batente-0.02 ? ['bat','BATENTE'] : ang>=A.clique ? ['clique','CLIQUE (acionado)'] : ang>=A.toque ? ['toque','encostou no micro'] : ['','livre'];
-  const hA = BJ.micro.h_eixo + BJ.micro.alav_r*Math.sin(rad(phiDe(ang))) + BJ.micro.alav_desl*Math.cos(rad(phiDe(ang)));
-  estado.innerHTML = `<b class="${cls}">${txt}</b> ${mm(ang)}° · ponta da pá ${mm(BJ.braco_pa*rad(ang))} mm<br><span style="color:#aaa">encosta ${mm(A.toque)}° · clique ${mm(A.clique)}° · batente ${mm(A.batente)}° · ponta da alavanquinha ${hA.toFixed(2).replace('.',',')} mm</span>`; }
+  const hA = Mi.h_eixo + Mi.alav_r*Math.sin(rad(phiDe(ang))) + Mi.alav_desl*Math.cos(rad(phiDe(ang)));
+  estado.innerHTML = `<b class="${cls}">${txt}</b> ${mm(ang)}° · ponta da pá ${mm((ABA.braco||BJ.braco_pa)*rad(ang))} mm<br><span style="color:#aaa">encosta ${mm(A.toque)}° · clique ${mm(A.clique)}° · batente ${mm(A.batente)}° · ponta da alavanquinha ${hA.toFixed(2).replace('.',',')} mm</span>`; }
 pux.oninput=()=>setPull(pux.value/100); ladoSel.onchange=()=>setPull(pull);
 let pullT=null; document.getElementById('puxar').onclick=()=>{ const t0=performance.now();
   pullT=t=>{ const u=(t-t0)/1500; if(u>=1){ setPull(0); pullT=null; return; } const w=u<.4?u/.4 : u<.6?1 : (1-u)/.4; setPull(w*w*(3-2*w)); }; };
 
 const gEl = document.getElementById('groups');
-for(const k of Object.keys(MAT)){ const ms=groups[k]; if(!ms) continue;
-  const d=document.createElement('label'); const sw='#'+MAT[k].color.getHexString();
-  d.innerHTML=`<input type=checkbox ${OCULTOS.has(k)?'':'checked'}> <span style="display:inline-block;width:10px;height:10px;background:${sw};border:1px solid #666;border-radius:2px"></span> ${k} (${ms.length})`;
-  d.firstChild.onchange=e=>ms.forEach(m=>m.visible=e.target.checked); gEl.appendChild(d); }
-status.textContent = `${meshes.length} peças. Borboletas 1:1: microswitch ${BJ.micro.modelo||''} pelo datasheet, ímãs Ø12 × 3 embutidos, parafusos por norma. Clique numa peça para ver o nome. Arraste gira, scroll zoom, botão direito move.`;
+const VIS = {orig:new Set(OCULTOS), gt:new Set(OCULTOS)};           // grupos escondidos em cada aba
+function listaGrupos(){ gEl.innerHTML=''; for(const k of Object.keys(ABA.mat)){ const ms=groups[k]; if(!ms) continue; ms.forEach(m=>m.visible=!VIS[ABA.id].has(k));
+  const d=document.createElement('label'); const sw='#'+ABA.mat[k].color.getHexString();
+  d.innerHTML=`<input type=checkbox ${VIS[ABA.id].has(k)?'':'checked'}> <span style="display:inline-block;width:10px;height:10px;background:${sw};border:1px solid #666;border-radius:2px"></span> ${k} (${ms.length})`;
+  d.firstChild.onchange=e=>{ VIS[ABA.id][e.target.checked?'delete':'add'](k); ms.forEach(m=>m.visible=e.target.checked); }; gEl.appendChild(d); } }
+
+// ---- abas: cada versão tem as próprias peças; a câmera, a explosão e a borboleta puxada são as mesmas, para comparar ----
+const ABAS = { orig:{id:'orig', root, meshes, groups, LADOS, mat:MAT, titulo:'AMG GT3 (Turn GT) — borboletas 1:1',
+  texto:`${meshes.length} peças. Borboletas 1:1: microswitch ${BJ.micro.modelo||''} pelo datasheet, ímãs Ø12 × 3 embutidos, parafusos por norma. Clique numa peça para ver o nome. Arraste gira, scroll zoom, botão direito move.`} };
+let ABA = ABAS.orig;
+async function carregaGT(){ const { montaGT } = await import('./gt.js?v='+Date.now());
+  const r = new THREE.Group(); r.position.copy(root.position); r.visible=false; pivot.add(r);
+  const ant=[meshes,groups,LADOS]; meshes=[]; groups={}; LADOS={};
+  const T = {id:'gt', root:r};
+  try { Object.assign(T, await montaGT({THREE, stl, pai:r, CX, CY, mat, IMPRESSO, MATP, montaBorboletas, addPeca:m=>{ meshes.push(m); (groups[m.userData.grp]??=[]).push(m); }, novas:NOVAS, matEspac:MAT['Espaçadores M5 × 50'], matChapa:MAT['Chapa frontal'], matBotao:MAT['Botões'], poePico, matPico:MAT['Raspberry Pi Pico e suporte'], matFios:MAT['Fios dos botões']}));
+    T.meshes=meshes; T.groups=groups; T.LADOS=LADOS; T.texto=`${meshes.length} peças. `+T.texto; ABAS.gt=T; }
+  finally { [meshes,groups,LADOS]=ant; } }
+async function abre(id){
+  const bt={orig:document.getElementById('aba_orig'), gt:document.getElementById('aba_gt')};
+  if(id==='gt' && !ABAS.gt){ bt.gt.textContent='Carregando…'; try { await carregaGT(); } catch(e){ console.error(e); status.textContent='Não consegui carregar a GT Edition: '+e.message; bt.gt.textContent='GT Edition'; return; } bt.gt.textContent='GT Edition'; }
+  if(sel){ sel.material=sel.userData.mat; sel=null; infoEl.style.display='none'; }
+  ABA.root.visible=false; ABA=ABAS[id]; ABA.root.visible=true; ({meshes,groups,LADOS}=ABA);
+  for(const b in bt) bt[b].classList.toggle('on', b===id);
+  document.getElementById('titulo').textContent=ABA.titulo; status.textContent=ABA.texto;
+  listaGrupos(); applyExplode(k); setPull(pull); history.replaceState(null,'',id==='gt'?'#gt':location.pathname); }
+document.getElementById('aba_orig').onclick=()=>abre('orig'); document.getElementById('aba_gt').onclick=()=>abre('gt');
 
 // explosão
 let k=0; const exp=document.getElementById('exp'), pct=document.getElementById('pct');
 function applyExplode(v){ k=v; pct.textContent=Math.round(v*100)+'%'; exp.value=Math.round(v*100);
-  for(const m of meshes){ m.position.copy(m.userData.off).multiplyScalar(v); if(m.userData.base) m.position.add(m.userData.base); } }
+  for(const m of meshes){ m.position.copy(m.userData.off).multiplyScalar(v); if(m.userData.base) m.position.add(m.userData.base); if(m.userData.fio) m.visible=v<.01&&!VIS[ABA.id].has(m.userData.grp); } }      // desmontado: sem os fios
 exp.oninput=()=>applyExplode(exp.value/100);
 let animT=null; document.getElementById('anim').onclick=()=>{ const from=k, to=k>0.5?0:1, t0=performance.now();
   animT=t=>{ const u=Math.min(1,(t-t0)/1600), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; applyExplode(from+(to-from)*e); if(u>=1) animT=null; }; };
 
 // câmera
-function frame(dir, alvo=meshes, folga=1.25){ scene.updateMatrixWorld(true); const b=new THREE.Box3(); alvo.forEach(m=>m.visible&&b.expandByObject(m));
+function frame(dir, alvo=meshes, folga=1.25){ scene.updateMatrixWorld(true); const b=new THREE.Box3(); alvo.forEach(m=>m.visible&&!m.userData.semQuadro&&b.expandByObject(m));
   const c=b.getCenter(new THREE.Vector3()), r=b.getSize(new THREE.Vector3()).length()/2; ctl.target.copy(c);
-  cam.position.copy(c).add(dir.clone().normalize().multiplyScalar(r/Math.tan(THREE.MathUtils.degToRad(17.5))*folga)); }
+  cam.position.copy(c).add(dir.clone().normalize().multiplyScalar(r/Math.tan(THREE.MathUtils.degToRad(17.5))*folga*estreito())); }
+// janela estreita: afasta a câmera para a peça caber ao lado do painel
+function estreito(){ const w=innerWidth>700?document.getElementById('ui').offsetWidth+24:0; return Math.max(1, .92*innerHeight/Math.max(200,innerWidth-w)); }
 let lastDir=new THREE.Vector3(0.6,0.35,1);
 front.onclick=()=>frame(lastDir=new THREE.Vector3(0,0,1)); back.onclick=()=>frame(lastDir=new THREE.Vector3(0,0.1,-1));
 side.onclick=()=>frame(lastDir=new THREE.Vector3(1,0.12,0.02)); iso.onclick=()=>frame(lastDir=new THREE.Vector3(0.8,0.45,-0.9));
 // "Borboleta": aproxima no mecanismo da direita, visto de baixo e de trás (lado do microswitch)
-function zoomBorboleta(dir=new THREE.Vector3(1,-0.25,-0.35)){ const alvo=[]; LADOS.dir.lg.traverse(o=>{ if(o.isMesh && o.userData.grp!=='Pás 488') alvo.push(o); }); frame(dir, alvo, 1.15); }
+function zoomBorboleta(dir=new THREE.Vector3(1,-0.25,-0.35)){ const alvo=[]; LADOS.dir.lg.traverse(o=>{ if(o.isMesh && !o.userData.grp.startsWith('Pás')) alvo.push(o); }); frame(dir, alvo, 1.15); }
 zoomb.onclick=()=>zoomBorboleta();
 let spin=false; document.getElementById('spin').onclick=e=>{spin=!spin; e.target.classList.toggle('on',spin)};
 
@@ -227,12 +269,12 @@ renderer.domElement.addEventListener('pointerup',e=>{ if(!down||Math.hypot(e.cli
   infoEl.style.display='block';
   infoEl.innerHTML=`<b>${u.label}</b> · ${u.grp}<br>Caixa: ${s.x.toFixed(1)} × ${s.y.toFixed(1)} × ${s.z.toFixed(1)} mm · centro (${(c.x-CX).toFixed(1)}; ${(c.y-CY).toFixed(1)}; ${c.z.toFixed(1)})<br><span style="color:#999">${typeof u.i==='number'?'malha #'+u.i:u.i}${u.info.name?' · '+u.info.name:''}</span>`; });
 
-setPull(0); frame(lastDir);
+listaGrupos(); status.textContent=ABA.texto; setPull(0); frame(lastDir); if(location.hash==='#gt') await abre('gt');
 // desloca o centro da imagem para a direita do painel
 function fitView(){ cam.aspect=innerWidth/innerHeight; const w=document.getElementById('ui').offsetWidth+24;
   if(innerWidth>700) cam.setViewOffset(innerWidth,innerHeight,-w/2,0,innerWidth,innerHeight); else cam.clearViewOffset();
   cam.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); }
 fitView(); addEventListener('resize',fitView);
 renderer.setAnimationLoop(t=>{ if(animT) animT(t); if(pullT) pullT(t); if(spin) pivot.rotation.y+=0.005; ctl.update(); renderer.render(scene,cam); });
-window.__amg={scene,meshes,applyExplode,frame,cam,ctl,setPull,puxa,zoomBorboleta,LADOS,BJ};
+window.__amg={scene,get meshes(){return meshes},abre,ABAS,applyExplode,frame,cam,ctl,setPull,puxa,zoomBorboleta,get LADOS(){return LADOS},BJ};
 </script></body></html>

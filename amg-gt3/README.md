@@ -2,6 +2,12 @@
 
 Pasta só do volante AMG GT3 da Turn Racing. Objetivo: **enxugar as peças e deixar simples de construir, gastando pouco**.
 
+> **28/12/2026:** existe uma segunda versão, com chapa de recortes agressivos (AMG GT Edition), em [`gt-edition/`](gt-edition/README.md).
+> No visor é a aba **GT Edition**. Nesta versão a pá mudou (espelhada, 63 → 101 mm) e entrou o
+> [suporte da Pico](pico/README.md), igual nas duas. **O cubo do Vectra saiu:** o volante vai em
+> 6 espaçadores M5 × 50 com rosca passante, nos parafusos do motor, e os 6 furos centrais da chapa passaram de Ø64 para Ø70 (medida
+> confirmada pelo Davi). O que está escrito abaixo sobre o cubo é histórico. Ver [`../na-base/`](../na-base/README.md).
+
 ## Decisões
 
 **09/12/2026 (noite) — chapa de 4 mm e acerto do que impedia construir.** Tudo abaixo sai de `gerar.py` e está
@@ -79,8 +85,8 @@ redesenhadas em volta deles:
   reto 25,4 mm até a chapa (24,4 × 32,9 × 53,5 no total), com os arredondados do fundo preenchidos; por dentro nada
   mudou. Sem o recorte do botão e sem a aba sob o micro: os terminais ficam soltos ao lado do bloco. No volante o pé
   encosta na chapa (o autor deixava 0,32 mm de vão) e a base assenta reta (no CAD do autor estava 0,78° torta).
-- **Mesmas peças nos dois lados:** o mecanismo esquerdo é o direito girado 180°, não espelhado. Só a pá tem lado.
-  As pás são de alumínio de 3 mm, cortadas.
+- **Mesmas peças nos dois lados:** o mecanismo esquerdo é o direito girado 180°, não espelhado. As pás também são
+  iguais desde 28/12/2026 (488 espelhada, 101 mm), de alumínio de 3 mm, cortadas.
 - **Folgas** (todas em `modelos/borboleta/conferencia.txt`, sem falhas): furos M4 Ø4,4/4,5; M3 Ø3,2/3,5; M2 Ø2,4;
   alavanca 0,2 por lado dentro da base superior; no batente o conjunto móvel fica a 6,2 mm do cubo.
 

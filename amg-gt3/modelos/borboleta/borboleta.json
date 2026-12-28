@@ -79,7 +79,7 @@
   "ttp": 16.756582260131836,
   "batente_autor": 19.345306396484375
  },
- "braco_pa": 67.3872624201799,
+ "braco_pa": 67.38662096292377,
  "tabela": [
   [
    0.0,
@@ -255,7 +255,7 @@
   },
   {
    "arq": "pa_dir.stl",
-   "nome": "Pá 488 direita (3 mm)",
+   "nome": "Pá 488 espelhada, direita (3 mm; as duas são iguais)",
    "grupo": "Pás 488",
    "mat": "aluminio",
    "move": "alavanca",
@@ -269,7 +269,7 @@
   },
   {
    "arq": "pa_esq.stl",
-   "nome": "Pá 488 esquerda (3 mm)",
+   "nome": "Pá 488 espelhada, esquerda (3 mm; as duas são iguais)",
    "grupo": "Pás 488",
    "mat": "aluminio",
    "move": "alavanca",

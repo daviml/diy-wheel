@@ -73,6 +73,7 @@ DIN985 = {'M3': dict(d=3.0, s=5.5, m=4.0), 'M4': dict(d=4.0, s=7.0, m=5.0)}     
 L_MICRO = 10                    # M2 × 10 do micro: corpo 6,4 + parede até a porca embutida por dentro
 L_EIXO, L_TRAVA, L_CALCO, L_PA = 40, 5, 40, 12       # comprimentos escolhidos (o autor usa M4 × 35 no calço)
 PA_FACE = 5.28                  # face de trás da pá ao longo do eixo do furo, a partir do meio do furo da alavanca (medido na malha)
+PA_CORDA = 15.5                 # da borda de dentro da pá para fora: daqui em diante as duas metades espelhadas são ligadas por uma borda lisa (gerar.py usa o mesmo)
 
 # ───────────────────────── utilidades de geometria ─────────────────────────
 def v3(v): return np.array([v.X, v.Y, v.Z])
@@ -517,7 +518,16 @@ class Volante:
 
     def para_malha(self, tm, lado): t = tm.copy(); t.apply_transform(self.T[lado]); return t
     def pa_mec(self, lado):
-        t = malha(133 if lado == 'dir' else 132); t.apply_transform(self.autor[lado]['malha2mec']); return t
+        """Pá 488 do autor com o lado curto trocado pelo espelho do lado longo (pedido do Davi, 28/12/2026): 63 → 101 mm, simétrica em
+        torno do braço, então a direita e a esquerda viram a mesma peça."""
+        t = malha(132); t.apply_transform(self.autor['esq']['malha2mec']); t.merge_vertices(); m = mf_de(t)      # a mesma malha nos dois lados
+        assert m.status() == mf.Error.NoError and m.volume() > 0
+        s = 1.0 if t.bounds[1, 1] > -t.bounds[0, 1] else -1.0
+        h = m.trim_by_plane((0, s, 0), 0.0); m = h + h.mirror((0, 1, 0))                      # metade longa + espelho
+        nm = t.facets_normal[np.argmax(t.facets_area)]; u = np.array([abs(nm[2]), 0, -nm[0] * np.sign(nm[2])]); u /= np.linalg.norm(u)
+        corte = float((t.vertices @ u).min()) + PA_CORDA                                          # a borda de fora liga as duas metades sem o vale do meio
+        m = m + m.trim_by_plane(tuple(u), corte).hull()
+        g = m.to_mesh(); r = trimesh.Trimesh(np.asarray(g.vert_properties)[:, :3], np.asarray(g.tri_verts)); r.merge_vertices(); assert r.is_watertight, 'pá aberta'; return r
 
 # ───────────────────────── conferência ─────────────────────────
 class Conf:
@@ -693,7 +703,7 @@ def confere(M, V, out):
     for lado in ('dir', 'esq'):
         pa = V.pa_mec(lado); alav_tm = tm_de(P['alavanca'])
         g, modo = folga_malhas(pa, alav_tm, 5); vc = (mf_de(pa) ^ mf_de(alav_tm)).volume()
-        out.ok(g < 0.15 and vc < 1.0, f'{lado}: pá do autor × alavanca: distância {mm(g)}, volume comum {vc:.2f} mm³ (a pá apoia na alavanca)')
+        out.ok(g < 0.15 and vc < 1.0, f'{lado}: pá × alavanca: distância {mm(g)}, volume comum {vc:.2f} mm³ (a pá apoia na alavanca)')
         d_, a_, m_, L_ = M.furos_pa[0]; vv = pa.vertices - m_; tt = vv @ a_; rr = np.linalg.norm(vv - np.outer(tt, a_), axis=1)
         out.ok(abs(tt[rr < 3.4].max() - PA_FACE) < 0.03, f'{lado}: face de trás da pá a {mm(tt[rr < 3.4].max())} do meio do furo (PA_FACE = {mm(PA_FACE)}); escareado da pá Ø{mm(2 * rr[(rr < 3.4) & (tt > PA_FACE - 0.03)].max())} para cabeça Ø6,00')
         for k in ('pa_m3x12_a', 'pa_m3x12_b'):
@@ -742,8 +752,8 @@ PECAS = [  # chave, nome no visor, grupo, material, quem move, lado, explosão (
     ('base_inferior', 'Base inferior com o pé até a chapa, peça única (impressa) — batente, M4 na vertical e fixação do SS-5GL', 'Borboletas (mecanismo)', 'impresso', 'fixo', 'ambos', (0, 0, 0), 'mec'),
     ('base_superior', 'Base superior (impressa) — ímã Ø12 × 3 embutido', 'Borboletas (mecanismo)', 'impresso', 'fixo', 'ambos', (0, 0, 45), 'mec'),
     ('alavanca', 'Alavanca (impressa) — ímã Ø12 × 3 embutido e dente do micro', 'Borboletas (mecanismo)', 'impresso', 'alavanca', 'ambos', (60, 0, 45), 'mec'),
-    ('pa_dir', 'Pá 488 direita (3 mm)', 'Pás 488', 'aluminio', 'alavanca', 'dir', (60, 0, 120), 'mec'),
-    ('pa_esq', 'Pá 488 esquerda (3 mm)', 'Pás 488', 'aluminio', 'alavanca', 'esq', (60, 0, 120), 'mec'),
+    ('pa_dir', 'Pá 488 espelhada, direita (3 mm; as duas são iguais)', 'Pás 488', 'aluminio', 'alavanca', 'dir', (60, 0, 120), 'mec'),
+    ('pa_esq', 'Pá 488 espelhada, esquerda (3 mm; as duas são iguais)', 'Pás 488', 'aluminio', 'alavanca', 'esq', (60, 0, 120), 'mec'),
     ('ima_fixo', 'Ímã fixo — neodímio Ø12 × 3 (N35)', 'Ímãs', 'ima', 'fixo', 'ambos', (0, 0, 85), 'mec'),
     ('ima_movel', 'Ímã móvel — neodímio Ø12 × 3 (N35)', 'Ímãs', 'ima', 'alavanca', 'ambos', (60, 0, 18), 'mec'),
     ('micro_corpo', 'Microswitch Omron SS-5GL / SS-01GL — corpo 19,8 × 6,4 × 9,5 e terminais de solda', 'Microswitch', 'micro', 'fixo', 'ambos', (32, 0, 0), 'mec'),

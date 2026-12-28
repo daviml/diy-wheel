@@ -7,7 +7,7 @@ Rode:  ~/.venvs/cad/bin/python amg-gt3/gerar.py
 (Lowv 01: Ø82 × 54, frente 6 × M5 em Ø64, base 6 × Ø70).
 09/12/2026 (noite) — chapa de 4 mm, lisa (sem o chanfro fresado do autor), feita a partir do DXF do autor:
 - modelos/chapa.stl e cortar/chapa_4mm.dxf (+ gabarito PDF 1:1): contorno e recortes dos dedos do autor;
-  6 × Ø5,5 em Ø64 (cubo); 4 × Ø4,5 escareados (2 M4 de cada borboleta, na vertical, a 16 mm);
+  6 × Ø5,5 em Ø70 (parafusos do motor; até 28/12/2026 eram Ø64, do cubo); 4 × Ø4,5 escareados (2 M4 de cada borboleta, na vertical, a 16 mm);
   10 × Ø12,3 (botão de metal de 12 mm; o autor: Ø13,6); 6 × Ø6 dos punhos — os 4 dos cantos do autor e 2 NOVOS no
   meio da pegada, onde os punhos têm furo e a chapa do autor não tinha. Os 2 Ø6 do autor que ficavam tapados pelos
   punhos, sem parafuso, foram fechados.
@@ -15,8 +15,9 @@ Rode:  ~/.venvs/cad/bin/python amg-gt3/gerar.py
   curva externa para cima): os 4 STL do autor com o lábio rebaixado. Os lábios do autor somam 5,82 mm: fechavam um no
   outro antes de apertar a chapa (4,5 no autor, 4 aqui). Agora cada lábio tem 1,90 mm: os punhos apertam a chapa de
   4 mm e sobra 0,2 mm entre os lábios.
-- cortar/pa_3mm.dxf (+ gabarito): pá 488 do autor (as duas são a mesma peça virada).
-- cubo_vectra.stl, cubo_capa.stl, parafusos_cubo.stl: como antes, na face de trás da chapa (que não mudou de lugar).
+- cortar/pa_3mm.dxf (+ gabarito): pá 488 do autor com o lado curto trocado pelo espelho do longo (28/12/2026): 101 mm, 2 iguais.
+- 28/12/2026: o cubo do Vectra saiu. O volante vai em 6 espaçadores sextavados M5 × 50 (espacadores.stl), rosqueados nos parafusos do motor, e os 6 furos
+  da chapa passaram de Ø64 (cubo) para Ø70 (motor). cubo_vectra.stl e cubo_capa.stl continuam sendo gerados só como guardado.
 """
 import json, os, sys
 import numpy as np, trimesh, shapely, ezdxf
@@ -46,6 +47,8 @@ ESP = 4.0                                  # espessura da chapa (o autor: 4,5)
 C = np.array([-151.10, -16.76])            # centro do cubo na chapa (centro dos 4 furos do cubo antigo, Ø70)
 Z_TRAS = 2.104; Z_FRENTE = Z_TRAS + ESP    # a face de trás fica onde estava (cubo e borboletas encostam nela)
 FURACAO_VOL, FURACAO_BASE = 64.0, 70.0     # cubo do Vectra: lado do volante / lado da base
+CIRCULO = 70.0                             # furos da chapa = círculo dos parafusos do motor (medido pelo Davi em 28/12/2026)
+ESPAC_L, ESPAC_AF, PARAF_L = 50.0, 8.0, 12.0   # espaçador sextavado M5 fêmea-fêmea com rosca passante; parafuso da frente M5 × 12
 ANG = [np.radians(90 + 60 * k) for k in range(6)]          # um furo às 12h (como no Lotse/diy-dd)
 ANG_BASE = [a + np.radians(30) for a in ANG]               # A MEDIR: defasagem dos 6 × 70 da base
 FURO_M5 = 5.5
@@ -53,6 +56,7 @@ CALCO_DY, FURO_M4, CAB_M4 = 8.0, 4.5, 8.2  # 2 M4 de cada borboleta na vertical,
 FURO_BOTAO = 12.3                          # botão de metal de 12 mm (rosca M12); o autor: Ø13,6
 FURO_PUNHO = 6.0                           # M5 dos punhos (igual ao autor)
 LABIO = 1.90                               # altura do lábio de cada punho a partir da face que assenta na chapa (autor: 2,90 e 2,92)
+PA_CORDA = 15.5                            # igual ao borboleta.py: ligação lisa das duas metades da pá, do lado de fora
 PA_ESP, PA_FURO = 3.0, 3.5                 # pá: alumínio de 3 mm, 2 × Ø3,5 escareados para M3 cabeça chata
 
 # ---- cubo do Vectra real: Lowv 01 (fotos e medidas do anúncio, 09/12/2026) ----
@@ -141,7 +145,7 @@ def furos_chapa(punhos):
     """Lista de furos da chapa nova: (x, y, Ø, tipo)."""
     _, _, _, circ = dxf_autor()
     F = []
-    for a in ANG: F.append((C[0] + FURACAO_VOL / 2 * np.cos(a), C[1] + FURACAO_VOL / 2 * np.sin(a), FURO_M5, 'cubo'))
+    for a in ANG: F.append((C[0] + CIRCULO / 2 * np.cos(a), C[1] + CIRCULO / 2 * np.sin(a), FURO_M5, 'motor'))
     ant = np.array([malha(k).bounds.mean(axis=0)[:2] for k in (52, 53, 54, 55)])          # M4 × 35 do autor: centros dos furos antigos
     for c in (ant[:2].mean(axis=0), ant[2:].mean(axis=0)):
         for s in (-1, 1): F.append((c[0], c[1] + s * CALCO_DY, FURO_M4, 'borboleta'))
@@ -203,7 +207,8 @@ def confere_dxf_chapa(arq, F, chapa_tm):
 
 # ───────────────────────── pá (do STEP do autor) ─────────────────────────
 def perfil_pa():
-    """Contorno e furos da pá 488 (peça plana de 3 mm). As duas pás são a mesma peça virada."""
+    """Contorno e furos da pá 488 espelhada (peça plana de 3 mm): a metade longa do autor e o espelho dela. As duas pás são iguais.
+    28/12/2026: os furos saíam 1,75 mm fora (era lido o centro da face do furo, não o eixo)."""
     from build123d import import_step, GeomType
     p = import_step(os.path.join(ORIG, '488 Shifter Paddle Right.step'))
     face = max((f for f in p.faces() if f.geom_type == GeomType.PLANE), key=lambda f: f.area)      # face inteira (a outra tem o chanfro da borda)
@@ -217,10 +222,22 @@ def perfil_pa():
         t = trechos.pop(k); t = t[::-1] if inv else t
         assert np.linalg.norm(t[0] - fim) < 1e-3; anel.extend(t[1:])
     anel = np.array(anel[:-1])
-    furos = sorted({(round(f.center().X, 3), round(f.center().Y, 3)) for f in p.faces() if f.geom_type == GeomType.CYLINDER and abs(f.radius - 1.75) < 0.01})
+    furos = sorted({(round(f.axis_of_rotation.position.X, 3), round(f.axis_of_rotation.position.Y, 3)) for f in p.faces() if f.geom_type == GeomType.CYLINDER and abs(f.radius - 1.75) < 0.01})
     assert len(furos) == 2 and abs(p.bounding_box().size.Z - PA_ESP) < 0.01
-    o = anel.min(axis=0)
+    q = Polygon(anel); (x0, y0, x1, y1), xm = q.bounds, (furos[0][0] + furos[1][0]) / 2; assert abs(furos[0][1] - furos[1][1]) < 1e-3
+    longa = q.intersection(shapely.box(xm, y0 - 1, x1 + 1, y1 + 1) if x1 - xm > xm - x0 else shapely.box(x0 - 1, y0 - 1, xm, y1 + 1))
+    q = longa.union(affinity.scale(longa, -1, 1, origin=(xm, 0))).buffer(1e-4)
+    q = q.union(q.intersection(shapely.box(xm - 200, y0 + PA_CORDA, xm + 200, y1 + 1)).convex_hull); assert q.geom_type == 'Polygon' and not q.interiors
+    anel = np.asarray(q.exterior.coords)[:-1]; o = anel.min(axis=0)
     return anel - o, [(x - o[0], y - o[1], PA_FURO) for x, y in furos]
+
+def confere_pa(anel, furos):
+    """Compara o DXF da pá com a pá do 3D (modelos/borboleta/pa_dir.stl, do borboleta.py): contorno e furos no mesmo lugar."""
+    t = trimesh.load(os.path.join(OUT, 'borboleta', 'pa_dir.stl')); t.merge_vertices(); n = t.facets_normal[np.argmax(t.facets_area)]; n = n * np.sign(n[2])
+    u = np.array([n[2], 0, -n[0]]); M = np.eye(4); M[0, :3], M[1, :3], M[2, :3] = [0, 1, 0], u, n; t.apply_transform(M)
+    s = secao(t, t.bounds[0, 2] + 0.9); b = s.bounds; s = affinity.translate(s, -b[0], -b[1]); q = Polygon(anel)
+    for x, y, d in furos: q = q.difference(Point(x, y).buffer(d / 2, 48))
+    return s.symmetric_difference(q).area, min(Polygon(anel).exterior.distance(Point(x, y)) for x, y, _ in furos)
 
 def grava_dxf_pa(anel, furos):
     doc = ezdxf.new('R2010'); doc.units = ezdxf.units.MM; doc.layers.add('CORTE', color=7); ms = doc.modelspace()
@@ -233,8 +250,8 @@ def gabaritos(q, F, anel_pa, furos_pa):
     import matplotlib; matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     from matplotlib.backends.backend_pdf import PdfPages
-    COR = {'cubo': '#c0392b', 'borboleta': '#1f6fb2', 'botao': '#222222', 'punho': '#2e8b57', 'punho (novo)': '#2e8b57'}
-    NOME = {'cubo': 'Ø5,5', 'borboleta': 'Ø4,5 esc.', 'botao': 'Ø12,3', 'punho': 'Ø6', 'punho (novo)': 'Ø6 novo'}
+    COR = {'motor': '#c0392b', 'borboleta': '#1f6fb2', 'botao': '#222222', 'punho': '#2e8b57', 'punho (novo)': '#2e8b57'}
+    NOME = {'motor': 'Ø5,5', 'borboleta': 'Ø4,5 esc.', 'botao': 'Ø12,3', 'punho': 'Ø6', 'punho (novo)': 'Ø6 novo'}
     qc = affinity.translate(q, -C[0], -C[1])
     def pagina(pdf, W, H, x0, y0, titulo, desenha):
         fig = plt.figure(figsize=(W / 25.4, H / 25.4)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(x0, x0 + W); ax.set_ylim(y0, y0 + H); ax.axis('off')
@@ -253,8 +270,8 @@ def gabaritos(q, F, anel_pa, furos_pa):
             ax.add_patch(plt.Circle((x, y), d / 2, fill=False, ec=c, lw=0.35))
             ax.plot([x - 2, x + 2], [y, y], c, lw=0.25); ax.plot([x, x], [y - 2, y + 2], c, lw=0.25)
             ax.text(x, y - d / 2 - 1.2, NOME[tipo], fontsize=4.5, ha='center', va='top', color=c)
-        ax.plot([-6, 6], [0, 0], 'k', lw=0.25); ax.plot([0, 0], [-6, 6], 'k', lw=0.25); ax.add_patch(plt.Circle((0, 0), 32, fill=False, ec='#c0392b', lw=0.2, ls=':'))
-    leg = f'AMG GT3 — chapa frontal {ESP:g} mm, vista pela FRENTE (lado do piloto). 6 × Ø5,5 em Ø64 (cubo) · 4 × Ø4,5 escareados pela frente até Ø8,2 (M4 cabeça chata) · 10 × Ø12,3 (botões) · 6 × Ø6 (punhos)'
+        ax.plot([-6, 6], [0, 0], 'k', lw=0.25); ax.plot([0, 0], [-6, 6], 'k', lw=0.25); ax.add_patch(plt.Circle((0, 0), CIRCULO / 2, fill=False, ec='#c0392b', lw=0.2, ls=':'))
+    leg = f'AMG GT3 — chapa frontal {ESP:g} mm, vista pela FRENTE (lado do piloto). 6 × Ø5,5 em Ø70 (motor) · 4 × Ø4,5 escareados pela frente até Ø8,2 (M4 cabeça chata) · 10 × Ø12,3 (botões) · 6 × Ø6 (punhos)'
     b = qc.bounds
     with PdfPages(os.path.join(CORTE, 'chapa_4mm_gabarito_A3.pdf')) as pdf:
         pagina(pdf, 420, 297, -210, (b[1] + b[3]) / 2 - 148.5, leg, chapa)
@@ -265,7 +282,7 @@ def gabaritos(q, F, anel_pa, furos_pa):
                 ax.text(1.5, b[3] + 12, 'emenda: sobrepor esta linha e a cruz do centro', fontsize=5, color='#666', rotation=90, va='top')
             pagina(pdf, 210, 297, x0, (b[1] + b[3]) / 2 - 148.5, nome + ' — ' + leg[:62] + '\n' + leg[62:150] + '\n' + leg[150:], d)
     def pas(ax):
-        for dx, esp, nome in ((20, 1, 'pá — cortar 2 iguais'), (150, -1, 'a outra é a mesma peça virada')):
+        for dx, esp, nome in ((20, 1, 'pá — cortar 2 iguais'), (150, -1, 'igual (as duas pás são a mesma peça)')):
             a = anel_pa * [esp, 1] + [dx + (anel_pa[:, 0].max() if esp < 0 else 0), 60]
             ax.plot(*np.vstack([a, a[:1]]).T, 'k', lw=0.35)
             for x, y, dd in furos_pa:
@@ -273,7 +290,7 @@ def gabaritos(q, F, anel_pa, furos_pa):
                 ax.add_patch(plt.Circle((x, y), dd / 2, fill=False, ec='#1f6fb2', lw=0.35)); ax.plot([x - 1.5, x + 1.5], [y, y], '#1f6fb2', lw=0.25); ax.plot([x, x], [y - 1.5, y + 1.5], '#1f6fb2', lw=0.25)
             ax.text(dx, 52, nome, fontsize=6)
     with PdfPages(os.path.join(CORTE, 'pa_3mm_gabarito_A4.pdf')) as pdf:
-        pagina(pdf, 297, 210, 0, 0, f'AMG GT3 — pá 488, alumínio {PA_ESP:g} mm. 2 × Ø3,5, escareados até Ø6,5 para M3 cabeça chata, na face que NÃO encosta na alavanca. Uma pá de cada lado: a segunda é a mesma peça virada.', pas)
+        pagina(pdf, 297, 210, 0, 0, f'AMG GT3 — pá 488, alumínio {PA_ESP:g} mm. 2 × Ø3,5, escareados até Ø6,5 para M3 cabeça chata, na face que NÃO encosta na alavanca. As duas são iguais.', pas)
 
 # ───────────────────────── cubo e parafusos ─────────────────────────
 def _abertura():
@@ -312,12 +329,20 @@ def gera_capa():
     if cs.area() < 0: cs = mf.CrossSection([np.array(pts)])
     return mf.Manifold.revolve(cs, 160).translate((C[0], C[1], z1 - COMP))
 
+def gera_espacadores():
+    tot = mf.Manifold()
+    for a in ANG:
+        x, y = C[0] + CIRCULO / 2 * np.cos(a), C[1] + CIRCULO / 2 * np.sin(a); r = ESPAC_AF / np.sqrt(3)
+        e = mf.Manifold.cylinder(ESPAC_L - 1.0, r, r, 6).translate((0, 0, 0.5)) + mf.Manifold.cylinder(ESPAC_L, ESPAC_AF / 2, ESPAC_AF / 2, 48)      # pontas torneadas, como nos comprados
+        tot = tot + (e - mf.Manifold.cylinder(ESPAC_L + 2, 2.1, 2.1, 32).translate((0, 0, -1))).translate((x, y, Z_TRAS - ESPAC_L))
+    return tot
+
 def gera_parafusos():
-    # ISO 7380 M5 × 10: cabeça Ø9,5 × 2,75 (abaulada, aqui em 3 degraus), sextavado interno 3 mm, haste 10 mm
+    # ISO 7380 M5 × 12: cabeça Ø9,5 × 2,75 (abaulada, aqui em 3 degraus), sextavado interno 3 mm, haste 12 mm
     tot = None
     for a in ANG:
-        x, y = C[0] + FURACAO_VOL / 2 * np.cos(a), C[1] + FURACAO_VOL / 2 * np.sin(a)
-        p = cil(2.45, Z_FRENTE - 10, Z_FRENTE, x, y, 24)
+        x, y = C[0] + CIRCULO / 2 * np.cos(a), C[1] + CIRCULO / 2 * np.sin(a)
+        p = cil(2.05, Z_FRENTE - PARAF_L, Z_FRENTE, x, y, 24)
         p = p + cil(4.75, Z_FRENTE, Z_FRENTE + 1.2, x, y) + cil(4.1, Z_FRENTE + 1.2, Z_FRENTE + 2.1, x, y) + cil(3.0, Z_FRENTE + 2.1, Z_FRENTE + 2.75, x, y)
         p = p - cil(1.73, Z_FRENTE + 1.0, Z_FRENTE + 3, x, y, 6)
         tot = p if tot is None else tot + p
@@ -335,11 +360,11 @@ def conferir(pecas, punhos, F, log):
         log(('  OK    ' if c else '  FALHA ') + t)
         if not c: falhas.append(t)
     mm = lambda x: f'{x:.2f}'.replace('.', ',')
-    ch = pecas['chapa']; cubo = pecas['cubo_vectra'] + pecas['cubo_capa']; par = pecas['parafusos_cubo']
+    ch = pecas['chapa']; esp = pecas['espacadores']; par = pecas['parafusos_cubo']
     log('1. CHAPA'); tm = tm_de(ch); q = secao(tm, Z_TRAS + 1.0)
     ok(ch.status() == mf.Error.NoError and len(ch.decompose()) == 1 and abs(tm.extents[2] - ESP) < 1e-3, f'chapa: 1 corpo válido, {mm(tm.extents[0])} × {mm(tm.extents[1])} × {mm(tm.extents[2])} mm, {ch.volume() / 1000:.1f} cm³, ≈ {ch.volume() * 2.7 / 1000:.0f} g em alumínio')
-    med = furos_de(q, 14.0); ok(len(med) == len(F) == 26, f'{len(med)} furos redondos na chapa (esperados 26: 6 cubo + 4 borboletas + 10 botões + 6 punhos)')
-    for tipo in ('cubo', 'borboleta', 'botao', 'punho', 'punho (novo)'):
+    med = furos_de(q, 14.0); ok(len(med) == len(F) == 26, f'{len(med)} furos redondos na chapa (esperados 26: 6 motor + 4 borboletas + 10 botões + 6 punhos)')
+    for tipo in ('motor', 'borboleta', 'botao', 'punho', 'punho (novo)'):
         ds = [min(med, key=lambda m_: np.hypot(m_[0] - x, m_[1] - y)) for x, y, d, t in F if t == tipo]; nom = next(d for *_, d, t in F if t == tipo)
         ok(all(abs(m_[2] - nom) < 0.03 for m_ in ds), f'{len(ds)} × Ø{mm(nom)} ({tipo}): medidos Ø{mm(min(m_[2] for m_ in ds))} a Ø{mm(max(m_[2] for m_ in ds))}')
     ext = Polygon(q.exterior); pol = [Point(x, y).buffer(d / 2, 48) for x, y, d, _ in F]; dedos = [Polygon(r) for r in q.interiors if Polygon(r).area > 400]
@@ -347,12 +372,11 @@ def conferir(pecas, punhos, F, log):
     entre = min((pol[i].distance(pol[j]), F[i][3], F[j][3]) for i in range(len(F)) for j in range(i + 1, len(F)))
     b_aut = min(b for b, t in bd if t == 'punho'); b_nov = min(b for b, t in bd if t == 'punho (novo)'); b_res = min(b for b, t in bd if not t.startswith('punho'))
     ok(b_nov >= b_aut and b_res >= 4.0 and entre[0] >= 4.0, f'alumínio em volta dos furos: Ø6 dos cantos (do autor) {mm(b_aut)} até o recorte dos dedos; Ø6 novos {mm(b_nov)} até a borda; demais furos {mm(b_res)} ou mais; mínimo {mm(entre[0])} entre dois furos ({entre[1]} × {entre[2]})')
-    log('2. CUBO')
-    ok((ch ^ cubo).volume() < 1e-3 and (ch ^ par).volume() < 1e-3 and (cubo ^ par).volume() < 1e-3, 'chapa × cubo × 6 M5 × 10: volume comum 0')
-    ok(True, f'M5 × 10 abaulado: {mm(ESP)} de chapa + {mm(10 - ESP)} de rosca no cubo (o modelo supõe {mm(FACE_E)} de rosca útil — A MEDIR; se tiver 8 ou mais, M5 × 12 pega {mm(12 - ESP)})')
-    rmax = max(np.hypot(x - C[0], y - C[1]) + d / 2 for x, y, d, t in F if t != 'cubo' and np.hypot(x - C[0], y - C[1]) < 70)
-    dmin = min(np.hypot(x - C[0], y - C[1]) - d / 2 for x, y, d, t in F if t != 'cubo')
-    ok(dmin > DIAM / 2 + 3, f'nenhum outro furo cai atrás do cubo: o mais próximo começa a {mm(dmin)} do centro (cubo: raio {mm(DIAM / 2)})')
+    log('2. ESPAÇADORES M5 × 50 (no lugar do cubo)')
+    ok((ch ^ esp).volume() < 1e-3 and (ch ^ par).volume() < 1e-3 and (esp ^ par).volume() < 1e-3 and len(esp.decompose()) == 6 and esp.min_gap(ch, 1) < 1e-3, 'chapa × 6 espaçadores × 6 parafusos: encostam sem se cruzar')
+    ok(True, f'M5 × {PARAF_L:g} pela frente: {mm(ESP)} de chapa + {mm(PARAF_L - ESP)} de rosca no espaçador; o parafuso do motor pode entrar até {mm(ESPAC_L - PARAF_L + ESP)} do outro lado')
+    dmin = min(np.hypot(x - C[0], y - C[1]) - d / 2 for x, y, d, t in F if t != 'motor'); re = CIRCULO / 2 + ESPAC_AF / np.sqrt(3)
+    ok(dmin > re + 3, f'nenhum outro furo cai atrás dos espaçadores: o mais próximo começa a {mm(dmin)} do centro (espaçadores: até {mm(re)})')
     log('3. PUNHOS (lábio rebaixado para a chapa de 4 mm)')
     for lado in ('dir', 'esq'):
         tr, fr = punhos[f'punho_{lado}_tras'], punhos[f'punho_{lado}_frente']
@@ -402,8 +426,8 @@ if __name__ == '__main__':
     def log(t): print(t); linhas.append(t)
     punhos = gera_punhos()
     F = furos_chapa(punhos)
-    pecas = {'chapa': gera_chapa(F), 'cubo_vectra': gera_cubo(), 'cubo_capa': gera_capa(), 'parafusos_cubo': gera_parafusos()}
-    log(f'CONFERÊNCIA DA CHAPA, DO CUBO E DOS PUNHOS — gerada por gerar.py (chapa de {ESP:g} mm)'); log('')
+    pecas = {'chapa': gera_chapa(F), 'cubo_vectra': gera_cubo(), 'cubo_capa': gera_capa(), 'espacadores': gera_espacadores(), 'parafusos_cubo': gera_parafusos()}
+    log(f'CONFERÊNCIA DA CHAPA, DOS ESPAÇADORES E DOS PUNHOS — gerada por gerar.py (chapa de {ESP:g} mm)'); log('')
     for n, m in pecas.items():
         tm = tm_de(m); tm.export(os.path.join(OUT, n + '.stl'))
         assert m.status() == mf.Error.NoError
@@ -422,6 +446,8 @@ if __name__ == '__main__':
     dpa = np.hypot(fpa[0][0] - fpa[1][0], fpa[0][1] - fpa[1][1])
     c = abs(dpa - 10.0) < 0.01; log(('  OK    ' if c else '  FALHA ') + f'pa_3mm.dxf: {np.ptp(anel[:, 0]):.2f} × {np.ptp(anel[:, 1]):.2f} mm, {pa.area:.1f} mm², 2 × Ø{PA_FURO:g} a {dpa:.2f} um do outro (os furos da alavanca: 10,00)')
     if not c: falhas.append('dxf da pá')
+    dif, bd = confere_pa(anel, fpa); c = dif < 12 and bd > 4.0; log(('  OK    ' if c else '  FALHA ') + f'pa_3mm.dxf × pá do 3D: diferença de superfície {dif:.1f} mm² (contorno e furos no mesmo lugar); eixo dos furos a {bd:.2f} da borda de dentro')
+    if not c: falhas.append('dxf da pá × 3D')
     gabaritos(perfil_chapa(F), F, anel, fpa)
     log('   gabaritos 1:1: chapa_4mm_gabarito_A3.pdf, chapa_4mm_gabarito_A4_2folhas.pdf, pa_3mm_gabarito_A4.pdf')
     log(''); log('RESULTADO: ' + ('sem falhas.' if not falhas else f'{len(falhas)} FALHA(S): ' + ' | '.join(falhas)))

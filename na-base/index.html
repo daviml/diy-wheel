@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volantes na base</title>
+<style>
+ html,body{margin:0;height:100%;background:#4a5059;color:#e8e8e8;font:14px system-ui,sans-serif;overflow:hidden}
+ #ui{position:absolute;top:12px;left:12px;background:#15171bed;padding:12px;border-radius:10px;width:316px;box-sizing:border-box;max-height:calc(100% - 24px);overflow:auto}
+ h1{font-size:15px;margin:0 0 8px} h2{font-size:12px;margin:13px 0 5px;color:#aeb4bd;font-weight:600}
+ button,select{background:#2b2f36;color:#eee;border:1px solid #444;border-radius:6px;padding:6px 9px;font:inherit;font-size:13px;cursor:pointer} button:hover{border-color:#777}
+ button.on{background:#1f5f8b;border-color:#3daee9} button:disabled{opacity:.4;cursor:default} .linha{display:flex;gap:5px;flex-wrap:wrap} .tres>button{flex:1;padding:8px 4px}
+ #conta{display:flex;align-items:center;gap:8px;margin-top:7px} #conta button{width:38px;font-size:18px;padding:3px 0} #n{font-size:22px;font-weight:700;min-width:30px;text-align:center} #conta span:last-child{color:#aeb4bd;font-size:12.5px}
+ input[type=range]{width:100%;margin:6px 0 0} label{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:13px}
+ #st{border-radius:8px;padding:9px 10px;margin-top:12px;font-size:13px;line-height:1.4;border:1px solid} #st b{font-size:14px;display:block;margin-bottom:2px} #st.ok{background:#143822;border-color:#2e9e5b} #st.mal{background:#4a1a18;border-color:#e2574c}
+ #av{background:#453512;border:1px solid #b7891f;border-radius:8px;padding:8px 10px;margin-top:7px;font-size:12.5px;line-height:1.4} table{width:100%;font-size:12.5px;margin-top:9px;border-collapse:collapse} td{padding:3px 0;border-top:1px solid #333} td:last-child{text-align:right;white-space:nowrap}
+ #info{position:absolute;bottom:12px;right:12px;background:#15171bed;padding:8px 12px;border-radius:8px;font-size:13px;display:none;max-width:380px} .oculto{display:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<div id="ui"><h1>Volantes na base</h1>
+ <div class="linha tres" id="vols"><button data-v="lotse">Lotse</button><button data-v="amg">AMG GT3</button><button data-v="gt">GT Edition</button></div>
+ <h2>O que separa o volante do motor</h2>
+ <div class="linha tres" id="modos"><button data-m="porcas">Porcas</button><button data-m="combo">Porcas + espaçador</button><button data-m="esp50">Espaçador 50</button></div>
+ <div id="porcas"><div id="conta"><button id="menos" aria-label="Tirar uma porca">−</button><span id="n">4</span><button id="mais" aria-label="Pôr uma porca">+</button><span>porcas em cada<br>parafuso</span></div>
+  <input id="sl" type="range" min="1" max="20" value="4" aria-label="Porcas em cada parafuso">
+  <div class="linha" style="margin-top:6px"><button id="hoje">Hoje (4)</button><button id="minimo">Mínimo com folga</button></div></div>
+ <div id="medidas"><label>Parafuso sai do disco <select id="sai"><option value="34">34 mm</option><option value="36">36 mm</option><option value="38">38 mm</option></select></label>
+  <label>4 porcas juntas medem <input id="alt" type="number" min="8" max="24" step="0.5" value="12" style="width:58px;background:#2b2f36;color:#eee;border:1px solid #444;border-radius:6px;padding:5px 6px;font:inherit"> mm</label><div id="erro" class="oculto" style="color:#ff9a8f;font-size:12.5px;margin-top:3px">Digite de 8 a 24 mm.</div></div>
+ <div id="st"></div><div id="av" class="oculto"></div><table id="tab"></table>
+ <h2>Ver</h2>
+ <div class="linha" id="vistas"><button data-c="tq">3/4</button><button data-c="lado">Lado</button><button data-c="cima">Cima</button><button data-c="frente">Frente</button><button data-c="vao">Vão de perto</button></div>
+ <label><input type="checkbox" id="cbase" checked> Mesa, caixa e grampos</label><label><input type="checkbox" id="cmotor"> Motor transparente</label><label><input type="checkbox" id="cpico" checked> Pico, suporte e fios (nos AMG)</label>
+ <label>Parafusos em círculo de <select id="circ"><option value="70">70 mm (motor)</option><option value="64">64 mm</option></select></label>
+ <h2>Girar o volante <span id="gv">0°</span></h2><input id="giro" type="range" min="-180" max="180" value="0" aria-label="Girar o volante">
+</div><div id="info"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { amgGT3, amgGT } from './volantes.js';
+import { criaPico, criaFios } from '../amg-gt3/pico/pico3d.js';
+const $=id=>document.getElementById(id), mm=(x,c=0)=>x.toFixed(c).replace('.',',')+' mm';
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(devicePixelRatio); renderer.toneMapping=THREE.ACESFilmicToneMapping; document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x4a5059); scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,1,10000), ctl=new OrbitControls(cam,renderer.domElement); ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x444444,.8)); for(const [x,y,z,i] of [[300,500,600,1.2],[-300,200,700,.7],[200,300,-600,.8]]){ const l=new THREE.DirectionalLight(0xffffff,i); l.position.set(x,y,z); scene.add(l); }
+
+const gl=new GLTFLoader(), stl=new STLLoader(), v='?v='+Date.now(); $('st').textContent='Carregando a base…'; $('st').className='ok';
+const [MED,base,rotorG,lotseG]=await Promise.all([fetch('modelos/medidas.json').then(r=>r.json()),...['base','rotor','lotse'].map(n=>gl.loadAsync('modelos/'+n+'.glb'+v).then(g=>g.scene))]);
+scene.add(base); const rotor=new THREE.Group(); rotor.position.y=MED.yEixo; scene.add(rotor); rotor.add(rotorG);
+const CHAPA0=new THREE.Group(); rotor.add(CHAPA0);                       // z = 0 aqui é a face de trás da chapa do volante
+const fix=new THREE.Group(); rotor.add(fix); const ESP=25, ESP50=50, FOLGA=3, ROSCA=10;     // ESP: espaçador M5 fêmea-fêmea; ROSCA: quanto o parafuso do motor entra nele, no mínimo
+// M5 × 50 com a cabeça dentro do motor: 50 − disco 11 − tampa do motor (3 a 5, a medir) = 34 a 36 para fora do disco
+
+// ───── batida: tudo que gira junto vira perfil por raio (faixas de 1 mm); a base parada é comparada com o volante girando ─────
+const NB=200, a=new THREE.Vector3(), b=new THREE.Vector3(), c=new THREE.Vector3();
+function pontos(mesh, ref, f){                                             // percorre a malha com pontos a cada ~3 mm, no referencial `ref`
+  const g=mesh.geometry, p=g.attributes.position, ix=g.index, M=new THREE.Matrix4().copy(ref.matrixWorld).invert().multiply(mesh.matrixWorld), n=(ix?ix.count:p.count);
+  for(let i=0;i<n;i+=3){ const [i0,i1,i2]=ix?[ix.getX(i),ix.getX(i+1),ix.getX(i+2)]:[i,i+1,i+2]; a.fromBufferAttribute(p,i0).applyMatrix4(M); b.fromBufferAttribute(p,i1).applyMatrix4(M); c.fromBufferAttribute(p,i2).applyMatrix4(M);
+    const k=Math.min(200,Math.max(1,Math.ceil(Math.max(a.distanceTo(b),b.distanceTo(c),c.distanceTo(a))/3)));
+    for(let s=0;s<=k;s++) for(let t=0;t<=k-s;t++){ const u=s/k,w=t/k,q=1-u-w; f(a.x*q+b.x*u+c.x*w, a.y*q+b.y*u+c.y*w, a.z*q+b.z*u+c.z*w); } } }
+function perfil(meshes, ref, lado){ const P=new Float32Array(NB).fill(lado>0?-1e9:1e9); for(const m of meshes) pontos(m,ref,(x,y,z)=>{ const r=Math.floor(Math.hypot(x,y)); if(r<NB) P[r]=lado>0?Math.max(P[r],z):Math.min(P[r],z); }); return P; }
+const malhas=o=>{ const l=[]; o.traverse(m=>m.isMesh&&l.push(m)); return l; };
+function larga(P){ return P.map((x,i)=>Math.max(x,P[i-1]??-1e9,P[i+1]??-1e9)); }     // 1 mm de tolerância no raio
+scene.updateMatrixWorld(true);
+const eixo=new THREE.Object3D(); eixo.position.y=MED.yEixo; scene.add(eixo); eixo.updateMatrixWorld();
+const pMotor=larga(perfil(malhas(rotorG),eixo,1)), pBase=larga(perfil(malhas(base).filter(m=>{ let o=m; while(o){ if(o.name==='encSensor'||o.name==='eixo') return false; o=o.parent; } return true; }),eixo,1));
+const vao=(P,Q,z0)=>{ let d=1e9; for(let i=0;i<NB;i++) if(P[i]<1e8&&Q[i]>-1e8) d=Math.min(d,z0+P[i]-Q[i]); return d; };
+
+// ───── volantes ─────
+const VOL={}; const E={v:null, modo:'porcas', n:4, h:3, sai:36, circ:70, giro:0};
+function registra(id,o){ CHAPA0.add(o.grupo); o.grupo.visible=false; o.grupo.updateMatrixWorld(true); const g=CHAPA0.position.z; CHAPA0.position.z=0; const rz=rotor.rotation.z; rotor.rotation.z=0; scene.updateMatrixWorld(true);
+  o.ms=malhas(o.grupo).filter(m=>m.visible); for(const m of o.ms){ m.userData.mat??=m.material; m.userData.nome??='Volante Lotse'; m.userData.P=perfil([m],CHAPA0,-1); }
+  CHAPA0.position.z=g; rotor.rotation.z=rz; VOL[id]=o; return o; }
+{ const g=new THREE.Group(); g.add(lotseG); g.updateMatrixWorld(true); const cx=new THREE.Box3(), q=new THREE.Vector3(), s=new THREE.Vector3();
+  for(const m of malhas(lotseG)){ cx.setFromObject(m); cx.getCenter(q); cx.getSize(s); if(Math.abs(Math.hypot(q.x,q.y)-MED.lotse.circulo/2)<1.5&&s.x<14&&s.y<14) m.visible=false; }     // os parafusos dele são desenhados aqui, no círculo escolhido
+  registra('lotse',{grupo:g, nome:'Lotse', chapa:MED.lotse.chapa, circulo:MED.lotse.circulo}); }
+const NOME={lotse:'Lotse',amg:'AMG GT3',gt:'GT Edition'}, CARREGA={amg:()=>amgGT3(stl), gt:()=>amgGT(stl)};
+
+// ───── Pico, suporte e fiação de cada AMG (../amg-gt3/pico), já no referencial do volante; o cabo USB não entra na conta de batida ─────
+const KIT={}; async function kit(id){ const B='../amg-gt3/pico/', g=new THREE.Group(), F=await criaFios(stl,B,id);
+  for(const [n,nome,c] of [['suporte_pico','Suporte da Pico (impresso)',{color:0x141416,roughness:.7}],['fita','Fita dupla-face de espuma',{color:0x9aa0a8,roughness:.9}],['pico_parafusos','Parafuso M2 × 5 da Pico',{color:0x8a8d92,metalness:.9,roughness:.35}]]){ const q=await stl.loadAsync(B+'modelos/'+n+'.stl'+v); q.computeVertexNormals(); const m=new THREE.Mesh(q,new THREE.MeshStandardMaterial(c)); m.userData={nome}; g.add(m); }
+  g.add(criaPico(F.usados),F.grupo); g.visible=false; CHAPA0.add(g); const z=CHAPA0.position.z, r=rotor.rotation.z; CHAPA0.position.z=0; rotor.rotation.z=0; scene.updateMatrixWorld(true);
+  const ms=malhas(g).filter(m=>{ let o=m; while(o&&o!==g){ if(o.name==='cabo') return false; o=o.parent; } return true; }); for(const m of ms){ m.userData.tipo='pico'; m.userData.mat=m.material; m.userData.P=perfil([m],CHAPA0,-1); } CHAPA0.position.z=z; rotor.rotation.z=r; KIT[id]={g,ms}; }
+const picoOn=()=>!!KIT[E.v]&&KIT[E.v].g.visible, picoMs=()=>KIT[E.v]?.ms||[];
+
+const VERMELHO=new THREE.MeshStandardMaterial({color:0xff3b2f,emissive:0x7a0e08,roughness:.5}), REALCE=new THREE.MeshStandardMaterial({color:0x3daee9,emissive:0x0b3a55,roughness:.4});
+const ACO=new THREE.MeshStandardMaterial({color:0xb9bdc3,metalness:.85,roughness:.35}), ACO2=new THREE.MeshStandardMaterial({color:0x8f949b,metalness:.85,roughness:.4}), ALU=new THREE.MeshStandardMaterial({color:0xd7dade,metalness:.7,roughness:.4});
+const cil=(r,h,m,seg,nome)=>{ const g=new THREE.CylinderGeometry(r,r,h,seg); g.rotateX(Math.PI/2); const x=new THREE.Mesh(g,m); x.userData={nome}; return x; }, hexa=(af,h,m,nome)=>cil(af/Math.sqrt(3),h,m,6,nome);
+const nCombo=()=>Math.max(1,Math.floor((E.sai-ROSCA)/E.h+1e-6)), alturaVao=()=>E.modo==='porcas'?E.n*E.h:E.modo==='combo'?nCombo()*E.h+ESP:ESP50;
+function fixacao(){ for(const x of [...fix.children]){ fix.remove(x); x.geometry.dispose(); } const z0=MED.zDisco, g=alturaVao(), ch=VOL[E.v].chapa;
+  for(let k=0;k<6;k++){ const t=Math.PI/2+k*Math.PI/3, x=E.circ/2*Math.cos(t), y=E.circ/2*Math.sin(t), poe=(o,z)=>{ o.position.set(x,y,z); fix.add(o); };
+    if(E.modo==='porcas'){ for(let i=0;i<E.n;i++) poe(hexa(8,E.h-.25,i%2?ACO2:ACO,`Porca M5 (${i+1} de ${E.n})`),z0+E.h*(i+.5)); poe(cil(2.45,E.sai,ACO2,20,'Parafuso M5 × 50 do motor'),z0+E.sai/2); if(E.sai>=g+ch+E.h-.5) poe(hexa(8,E.h,ACO,'Porca M5 da frente'),z0+g+ch+E.h/2); }
+    else { const k=E.modo==='combo'?nCombo():0, S=E.modo==='combo'?ESP:ESP50; for(let i=0;i<k;i++) poe(hexa(8,E.h-.25,i%2?ACO2:ACO,`Porca M5 (${i+1} de ${k})`),z0+E.h*(i+.5)); poe(hexa(8,S-.2,ALU,`Espaçador sextavado M5 × ${S}, rosca ${k?'dos dois lados':'passante'}`),z0+k*E.h+S/2); poe(cil(4.75,2.6,ACO,32,'Parafuso M5 × 12 da frente'),z0+g+ch+1.3); } } }
+
+function contas(id,g){ const o=VOL[id], z0=MED.zDisco+g; let pior=1e9, bate=[], base=1e9; const l=[...o.ms,...(picoOn()?picoMs():[])];
+  for(const m of l){ const d=vao(m.userData.P,pMotor,z0); m.userData.d=d; if(d<-.05) bate.push(m); if(m.userData.tipo!=='pico') pior=Math.min(pior,d); base=Math.min(base,vao(m.userData.P,pBase,z0)); } return {pior,bate,base}; }
+const minimo=()=>{ const s=contas(E.v,0).pior; return Math.max(1,Math.ceil((FOLGA-s)/E.h-1e-6)); };
+function atualiza(){ const o=VOL[E.v], g=alturaVao(); CHAPA0.position.z=MED.zDisco+g; for(const k in VOL) VOL[k].grupo.visible=k===E.v; for(const k in KIT) KIT[k].g.visible=k===E.v&&$('cpico').checked; $('cpico').disabled=E.v==='lotse'; fixacao(); solta();
+  const min=minimo(), {pior,bate,base}=contas(E.v,g),     // o mínimo primeiro: contas() grava a folga de cada peça
+     nomes={borboleta:'borboletas',punho:'punhos',botao:'botões',chapa:'chapa',pico:'Pico'};
+  for(const m of [...o.ms,...picoMs()]) m.material=bate.includes(m)?VERMELHO:m.userData.mat;
+  const grupos=[...new Set(bate.map(m=>nomes[m.userData.tipo]||'volante'))], st=$('st'), fundo=Math.max(0,...bate.filter(m=>m.userData.tipo!=='pico').map(m=>-m.userData.d)), picoNo=picoOn()&&27.6>E.circ/2-4.62, preciso=g+o.chapa+E.h, curto=E.modo==='porcas'&&E.sai<preciso-.5;
+  st.className=bate.length||picoNo||curto?'mal':'ok';
+  st.innerHTML=fundo>0?`<b>Bate no motor</b>As ${grupos.filter(x=>x!=='Pico').join(' e ')} entram ${mm(fundo)} no motor. Precisa de pelo menos ${mm(g+fundo+FOLGA)} de vão.`:curto?`<b>O parafuso não alcança</b>Com ${E.n} porcas ele teria que sair ${mm(preciso)} do disco, e sai ${mm(E.sai)}. Só com porcas dá até ${Math.floor((E.sai-o.chapa-E.h+.5)/E.h)}.`:bate.length?`<b>A Pico não cabe com esse vão</b>Ela encosta na peça do ímã. O volante em si passa, com ${mm(pior)} de folga.`:picoNo?'<b>A Pico encosta nos parafusos</b>Em círculo de 64 mm ela não passa entre eles.':`<b>Não bate</b>${pior>200?'Nada fica atrás da chapa na frente do motor.':`O ponto mais justo passa a ${mm(pior)} do motor.`}`;
+  const av=[]; { if(o.circulo!==E.circ) av.push(E.v==='lotse'?`Anotei o Lotse com furos em círculo de ${o.circulo} mm e o motor com 70 mm. Como você já usa os dois juntos, um dos números está errado: meça.`:`Os furos desta chapa estão em círculo de ${o.circulo} mm e os parafusos do motor em ${E.circ} mm: do jeito que está, não encaixa.`); if(E.modo==='combo'){ const k=nCombo(), e=E.sai-k*E.h; av.push(`Em cada parafuso: ${k} porcas (${mm(k*E.h,E.h%1?1:0)}) e o espaçador de ${ESP} rosqueado na ponta. O parafuso entra ${mm(e,e%1?1:0)} nele, e pela frente vai um M5 × 12.`); } } if(E.modo==='esp50') av.push(`Precisa ter <b>rosca passante</b>: o parafuso do motor entra ${mm(E.sai)} nele e o M5 × 12 da frente, mais 8 mm. Sem porcas embaixo.`);
+  $('av').innerHTML=av.join('<br>'); $('av').classList.toggle('oculto',!av.length);
+  $('tab').innerHTML=[['Vão entre a chapa e o disco do encoder',mm(g,g%1?1:0)],['Da chapa até a frente do motor',mm(g+MED.zDisco-MED.zFaceMotor,g%1?1:0)],...(E.modo==='porcas'?[['Parafuso precisa sair',mm(preciso,preciso%1?1:0)]]:[]),['Folga até a caixa e os grampos',base>300?'livre':mm(base)]].map(r=>`<tr><td>${r[0]}<td>${r[1]}`).join('');
+  $('n').textContent=E.n; $('sl').value=E.n; $('minimo').textContent=`Mínimo com folga (${min})`; $('porcas').classList.toggle('oculto',E.modo!=='porcas'); for(const x of $('modos').children) x.classList.toggle('on',x.dataset.m===E.modo); for(const x of $('vols').children) x.classList.toggle('on',x.dataset.v===E.v);
+  base_vis(); }
+function base_vis(){ base.traverse(o=>{ if(['mesa','base','calco','mancais','caixa','ventoinha','ventTeto','odesc','resistor','lm2596','grampos','fusos'].includes(o.name)) o.visible=$('cbase').checked; }); }
+let vez=0; async function troca(id){ const meu=++vez; if(!VOL[id]){ $('st').className='ok'; $('st').innerHTML=`<b>Carregando o ${NOME[id]}…</b>`; for(const x of $('vols').children) x.classList.toggle('on',x.dataset.v===id); try{ const o=await CARREGA[id](); if(!KIT[id]) await kit(id); if(!VOL[id]) registra(id,o); }catch(e){ console.error(e); $('st').className='mal'; $('st').innerHTML='<b>Não carregou</b>'+e.message; return; } if(meu!==vez) return; } if(!E.manual) E.modo=id==='lotse'?'porcas':'esp50';      // hoje o Lotse vai com 4 porcas; os AMG, com 6 espaçadores de 50
+  E.v=id; history.replaceState(null,'','#'+id); atualiza(); }
+for(const x of $('vols').children) x.onclick=()=>troca(x.dataset.v); for(const x of $('modos').children) x.onclick=()=>{ E.manual=true; E.modo=x.dataset.m; atualiza(); };
+const porca=n=>{ E.n=Math.max(1,Math.min(20,n)); atualiza(); }; $('menos').onclick=()=>porca(E.n-1); $('mais').onclick=()=>porca(E.n+1); $('sl').oninput=e=>porca(+e.target.value); $('hoje').onclick=()=>porca(4); $('minimo').onclick=()=>porca(minimo());
+$('alt').oninput=e=>{ const x=parseFloat(String(e.target.value).replace(',','.')), bom=x>=8&&x<=24; $('erro').classList.toggle('oculto',bom); if(bom){ E.h=x/4; atualiza(); } }; $('sai').value=E.sai; $('sai').onchange=e=>{ E.sai=+e.target.value; atualiza(); }; $('circ').onchange=e=>{ E.circ=+e.target.value; atualiza(); }; $('cbase').onchange=base_vis; $('cpico').onchange=atualiza;
+$('cmotor').onchange=e=>{ for(const m of malhas(rotorG)){ m.userData.tr??=[m.material.transparent,m.material.opacity]; const [t,o]=m.userData.tr; m.material.transparent=e.target.checked||t; m.material.opacity=e.target.checked?.28*o:o; m.material.needsUpdate=true; } };
+$('giro').oninput=e=>{ rotor.rotation.z=-THREE.MathUtils.degToRad(+e.target.value); $('gv').textContent=e.target.value+'°'; };
+
+// ───── câmera ─────
+function vista(q){ const zc=MED.zDisco+alturaVao(), alvo=new THREE.Vector3(0,MED.yEixo,q==='vao'?MED.zDisco+alturaVao()/2-10:zc-45), D={tq:[-.75,.45,1],lado:[1,.02,.02],cima:[.02,1,.12],frente:[0,.05,1],vao:[.85,.75,-.12]}[q], r=(q==='vao'?105:q==='frente'?190:215), w=innerWidth>760?$('ui').offsetWidth+24:0;
+  const f=Math.max(1,innerHeight/Math.max(220,innerWidth-w)); ctl.target.copy(alvo); cam.position.copy(alvo).add(new THREE.Vector3(...D).normalize().multiplyScalar(r/Math.tan(THREE.MathUtils.degToRad(16))*f)); }
+for(const x of $('vistas').children) x.onclick=()=>vista(x.dataset.c);
+function tela(){ const w=innerWidth>760?$('ui').offsetWidth+24:0; cam.aspect=innerWidth/innerHeight; if(w) cam.setViewOffset(innerWidth,innerHeight,-w/2,0,innerWidth,innerHeight); else cam.clearViewOffset(); cam.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); } addEventListener('resize',tela);
+// clique = nome da peça
+const ray=new THREE.Raycaster(), info=$('info'); let sel=null, dn=null; function solta(){ if(sel){ sel.o.material=sel.m; sel=null; } info.style.display='none'; }
+renderer.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]); renderer.domElement.addEventListener('pointerup',e=>{ if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>4) return; solta(); ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);
+  const h=ray.intersectObjects([CHAPA0,fix,rotorG,...($('cbase').checked?[base]:[])],true).find(x=>{ let o=x.object; while(o){ if(!o.visible) return false; o=o.parent; } return x.object.isMesh; }); if(!h) return; let o=h.object, n=o.userData.nome; const N={motor:'Motor de hoverboard Ø136',cubo:'Disco do encoder (Ø83 × 11)',encGira:'Suporte do ímã do encoder',mesa:'Mesa',base:'Base de madeira',calco:'Calço',mancais:'Mancais',caixa:'Caixa',ventoinha:'Ventoinha',ventTeto:'Ventoinha',odesc:'ODESC',grampos:'Grampo',fusos:'Manípulo do grampo',eixo:'Eixo fixo',encSensor:'Sensor do encoder',resistor:'Resistor',lm2596:'LM2596'}; for(let p=o;p&&!n;p=p.parent) n=N[p.name];
+  sel={o,m:o.material}; o.material=REALCE; info.style.display='block'; const d=o.userData.d; info.innerHTML=`<b>${n||'Peça'}</b>${d!==undefined&&d<150?'<br>'+(d<0?`entra ${mm(-d,1)} no motor`:`passa a ${mm(d,1)} do motor`):''}`; });
+tela(); const ini=location.hash.slice(1); await troca(NOME[ini]?ini:'lotse'); vista('tq');
+renderer.setAnimationLoop(()=>{ ctl.update(); renderer.render(scene,cam); });
+window.__nb={E,VOL,contas,minimo,vista,troca,atualiza,cam,ctl,MED,pMotor,pBase,KIT};
+</script></body></html>

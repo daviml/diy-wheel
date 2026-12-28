@@ -1,0 +1,46 @@
+1. CHAPA
+  OK    1 corpo, 292,00 × 154,65 × 4,00 mm (largura igual à da chapa atual: 291,96), ≈ 276 g em alumínio
+  OK    chapa_gt_4mm.dxf relido: contorno + 4 aberturas + 32 furos; diferença para o desenho 0.32 mm²
+  OK    6 × Ø5,50 (motor): 6,65 de alumínio até a borda mais próxima
+  OK    4 × Ø4,50 (borboleta): 15,06 de alumínio até a borda mais próxima
+  OK    12 × Ø12,30 (botao): 4,77 de alumínio até a borda mais próxima
+  OK    2 × Ø7,30 (encoder): 9,27 de alumínio até a borda mais próxima
+  OK    8 × Ø4,50 (punho): 4,60 de alumínio até a borda mais próxima
+  OK    menor alumínio entre dois furos: 10,45 (encoder × borboleta)
+  OK    furação do motor idêntica à da chapa do AMG GT3: 6 × Ø5,5 em Ø70, mesmas posições
+2. INTERFERÊNCIAS
+  OK    chapa × tudo: nenhuma
+  OK    acabamentos, punhos e botões entre si: nenhuma
+  OK    acabamentos, punhos e botões × espaçadores: nenhuma
+  OK    acabamentos, punhos e botões × borboletas (repouso e puxadas até o batente): nenhuma
+  OK    espaçadores × borboletas: nenhuma
+  OK    pá nova × mecanismo (repouso e batente), alavanca, parafusos e porcas: nenhuma
+  OK    pá dir: encosta na alavanca (folga 0,00)
+  OK    pá esq: encosta na alavanca (folga 0,00)
+3. FOLGAS
+  OK    botões e encoder × parte fixa da borboleta: 1,58 mm (encoder_corpo@57.5;43.5 × base_inferior dir)
+  OK    espaço do botão do outro volante (Ø17,5) × borboleta: 3,68 mm (botão do autor@-83.6;10.6 × base_inferior esq)
+  OK    botões e encoder × parte móvel (repouso): 29,10 mm (botao_corpo@-59.4;-18.6 × alavanca esq)
+  OK    botões e encoder × parte móvel (batente): 21,19 mm (botao_corpo@-83.6;10.6 × pa_m3x12_a esq)
+  OK    botões e encoder × espaçadores: 16,42 mm (botao_porca@-59.4;-18.6 × espacadores)
+  OK    pá nova × base da borboleta (repouso): 1,05 mm (pa_dir dir × base_superior dir)
+  OK    pá nova × base da borboleta (batente): 8,53 mm (pa_dir dir (batente) × base_superior dir)
+  OK    borboleta × espaçadores: 11,85 mm (alavanca dir × espacadores)
+  OK    pá e alavanca (batente) × punho: 23,20 mm (pa_m3x12_a esq × punho_esq_tras@0;0)
+  OK    pá e alavanca (repouso) × punho: 35,29 mm (pa_m3x12_a esq × punho_esq_tras@0;0)
+  OK    punho dir: as metades encostam na chapa (0,00 e 0,00) e sobra 0,20 entre os lábios
+  OK    punho esq: as metades encostam na chapa (0,00 e 0,00) e sobra 0,20 entre os lábios
+  OK    largura total com punhos: 300,40 (atual: 300,40); espessura do punho 32,39 (atual: 34,3)
+4. MECANISMO DA BORBOLETA (um lado; o outro é o mesmo girado)
+  OK    braço, pá, ímãs e parafusos móveis × base, micro e fixadores, em 9 posições do curso: nenhuma interferência
+  OK    peças fixas entre si (parafusos nos furos, porcas nos alojamentos, micro na cava): nenhuma interferência
+  OK    menor folga entre peças móveis e fixas (fora o apoio do braço e o eixo): 0,50 (alavanca × trava_porca_a, a 0.0°)
+  OK    em repouso o braço fica a 0,12 da base (igual ao outro volante; a base superior é regulável); passando 0,6° do batente ele entra na base (9.9 mm³): o batente é a base, não o micro
+  OK    curso: encosta 10,01°, clica 13,68° (micro na tolerância: 11,43 a 15,83), batente 15,49°; ponta da pá: clique a 17,67 mm, fim a 20,00 mm; alavanquinha no fim em 8,14 (limite do micro 7,60)
+5. IMPRESSÃO
+  OK    punho_dir_frente.stl: 56,30 × 132,18 × 13,73, 39.9 cm³, fechado, apoiado em Z = 0
+  OK    punho_dir_tras.stl: 56,29 × 132,18 × 18,47, 54.8 cm³, fechado, apoiado em Z = 0
+  OK    punho_esq_frente.stl: 56,30 × 132,18 × 13,73, 39.9 cm³, fechado, apoiado em Z = 0
+  OK    punho_esq_tras.stl: 56,29 × 132,18 × 18,47, 54.8 cm³, fechado, apoiado em Z = 0
+
+RESULTADO: sem falhas.

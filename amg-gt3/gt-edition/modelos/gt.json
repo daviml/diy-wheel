@@ -1,0 +1,906 @@
+{
+ "esp": 4.0,
+ "zt": 2.104,
+ "zf": 6.104,
+ "braco_pa": 74.00349449156349,
+ "pecas": [
+  {
+   "arq": "chapa.stl",
+   "nome": "Chapa de alumínio de 4 mm — GT Edition (peça única, corte a laser ou jato d’água)",
+   "grupo": "Chapa",
+   "mat": "chapa",
+   "expl": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "esp": false
+  },
+  {
+   "arq": "punho_dir_frente.stl",
+   "nome": "Punho direito — metade da frente (4 insertos M4 por dentro, sem parafuso à vista)",
+   "grupo": "Punhos",
+   "mat": "impresso",
+   "expl": [
+    85,
+    0,
+    55
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "esp": false
+  },
+  {
+   "arq": "punho_esq_frente.stl",
+   "nome": "Punho esquerdo — metade da frente (4 insertos M4 por dentro, sem parafuso à vista)",
+   "grupo": "Punhos",
+   "mat": "impresso",
+   "expl": [
+    -85,
+    0,
+    55
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "esp": false
+  },
+  {
+   "arq": "punho_dir_tras.stl",
+   "nome": "Punho direito — metade de trás (4 × M4 × 16)",
+   "grupo": "Punhos",
+   "mat": "impresso",
+   "expl": [
+    85,
+    0,
+    -50
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "esp": false
+  },
+  {
+   "arq": "punho_esq_tras.stl",
+   "nome": "Punho esquerdo — metade de trás (4 × M4 × 16)",
+   "grupo": "Punhos",
+   "mat": "impresso",
+   "expl": [
+    -85,
+    0,
+    -50
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "esp": false
+  },
+  {
+   "arq": "parafusos_cubo.stl",
+   "nome": "6 × M5 × 12 cabeça abaulada (chapa → espaçador)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    60
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "esp": false
+  },
+  {
+   "arq": "parafusos_punho.stl",
+   "nome": "4 × M4 × 16 Allen (punho, por trás)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "expl": [
+    85,
+    0,
+    -80
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "esp": false
+  },
+  {
+   "arq": "insertos_punho.stl",
+   "nome": "4 insertos de latão M4 × 6 × Ø6 (metade da frente)",
+   "grupo": "Parafusos e porcas",
+   "mat": "latao",
+   "expl": [
+    85,
+    0,
+    30
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "esp": false
+  },
+  {
+   "arq": "autor_botao_corpo.stl",
+   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    121.8,
+    65.2,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_capa.stl",
+   "nome": "Botão de 12 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    121.8,
+    65.2,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_corpo.stl",
+   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_capa.stl",
+   "nome": "Botão de 12 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_corpo.stl",
+   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    83.6,
+    10.6,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_capa.stl",
+   "nome": "Botão de 12 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    83.6,
+    10.6,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_corpo.stl",
+   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_capa.stl",
+   "nome": "Botão de 12 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_corpo.stl",
+   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_capa.stl",
+   "nome": "Botão de 12 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_corpo.stl",
+   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    85.0,
+    -64.2,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_capa.stl",
+   "nome": "Botão de 12 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    85.0,
+    -64.2,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "encoder_corpo.stl",
+   "nome": "Botão de girar — encoder EC11",
+   "grupo": "Botões",
+   "mat": "micro",
+   "expl": [
+    0,
+    0,
+    -45
+   ],
+   "pos": [
+    57.5,
+    43.5,
+    2.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "encoder_porca.stl",
+   "nome": "Botão de girar — porca M7",
+   "grupo": "Botões",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    60
+   ],
+   "pos": [
+    57.5,
+    43.5,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "encoder_knob.stl",
+   "nome": "Botão de girar — knob comprado Ø15, eixo Ø6 meia-lua",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    100
+   ],
+   "pos": [
+    57.5,
+    43.5,
+    9.504
+   ],
+   "esp": false
+  },
+  {
+   "arq": "parafusos_punho.stl",
+   "nome": "4 × M4 × 16 Allen (punho, por trás)",
+   "grupo": "Parafusos e porcas",
+   "mat": "aco",
+   "expl": [
+    -85,
+    0,
+    -80
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "esp": true
+  },
+  {
+   "arq": "insertos_punho.stl",
+   "nome": "4 insertos de latão M4 × 6 × Ø6 (metade da frente)",
+   "grupo": "Parafusos e porcas",
+   "mat": "latao",
+   "expl": [
+    -85,
+    0,
+    30
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "esp": true
+  },
+  {
+   "arq": "autor_botao_corpo.stl",
+   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -121.8,
+    65.2,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_capa.stl",
+   "nome": "Botão de 12 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    -121.8,
+    65.2,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_corpo.stl",
+   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_capa.stl",
+   "nome": "Botão de 12 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    -84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_corpo.stl",
+   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -83.6,
+    10.6,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_capa.stl",
+   "nome": "Botão de 12 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    -83.6,
+    10.6,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_corpo.stl",
+   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_capa.stl",
+   "nome": "Botão de 12 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    -59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_corpo.stl",
+   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_capa.stl",
+   "nome": "Botão de 12 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    -72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_corpo.stl",
+   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -85.0,
+    -64.2,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "autor_botao_capa.stl",
+   "nome": "Botão de 12 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    -85.0,
+    -64.2,
+    6.104
+   ],
+   "esp": false,
+   "ref": 1
+  },
+  {
+   "arq": "encoder_corpo.stl",
+   "nome": "Botão de girar — encoder EC11",
+   "grupo": "Botões",
+   "mat": "micro",
+   "expl": [
+    0,
+    0,
+    -45
+   ],
+   "pos": [
+    -57.5,
+    43.5,
+    2.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "encoder_porca.stl",
+   "nome": "Botão de girar — porca M7",
+   "grupo": "Botões",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    60
+   ],
+   "pos": [
+    -57.5,
+    43.5,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "encoder_knob.stl",
+   "nome": "Botão de girar — knob comprado Ø15, eixo Ø6 meia-lua",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    100
+   ],
+   "pos": [
+    -57.5,
+    43.5,
+    9.504
+   ],
+   "esp": false
+  }
+ ],
+ "furos": [
+  {
+   "x": 0.0,
+   "y": 35.0,
+   "d": 5.5,
+   "tipo": "motor"
+  },
+  {
+   "x": -30.311,
+   "y": 17.5,
+   "d": 5.5,
+   "tipo": "motor"
+  },
+  {
+   "x": -30.311,
+   "y": -17.5,
+   "d": 5.5,
+   "tipo": "motor"
+  },
+  {
+   "x": -0.0,
+   "y": -35.0,
+   "d": 5.5,
+   "tipo": "motor"
+  },
+  {
+   "x": 30.311,
+   "y": -17.5,
+   "d": 5.5,
+   "tipo": "motor"
+  },
+  {
+   "x": 30.311,
+   "y": 17.5,
+   "d": 5.5,
+   "tipo": "motor"
+  },
+  {
+   "x": 58.838,
+   "y": 11.2,
+   "d": 4.5,
+   "tipo": "borboleta"
+  },
+  {
+   "x": 58.838,
+   "y": 27.2,
+   "d": 4.5,
+   "tipo": "borboleta"
+  },
+  {
+   "x": -58.838,
+   "y": 11.2,
+   "d": 4.5,
+   "tipo": "borboleta"
+  },
+  {
+   "x": -58.838,
+   "y": 27.2,
+   "d": 4.5,
+   "tipo": "borboleta"
+  },
+  {
+   "x": 121.8,
+   "y": 65.2,
+   "d": 12.3,
+   "tipo": "botao"
+  },
+  {
+   "x": -121.8,
+   "y": 65.2,
+   "d": 12.3,
+   "tipo": "botao"
+  },
+  {
+   "x": 84.6,
+   "y": 60.4,
+   "d": 12.3,
+   "tipo": "botao"
+  },
+  {
+   "x": -84.6,
+   "y": 60.4,
+   "d": 12.3,
+   "tipo": "botao"
+  },
+  {
+   "x": 83.6,
+   "y": 10.6,
+   "d": 12.3,
+   "tipo": "botao"
+  },
+  {
+   "x": -83.6,
+   "y": 10.6,
+   "d": 12.3,
+   "tipo": "botao"
+  },
+  {
+   "x": 59.4,
+   "y": -18.6,
+   "d": 12.3,
+   "tipo": "botao"
+  },
+  {
+   "x": -59.4,
+   "y": -18.6,
+   "d": 12.3,
+   "tipo": "botao"
+  },
+  {
+   "x": 72.2,
+   "y": -41.2,
+   "d": 12.3,
+   "tipo": "botao"
+  },
+  {
+   "x": -72.2,
+   "y": -41.2,
+   "d": 12.3,
+   "tipo": "botao"
+  },
+  {
+   "x": 85.0,
+   "y": -64.2,
+   "d": 12.3,
+   "tipo": "botao"
+  },
+  {
+   "x": -85.0,
+   "y": -64.2,
+   "d": 12.3,
+   "tipo": "botao"
+  },
+  {
+   "x": 57.5,
+   "y": 43.5,
+   "d": 7.3,
+   "tipo": "encoder"
+  },
+  {
+   "x": -57.5,
+   "y": 43.5,
+   "d": 7.3,
+   "tipo": "encoder"
+  },
+  {
+   "x": 130.0,
+   "y": 38.0,
+   "d": 4.5,
+   "tipo": "punho"
+  },
+  {
+   "x": -130.0,
+   "y": 38.0,
+   "d": 4.5,
+   "tipo": "punho"
+  },
+  {
+   "x": 107.0,
+   "y": 9.0,
+   "d": 4.5,
+   "tipo": "punho"
+  },
+  {
+   "x": -107.0,
+   "y": 9.0,
+   "d": 4.5,
+   "tipo": "punho"
+  },
+  {
+   "x": 136.5,
+   "y": -20.0,
+   "d": 4.5,
+   "tipo": "punho"
+  },
+  {
+   "x": -136.5,
+   "y": -20.0,
+   "d": 4.5,
+   "tipo": "punho"
+  },
+  {
+   "x": 118.5,
+   "y": -66.0,
+   "d": 4.5,
+   "tipo": "punho"
+  },
+  {
+   "x": -118.5,
+   "y": -66.0,
+   "d": 4.5,
+   "tipo": "punho"
+  }
+ ]
+}
