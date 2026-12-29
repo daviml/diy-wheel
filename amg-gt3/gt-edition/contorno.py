@@ -57,8 +57,11 @@ CORTE_BAIXO = ((108.0, -75.0), (102.0, -60.0))  # punho fica à direita
 # ───────── silhueta (punho + chapa aparente), metade direita, de cima para baixo (horário) ─────────
 SIL = [(35.5, 44.4, 14), (77.5, 72.3, 12), (130.0, 79.0, 15), (142.3, 51.0, 60), (150.2, 12.0, 90), (150.2, -24.0, 90), (145.0, -53.0, 40), (134.0, -77.4, 20), (80.0, -76.5, 9), (35.5, -44.4, 18)]
 # aberturas (sentido horário), já no tamanho que a mão encontra
-AB1 = [(76.5, 44.2, 5), (118.1, 57.0, 5), (118.1, 22.3, 11), (81.5, 21.9, 4), (74.6, 32.5, 10)]
-AB2 = [(72.0, -5.3, 3.5), (93.5, 2.6, 14), (121.7, -9.0, 14), (120.8, -52.4, 14), (96.5, -60.9, 3.5), (70.6, -12.2, 4)]
+AB1 = [(76.5, 44.2, 5), (118.1, 57.0, 5), (118.1, 23.3, 11), (81.5, 24.9, 4), (74.6, 32.5, 10)]
+AB2 = [(72.0, -7.3, 3.5), (93.5, 0.6, 14), (121.7, -9.0, 14), (120.8, -52.4, 14), (96.5, -60.9, 3.5), (70.6, -12.2, 4)]
+
+# 29/12/2026: braço do meio 3 mm mais largo em cima e 2 embaixo, para o furo de 16,3 do botão (a tensão calculada volta à do furo de 12,3)
+MEIO_BAIXO = (96.5, 1.7)      # borda de baixo do braço do meio na chapa: reta de AB2[0] até aqui
 
 def silhueta(): return poli(SIL + esp(SIL))
 def punho_2d(ext=0.0):
@@ -79,7 +82,7 @@ def chapa_vertices():
     # nas aberturas (também no sentido horário) a chapa fica à esquerda: deslocamento positivo = abertura maior
     a = AB1; A1 = [Reta(a[0], a[1]), Reta(a[1], a[2]), cC, Reta(a[1], a[2], INSET), Reta(a[2], a[3], INSET), cM, Reta(a[2], a[3]), Reta(a[3], a[4]), Reta(a[4], a[0])]
     v1 = por_retas(A1, [4.6, 1.0, 1.5, 14, 1.5, 1.0, 4, 10, 5])
-    b = AB2; b0 = (96.5, 3.7)
+    b = AB2; b0 = MEIO_BAIXO
     A2 = [Reta(b[0], b0), cM, Reta(b[1], b[2], INSET), Reta(b[2], b[3], INSET), Reta(b[3], b[4], INSET), cB, Reta(b[3], b[4]), Reta(b[4], b[5]), Reta(b[5], b[0])]
     v2 = por_retas(A2, [1.0, 1.5, 17, 17, 1.5, 1.0, 3.0, 4, 3.5])
     return fora + esp(fora), [v1, v2, esp(v1), esp(v2)]

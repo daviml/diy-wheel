@@ -141,8 +141,8 @@
    "esp": false
   },
   {
-   "arq": "autor_botao_corpo.stl",
-   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "arq": "botao_corpo.stl",
+   "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
    "grupo": "Botões",
    "mat": "botao",
    "expl": [
@@ -154,256 +154,499 @@
     121.8,
     65.2,
     6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_capa.stl",
-   "nome": "Botão de 12 mm — tampa",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    135
-   ],
-   "pos": [
-    121.8,
-    65.2,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_corpo.stl",
-   "nome": "Botão de 12 mm (o mesmo do outro volante)",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    95
-   ],
-   "pos": [
-    84.6,
-    60.4,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_capa.stl",
-   "nome": "Botão de 12 mm — tampa",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    135
-   ],
-   "pos": [
-    84.6,
-    60.4,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_corpo.stl",
-   "nome": "Botão de 12 mm (o mesmo do outro volante)",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    95
-   ],
-   "pos": [
-    83.6,
-    10.6,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_capa.stl",
-   "nome": "Botão de 12 mm — tampa",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    135
-   ],
-   "pos": [
-    83.6,
-    10.6,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_corpo.stl",
-   "nome": "Botão de 12 mm (o mesmo do outro volante)",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    95
-   ],
-   "pos": [
-    59.4,
-    -18.6,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_capa.stl",
-   "nome": "Botão de 12 mm — tampa",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    135
-   ],
-   "pos": [
-    59.4,
-    -18.6,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_corpo.stl",
-   "nome": "Botão de 12 mm (o mesmo do outro volante)",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    95
-   ],
-   "pos": [
-    72.2,
-    -41.2,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_capa.stl",
-   "nome": "Botão de 12 mm — tampa",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    135
-   ],
-   "pos": [
-    72.2,
-    -41.2,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_corpo.stl",
-   "nome": "Botão de 12 mm (o mesmo do outro volante)",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    95
-   ],
-   "pos": [
-    85.0,
-    -64.2,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_capa.stl",
-   "nome": "Botão de 12 mm — tampa",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    135
-   ],
-   "pos": [
-    85.0,
-    -64.2,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "encoder_corpo.stl",
-   "nome": "Botão de girar — encoder EC11",
-   "grupo": "Botões",
-   "mat": "micro",
-   "expl": [
-    0,
-    0,
-    -45
-   ],
-   "pos": [
-    57.5,
-    43.5,
-    2.104
    ],
    "esp": false
   },
   {
-   "arq": "encoder_porca.stl",
-   "nome": "Botão de girar — porca M7",
+   "arq": "botao_anel.stl",
+   "nome": "Botão de 16 mm — anel de LED verde",
+   "grupo": "Botões",
+   "mat": "led_verde",
+   "expl": [
+    0,
+    0,
+    115
+   ],
+   "pos": [
+    121.8,
+    65.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_tampa.stl",
+   "nome": "Botão de 16 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    121.8,
+    65.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_porca.stl",
+   "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
    "grupo": "Botões",
    "mat": "aco",
    "expl": [
     0,
     0,
-    60
+    -40
    ],
    "pos": [
-    57.5,
-    43.5,
+    121.8,
+    65.2,
     6.104
    ],
    "esp": false
   },
   {
-   "arq": "encoder_knob.stl",
-   "nome": "Botão de girar — knob comprado Ø15, eixo Ø6 meia-lua",
+   "arq": "botao_pinos.stl",
+   "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+   "grupo": "Botões",
+   "mat": "latao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    121.8,
+    65.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_corpo.stl",
+   "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
    "grupo": "Botões",
    "mat": "botao",
    "expl": [
     0,
     0,
-    100
+    95
    ],
    "pos": [
-    57.5,
-    43.5,
-    9.504
+    84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_anel.stl",
+   "nome": "Botão de 16 mm — anel de LED verde",
+   "grupo": "Botões",
+   "mat": "led_verde",
+   "expl": [
+    0,
+    0,
+    115
+   ],
+   "pos": [
+    84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_tampa.stl",
+   "nome": "Botão de 16 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_porca.stl",
+   "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
+   "grupo": "Botões",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    -40
+   ],
+   "pos": [
+    84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_pinos.stl",
+   "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+   "grupo": "Botões",
+   "mat": "latao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_corpo.stl",
+   "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    83.7,
+    10.8,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_anel.stl",
+   "nome": "Botão de 16 mm — anel de LED azul",
+   "grupo": "Botões",
+   "mat": "led_azul",
+   "expl": [
+    0,
+    0,
+    115
+   ],
+   "pos": [
+    83.7,
+    10.8,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_tampa.stl",
+   "nome": "Botão de 16 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    83.7,
+    10.8,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_porca.stl",
+   "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
+   "grupo": "Botões",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    -40
+   ],
+   "pos": [
+    83.7,
+    10.8,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_pinos.stl",
+   "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+   "grupo": "Botões",
+   "mat": "latao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    83.7,
+    10.8,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_corpo.stl",
+   "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_anel.stl",
+   "nome": "Botão de 16 mm — anel de LED azul",
+   "grupo": "Botões",
+   "mat": "led_azul",
+   "expl": [
+    0,
+    0,
+    115
+   ],
+   "pos": [
+    59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_tampa.stl",
+   "nome": "Botão de 16 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_porca.stl",
+   "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
+   "grupo": "Botões",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    -40
+   ],
+   "pos": [
+    59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_pinos.stl",
+   "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+   "grupo": "Botões",
+   "mat": "latao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_corpo.stl",
+   "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_anel.stl",
+   "nome": "Botão de 16 mm — anel de LED vermelho",
+   "grupo": "Botões",
+   "mat": "led_vermelho",
+   "expl": [
+    0,
+    0,
+    115
+   ],
+   "pos": [
+    72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_tampa.stl",
+   "nome": "Botão de 16 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_porca.stl",
+   "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
+   "grupo": "Botões",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    -40
+   ],
+   "pos": [
+    72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_pinos.stl",
+   "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+   "grupo": "Botões",
+   "mat": "latao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_corpo.stl",
+   "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    85.0,
+    -64.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_anel.stl",
+   "nome": "Botão de 16 mm — anel de LED vermelho",
+   "grupo": "Botões",
+   "mat": "led_vermelho",
+   "expl": [
+    0,
+    0,
+    115
+   ],
+   "pos": [
+    85.0,
+    -64.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_tampa.stl",
+   "nome": "Botão de 16 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    85.0,
+    -64.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_porca.stl",
+   "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
+   "grupo": "Botões",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    -40
+   ],
+   "pos": [
+    85.0,
+    -64.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_pinos.stl",
+   "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+   "grupo": "Botões",
+   "mat": "latao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    85.0,
+    -64.2,
+    6.104
    ],
    "esp": false
   },
@@ -442,8 +685,8 @@
    "esp": true
   },
   {
-   "arq": "autor_botao_corpo.stl",
-   "nome": "Botão de 12 mm (o mesmo do outro volante)",
+   "arq": "botao_corpo.stl",
+   "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
    "grupo": "Botões",
    "mat": "botao",
    "expl": [
@@ -455,256 +698,499 @@
     -121.8,
     65.2,
     6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_capa.stl",
-   "nome": "Botão de 12 mm — tampa",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    135
-   ],
-   "pos": [
-    -121.8,
-    65.2,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_corpo.stl",
-   "nome": "Botão de 12 mm (o mesmo do outro volante)",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    95
-   ],
-   "pos": [
-    -84.6,
-    60.4,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_capa.stl",
-   "nome": "Botão de 12 mm — tampa",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    135
-   ],
-   "pos": [
-    -84.6,
-    60.4,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_corpo.stl",
-   "nome": "Botão de 12 mm (o mesmo do outro volante)",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    95
-   ],
-   "pos": [
-    -83.6,
-    10.6,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_capa.stl",
-   "nome": "Botão de 12 mm — tampa",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    135
-   ],
-   "pos": [
-    -83.6,
-    10.6,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_corpo.stl",
-   "nome": "Botão de 12 mm (o mesmo do outro volante)",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    95
-   ],
-   "pos": [
-    -59.4,
-    -18.6,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_capa.stl",
-   "nome": "Botão de 12 mm — tampa",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    135
-   ],
-   "pos": [
-    -59.4,
-    -18.6,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_corpo.stl",
-   "nome": "Botão de 12 mm (o mesmo do outro volante)",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    95
-   ],
-   "pos": [
-    -72.2,
-    -41.2,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_capa.stl",
-   "nome": "Botão de 12 mm — tampa",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    135
-   ],
-   "pos": [
-    -72.2,
-    -41.2,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_corpo.stl",
-   "nome": "Botão de 12 mm (o mesmo do outro volante)",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    95
-   ],
-   "pos": [
-    -85.0,
-    -64.2,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "autor_botao_capa.stl",
-   "nome": "Botão de 12 mm — tampa",
-   "grupo": "Botões",
-   "mat": "botao",
-   "expl": [
-    0,
-    0,
-    135
-   ],
-   "pos": [
-    -85.0,
-    -64.2,
-    6.104
-   ],
-   "esp": false,
-   "ref": 1
-  },
-  {
-   "arq": "encoder_corpo.stl",
-   "nome": "Botão de girar — encoder EC11",
-   "grupo": "Botões",
-   "mat": "micro",
-   "expl": [
-    0,
-    0,
-    -45
-   ],
-   "pos": [
-    -57.5,
-    43.5,
-    2.104
    ],
    "esp": false
   },
   {
-   "arq": "encoder_porca.stl",
-   "nome": "Botão de girar — porca M7",
+   "arq": "botao_anel.stl",
+   "nome": "Botão de 16 mm — anel de LED verde",
+   "grupo": "Botões",
+   "mat": "led_verde",
+   "expl": [
+    0,
+    0,
+    115
+   ],
+   "pos": [
+    -121.8,
+    65.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_tampa.stl",
+   "nome": "Botão de 16 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    -121.8,
+    65.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_porca.stl",
+   "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
    "grupo": "Botões",
    "mat": "aco",
    "expl": [
     0,
     0,
-    60
+    -40
    ],
    "pos": [
-    -57.5,
-    43.5,
+    -121.8,
+    65.2,
     6.104
    ],
    "esp": false
   },
   {
-   "arq": "encoder_knob.stl",
-   "nome": "Botão de girar — knob comprado Ø15, eixo Ø6 meia-lua",
+   "arq": "botao_pinos.stl",
+   "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+   "grupo": "Botões",
+   "mat": "latao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -121.8,
+    65.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_corpo.stl",
+   "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
    "grupo": "Botões",
    "mat": "botao",
    "expl": [
     0,
     0,
-    100
+    95
    ],
    "pos": [
-    -57.5,
-    43.5,
-    9.504
+    -84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_anel.stl",
+   "nome": "Botão de 16 mm — anel de LED verde",
+   "grupo": "Botões",
+   "mat": "led_verde",
+   "expl": [
+    0,
+    0,
+    115
+   ],
+   "pos": [
+    -84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_tampa.stl",
+   "nome": "Botão de 16 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    -84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_porca.stl",
+   "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
+   "grupo": "Botões",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    -40
+   ],
+   "pos": [
+    -84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_pinos.stl",
+   "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+   "grupo": "Botões",
+   "mat": "latao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -84.6,
+    60.4,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_corpo.stl",
+   "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -83.7,
+    10.8,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_anel.stl",
+   "nome": "Botão de 16 mm — anel de LED azul",
+   "grupo": "Botões",
+   "mat": "led_azul",
+   "expl": [
+    0,
+    0,
+    115
+   ],
+   "pos": [
+    -83.7,
+    10.8,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_tampa.stl",
+   "nome": "Botão de 16 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    -83.7,
+    10.8,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_porca.stl",
+   "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
+   "grupo": "Botões",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    -40
+   ],
+   "pos": [
+    -83.7,
+    10.8,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_pinos.stl",
+   "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+   "grupo": "Botões",
+   "mat": "latao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -83.7,
+    10.8,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_corpo.stl",
+   "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_anel.stl",
+   "nome": "Botão de 16 mm — anel de LED azul",
+   "grupo": "Botões",
+   "mat": "led_azul",
+   "expl": [
+    0,
+    0,
+    115
+   ],
+   "pos": [
+    -59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_tampa.stl",
+   "nome": "Botão de 16 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    -59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_porca.stl",
+   "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
+   "grupo": "Botões",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    -40
+   ],
+   "pos": [
+    -59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_pinos.stl",
+   "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+   "grupo": "Botões",
+   "mat": "latao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -59.4,
+    -18.6,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_corpo.stl",
+   "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_anel.stl",
+   "nome": "Botão de 16 mm — anel de LED vermelho",
+   "grupo": "Botões",
+   "mat": "led_vermelho",
+   "expl": [
+    0,
+    0,
+    115
+   ],
+   "pos": [
+    -72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_tampa.stl",
+   "nome": "Botão de 16 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    -72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_porca.stl",
+   "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
+   "grupo": "Botões",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    -40
+   ],
+   "pos": [
+    -72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_pinos.stl",
+   "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+   "grupo": "Botões",
+   "mat": "latao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -72.2,
+    -41.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_corpo.stl",
+   "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -85.0,
+    -64.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_anel.stl",
+   "nome": "Botão de 16 mm — anel de LED vermelho",
+   "grupo": "Botões",
+   "mat": "led_vermelho",
+   "expl": [
+    0,
+    0,
+    115
+   ],
+   "pos": [
+    -85.0,
+    -64.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_tampa.stl",
+   "nome": "Botão de 16 mm — tampa",
+   "grupo": "Botões",
+   "mat": "botao",
+   "expl": [
+    0,
+    0,
+    135
+   ],
+   "pos": [
+    -85.0,
+    -64.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_porca.stl",
+   "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
+   "grupo": "Botões",
+   "mat": "aco",
+   "expl": [
+    0,
+    0,
+    -40
+   ],
+   "pos": [
+    -85.0,
+    -64.2,
+    6.104
+   ],
+   "esp": false
+  },
+  {
+   "arq": "botao_pinos.stl",
+   "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+   "grupo": "Botões",
+   "mat": "latao",
+   "expl": [
+    0,
+    0,
+    95
+   ],
+   "pos": [
+    -85.0,
+    -64.2,
+    6.104
    ],
    "esp": false
   }
@@ -773,86 +1259,74 @@
   {
    "x": 121.8,
    "y": 65.2,
-   "d": 12.3,
+   "d": 16.3,
    "tipo": "botao"
   },
   {
    "x": -121.8,
    "y": 65.2,
-   "d": 12.3,
+   "d": 16.3,
    "tipo": "botao"
   },
   {
    "x": 84.6,
    "y": 60.4,
-   "d": 12.3,
+   "d": 16.3,
    "tipo": "botao"
   },
   {
    "x": -84.6,
    "y": 60.4,
-   "d": 12.3,
+   "d": 16.3,
    "tipo": "botao"
   },
   {
-   "x": 83.6,
-   "y": 10.6,
-   "d": 12.3,
+   "x": 83.7,
+   "y": 10.8,
+   "d": 16.3,
    "tipo": "botao"
   },
   {
-   "x": -83.6,
-   "y": 10.6,
-   "d": 12.3,
+   "x": -83.7,
+   "y": 10.8,
+   "d": 16.3,
    "tipo": "botao"
   },
   {
    "x": 59.4,
    "y": -18.6,
-   "d": 12.3,
+   "d": 16.3,
    "tipo": "botao"
   },
   {
    "x": -59.4,
    "y": -18.6,
-   "d": 12.3,
+   "d": 16.3,
    "tipo": "botao"
   },
   {
    "x": 72.2,
    "y": -41.2,
-   "d": 12.3,
+   "d": 16.3,
    "tipo": "botao"
   },
   {
    "x": -72.2,
    "y": -41.2,
-   "d": 12.3,
+   "d": 16.3,
    "tipo": "botao"
   },
   {
    "x": 85.0,
    "y": -64.2,
-   "d": 12.3,
+   "d": 16.3,
    "tipo": "botao"
   },
   {
    "x": -85.0,
    "y": -64.2,
-   "d": 12.3,
+   "d": 16.3,
    "tipo": "botao"
-  },
-  {
-   "x": 57.5,
-   "y": 43.5,
-   "d": 7.3,
-   "tipo": "encoder"
-  },
-  {
-   "x": -57.5,
-   "y": 43.5,
-   "d": 7.3,
-   "tipo": "encoder"
   },
   {
    "x": 130.0,

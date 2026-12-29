@@ -1,7 +1,7 @@
 """AMG GT Edition — chapa de alumínio de 4 mm com recortes no desenho da foto, punhos e borboletas novos.
 Rode:  ~/.venvs/cad/bin/python amg-gt3/gt-edition/gerar_gt.py  e depois  conferir_gt.py     (não mexe em nada da versão atual do amg-gt3)
 
-Aproveita da versão atual, sem alterar: os 6 espaçadores M5 × 50 nos parafusos do motor (Ø70; o cubo do Vectra saiu em 28/12/2026), botões de 12 mm, mecanismo das borboletas (../borboleta.py),
+Aproveita da versão atual, sem alterar: os 6 espaçadores M5 × 50 nos parafusos do motor (Ø70; o cubo do Vectra saiu em 28/12/2026), botões de 16 mm (../botao.py), mecanismo das borboletas (../borboleta.py),
 chapa de 4 mm com a face de trás em Z = 2,104. Origem no centro do volante (X = direita, Y = cima, Z = para o piloto, mm)."""
 import json, os, sys
 import numpy as np, trimesh, ezdxf, shapely
@@ -16,18 +16,19 @@ MECANISMO = 'anterior'               # 'anterior' = o do outro volante (borbolet
 if MECANISMO == 'anterior': import borboleta_anterior as BG
 else: sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gangorra')); import borboleta_gangorra as BG
 
-AQUI = os.path.dirname(os.path.abspath(__file__)); PAI = os.path.dirname(AQUI)
+AQUI = os.path.dirname(os.path.abspath(__file__)); PAI = os.path.dirname(AQUI); sys.path.insert(0, PAI)
+import botao as BT                   # botão de 16 mm, o mesmo do outro volante
 MOD, IMP, CORTE = (os.path.join(AQUI, d) for d in ('modelos', 'imprimir', 'cortar'))
 for d in (MOD, IMP, CORTE): os.makedirs(d, exist_ok=True)
 
 # ───────── decisões (mude aqui) ─────────
 ESP, ZT = 4.0, 2.104; ZF = ZT + ESP; ZM = ZT + ESP / 2
-FURO = dict(motor=5.5, borboleta=4.5, botao=12.3, encoder=7.3, punho=4.5)
+FURO = dict(motor=5.5, borboleta=4.5, botao=BT.FURO, encoder=7.3, punho=4.5)
 CIRCULO = 70.0                       # parafusos do motor (medido pelo Davi em 28/12/2026); o mesmo do ../gerar.py
 MOTOR = [(CIRCULO / 2 * np.cos(np.radians(90 + 60 * k)), CIRCULO / 2 * np.sin(np.radians(90 + 60 * k))) for k in range(6)]
 BORB = [(s * (BG.XC + x), BG.YC + y) for s in (1, -1) for x, y in BG.M4_XY]     # 2 × M4 da base de cada borboleta
-BOTOES = [(121.8, 65.2), (84.6, 60.4), (83.6, 10.6), (59.4, -18.6), (72.2, -41.2), (85.0, -64.2)]     # lado direito; todos iguais, direto na chapa
-ENC = (57.5, 43.5)                   # botão de girar: encoder EC11 direto na chapa, com knob comprado de Ø15 (nada impresso)
+BOTOES = [(121.8, 65.2), (84.6, 60.4), (83.7, 10.8), (59.4, -18.6), (72.2, -41.2), (85.0, -64.2)]     # lado direito; todos iguais, direto na chapa
+ENC = None                           # botão de girar (EC11): tirado a pedido do Davi em 29/12/2026, lugar vazio. Para voltar: (57.5, 43.5) aqui e ENC_GT no ../pico/fios.py
 P_PUNHO = [(130.0, 38.0), (107.0, 9.0), (136.5, -20.0), (118.5, -66.0)]   # M4 dos punhos, por trás, em insertos na metade da frente
 H_FRENTE, H_TRAS, S_REF = 14.6, 19.6, 13.0   # altura do punho a partir do meio da chapa e meia largura de referência
 LABIO_FOLGA, LABIO_VAO = 0.6, 0.1    # folga de lado entre lábio e chapa; meio vão entre os dois lábios
@@ -37,7 +38,7 @@ CAB_D, CAB_APOIO = 7.8, 6.0          # rebaixo da cabeça do M4 (DIN 912, Ø7); 
 lados = lambda L: [(s * x, y) for x, y in L for s in (1, -1)]
 def furos():
     F = [(x, y, 'motor') for x, y in MOTOR] + [(x, y, 'borboleta') for x, y in BORB]
-    F += [(x, y, 'botao') for x, y in lados(BOTOES)] + [(x, y, 'encoder') for x, y in lados([ENC])]
+    F += [(x, y, 'botao') for x, y in lados(BOTOES)] + [(x, y, 'encoder') for x, y in lados([ENC] if ENC else [])]
     F += [(x, y, 'punho') for x, y in lados(P_PUNHO)]
     return [(x, y, FURO[t], t) for x, y, t in F]
 
@@ -149,16 +150,7 @@ def faz_punhos(q_chapa, aresta=0.8):
 # ───────── ferragens e eletrônica (modelo simples, medidas nominais) ─────────
 def faz_ferragens(inf):
     F = {}
-    # botão metálico de 12 mm: cabeça Ø14 × 2, tampa Ø9,6, rosca M12 × 17, porca sextavada 14 × 2,2, terminais até 21
-    zs = 0.0
-    b = cil(14.0, zs, zs + 1.4, d2=14.0) + cil(14.0, zs + 1.4, zs + 2.0, d2=12.8) - cil(10.2, zs + 0.8, zs + 3); b = b + cil(11.9, zs - 17, zs + 0.5)
-    F['real_botao_corpo'] = b + cil(2.0, zs - 21, zs - 16, 2.6) + cil(2.0, zs - 21, zs - 16, -2.6)
-    F['real_botao_tampa'] = cil(9.6, 0.82, 2.3) + cil(9.6, 2.3, 2.7, d2=8.8)
-    F['real_botao_porca'] = cil(14 / np.cos(np.pi / 6), -2.2, 0, n=6) - cil(11.9, -3, 1)
-    # o botão como aparece no outro volante (malha do autor, Ø17,5): só visual e referência de espaço
-    B = BG.B
-    for k, i in (('botao_corpo', 68), ('botao_capa', 69)):
-        t = B.malha(i).copy(); t.merge_vertices(); c = B.malha(68).bounds.mean(axis=0); t.apply_translation((-c[0], -c[1], -6.604)); F['autor_' + k] = t
+    for k, m in BT.pecas(ESP).items(): F['botao_' + k] = m             # z = 0 na face da frente da chapa
     # EC11: corpo 12 × 12,5 × 6,5, bucha M7 × 7, eixo Ø6 meia-lua até 15 da face, porca M7 (chave 10); z = 0 na face de trás da chapa
     e = mf.Manifold.cube((12, 12.5, 6.5)).translate((-6, -6.25, -6.5)) + cil(6.9, -0.1, 7) + (cil(5.9, 6, 15) - mf.Manifold.cube((8, 4, 12)).translate((-4, 1.6, 8)))
     for x, y in ((-2.5, -6.2), (0, -6.2), (2.5, -6.2), (-2.5, 5.8), (2.5, 5.8)): e = e + mf.Manifold.cube((0.8, 0.4, 3.6)).translate((x - 0.4, y, -10))
@@ -220,13 +212,16 @@ def main():
             m = R[k] if lado == 'dir' else esp_m(R[k]); grava(m, MOD, f'punho_{lado}_{k}.stl'); grava(gira_mesa(m, vira), IMP, f'punho_{lado}_{k}.stl')
             peca(f'punho_{lado}_{k}.stl', f'Punho {"direito" if lado == "dir" else "esquerdo"} — metade {"da frente (4 insertos M4 por dentro, sem parafuso à vista)" if k == "frente" else "de trás (4 × M4 × 16)"}', 'Punhos', 'impresso', [85 if lado == 'dir' else -85, 0, dz])
     # ferragens
-    for k, m in faz_ferragens(inf).items(): assert not isinstance(m, mf.Manifold) or m.status() == mf.Error.NoError, k; grava(m, MOD, k + '.stl')
+    for k, m in faz_ferragens(inf).items():
+        if k.startswith('encoder') and not ENC: continue
+        assert not isinstance(m, mf.Manifold) or m.status() == mf.Error.NoError, k; grava(m, MOD, k + '.stl')
     peca('parafusos_cubo.stl', '6 × M5 × 12 cabeça abaulada (chapa → espaçador)', 'Parafusos e porcas', 'aco', [0, 0, 60])
     for e in (False, True):
         s = -1 if e else 1
         peca('parafusos_punho.stl', '4 × M4 × 16 Allen (punho, por trás)', 'Parafusos e porcas', 'aco', [85 * s, 0, -80], esp=e); peca('insertos_punho.stl', '4 insertos de latão M4 × 6 × Ø6 (metade da frente)', 'Parafusos e porcas', 'latao', [85 * s, 0, 30], esp=e)
         for x, y in BOTOES:
-            for k, n in (('corpo', 'Botão de 12 mm (o mesmo do outro volante)'), ('capa', 'Botão de 12 mm — tampa')): peca(f'autor_botao_{k}.stl', n, 'Botões', 'botao', [0, 0, 95 if k == 'corpo' else 135], (s * x, y, ZF), ref=1)
+            for k, n, mt, dz in BT.VISOR: cor = BT.led_cor(y, [b[1] for b in BOTOES]); peca(f'botao_{k}.stl', n + (f' {cor}' if mt == 'led' else ''), 'Botões', f'led_{cor}' if mt == 'led' else mt, [0, 0, dz], (s * x, y, ZF))
+        if not ENC: continue
         x, y = ENC
         peca('encoder_corpo.stl', 'Botão de girar — encoder EC11', 'Botões', 'micro', [0, 0, -45], (s * x, y, ZT)); peca('encoder_porca.stl', 'Botão de girar — porca M7', 'Botões', 'aco', [0, 0, 60], (s * x, y, ZF)); peca('encoder_knob.stl', 'Botão de girar — knob comprado Ø15, eixo Ø6 meia-lua', 'Botões', 'botao', [0, 0, 100], (s * x, y, ZF + 3.4))
     os.makedirs(os.path.join(MOD, 'borboleta'), exist_ok=True); json.dump(BG.dados(), open(os.path.join(MOD, 'borboleta', 'borboleta.json'), 'w'), ensure_ascii=False, indent=1)

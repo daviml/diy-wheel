@@ -75,8 +75,8 @@ chapa ficava solta entre elas. Agora as duas metades apertam a chapa de 4 mm e s
 ## Ordem de montagem na chapa
 
 1. Faça os 4 escareados de 90° nos furos Ø4,5 pela **frente** da chapa, testando até a cabeça do M4 × 40 chato ficar rente (pela ISO 10642 a cabeça pode vir entre Ø8,0 e Ø8,9 mm; sobram ≈ 1,8–2,1 mm de parede reta na chapa de 4 mm).
-2. **Instale e aperte os 10 botões de 12 mm ANTES de parafusar as borboletas:** nos 4 botões próximos ao centro `(±78,2; −8,4)` e `(±77,1; +38,8)` a porca M12 traseira passa a 1,2–1,4 mm da parede da `base_inferior` — cabe sem encostar, mas a chave não entra depois que a borboleta estiver no lugar. Monte os botões **sem o O-ring grosso** na frente para sobrar rosca M12 na chapa de 4 mm.
-3. Nos **2 botões centrais `(±83,5; +16,3)`**, dobre os fios soldados a 90° com termo-retrátil (a 25–29,5 mm atrás da chapa ficam o corpo do microswitch e a cabeça do M2 × 10).
+2. **Instale e aperte os 10 botões de 16 mm ANTES de parafusar as borboletas:** nos 4 botões próximos ao centro `(±79,6; −9,8)` e `(±77,1; +41,0)` a porca M16 traseira passa a ≈ 1 mm da parede da `base_inferior` — cabe sem encostar, mas a chave não entra depois que a borboleta estiver no lugar. Monte os botões **sem o O-ring grosso** na frente para sobrar rosca M16 na chapa de 4 mm.
+3. Nos **2 botões centrais `(±83,2; +16,3)`**, dobre os fios soldados a 90° com termo-retrátil (a 25–29,5 mm atrás da chapa ficam o corpo do microswitch e a cabeça do M2 × 10).
 4. Parafuse as duas borboletas pela frente da chapa (`4 × M4 × 40` cabeça chata), monte os punhos (`4 × M5 × 25` + `2 × M5 × 20`) e rosqueie os 6 espaçadores M5 × 50 nos parafusos do motor e fixe o conjunto neles (`6 × M5 × 12`).
 
 ## Compras para os dois lados
@@ -107,7 +107,7 @@ Nenhuma arruela, nenhum rolamento. Os kits de ímã e de microswitch vêm com 5 
 | Porca travante **M5** (DIN 985, altura 5 mm) | 4 | punhos de trás: em cima e no meio da pegada |
 | Parafuso **M5 × 20** Allen cabeça cilíndrica (DIN 912, cabeça Ø8,5) | 2 | punhos: em baixo (fica 100 % embutido na curva do dedo mínimo) |
 | Porca **M5** comum (DIN 934, altura 4 mm) + trava-rosca médio | 2 | punhos de trás: em baixo (com M5 × 20 não sobra ponta para fora) |
-| Botão de metal **12 mm**, cabeça alta, anel de LED, momentâneo, **corpo curto de 4 pinos de solda** (≤ 21 mm atrás do painel; **não** usar modelo longo 1NO1NC nem chicote/soquete plugável nos 2 botões do meio) | 10 | furos Ø12,3 da chapa (apertar antes das borboletas, sem O-ring grosso) |
+| Botão de metal **16 mm**, cabeça alta, anel de LED, momentâneo, 3–6 V, **corpo curto 1NO de 4 pinos de solda** (21 mm da aba à ponta dos pinos; **não** usar modelo longo 1NO1NC nem chicote/soquete plugável nos 2 botões do meio) | 10 | furos Ø16,3 da chapa (apertar antes das borboletas, sem O-ring grosso) |
 
 A conferência completa, com todos os números, está em `../modelos/borboleta/conferencia.txt`; os cortes que mostram
 os M4 da chapa na vertical e as porcas M2 por dentro, em `../modelos/borboleta/corte.png` (refeito por `corte.py`).

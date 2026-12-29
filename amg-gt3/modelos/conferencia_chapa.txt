@@ -1,6 +1,6 @@
 CONFERÊNCIA DA CHAPA, DOS ESPAÇADORES E DOS PUNHOS — gerada por gerar.py (chapa de 4 mm)
 
-   chapa.stl: 97.9 cm³, corpos=1, caixa=[292.  158.4   4. ]
+   chapa.stl: 94.3 cm³, corpos=1, caixa=[292.  158.4   4. ]
    cubo_vectra.stl: 114.9 cm³, corpos=1, caixa=[78. 78. 54.]
    cubo_capa.stl: 23.7 cm³, corpos=1, caixa=[82. 82. 54.]
    espacadores.stl: 12.5 cm³, corpos=6, caixa=[69.9 78.  50. ]
@@ -11,14 +11,14 @@ CONFERÊNCIA DA CHAPA, DOS ESPAÇADORES E DOS PUNHOS — gerada por gerar.py (ch
    punho_esq_frente.stl: 45.3 cm³ (autor 47.1), 74.0 × 144.5 × 13.5 mm, estanque=True
 
 1. CHAPA
-  OK    chapa: 1 corpo válido, 291,96 × 158,43 × 4,00 mm, 97.9 cm³, ≈ 264 g em alumínio
+  OK    chapa: 1 corpo válido, 291,96 × 158,43 × 4,00 mm, 94.3 cm³, ≈ 255 g em alumínio
   OK    26 furos redondos na chapa (esperados 26: 6 motor + 4 borboletas + 10 botões + 6 punhos)
   OK    6 × Ø5,50 (motor): medidos Ø5,50 a Ø5,50
   OK    4 × Ø4,50 (borboleta): medidos Ø4,50 a Ø4,50
-  OK    10 × Ø12,30 (botao): medidos Ø12,30 a Ø12,30
+  OK    10 × Ø16,30 (botao): medidos Ø16,30 a Ø16,30
   OK    4 × Ø6,00 (punho): medidos Ø6,00 a Ø6,00
   OK    2 × Ø6,00 (punho (novo)): medidos Ø6,00 a Ø6,00
-  OK    alumínio em volta dos furos: Ø6 dos cantos (do autor) 2,61 até o recorte dos dedos; Ø6 novos 4,39 até a borda; demais furos 4,75 ou mais; mínimo 11,10 entre dois furos (botao × botao)
+  OK    alumínio em volta dos furos: Ø6 dos cantos (do autor) 2,61 até o recorte dos dedos; Ø6 novos 4,39 até a borda; botões 3,07; demais furos 4,75 ou mais; mínimo 8,06 entre dois furos (botao × botao)
 2. ESPAÇADORES M5 × 50 (no lugar do cubo)
   OK    chapa × 6 espaçadores × 6 parafusos: encostam sem se cruzar
   OK    M5 × 12 pela frente: 4,00 de chapa + 8,00 de rosca no espaçador; o parafuso do motor pode entrar até 42,00 do outro lado
@@ -49,10 +49,13 @@ CONFERÊNCIA DA CHAPA, DOS ESPAÇADORES E DOS PUNHOS — gerada por gerar.py (ch
   OK    #5 M5 × 22 (esq): eixo a 0,04 do furo da chapa; do apoio da cabeça ao apoio da porca 15,82; com a porca travante de 5 sobram 1,18 de rosca
   OK    #6 M5 × 22 (dir): eixo a 0,00 do furo da chapa; do apoio da cabeça ao apoio da porca 15,82; com a porca travante de 5 sobram 1,18 de rosca
   OK    #7 M5 × 25 (dir): eixo a 0,05 do furo da chapa; do apoio da cabeça ao apoio da porca 18,82; com a porca travante de 5 sobram 1,18 de rosca
-5. O QUE FICOU DO AUTOR × PEÇAS NOVAS
-  OK    botões do CAD do autor (corpo Ø17,5, só referência de espaço) × chapa: 41 (o botão real é de 12 mm, furo Ø12,30)
+5. BOTÕES DE 16 MM (botao.py) × chapa, punhos e borboletas
+  OK    corpo, aba e porca × chapa: não se cruzam (0.00 mm³)
+  OK    botão com a porca em qualquer giro e o fio soldado × borboletas: 0,97 no ponto mais justo (porca do botão (-79.6; -9.8) × base_inferior esq)
+  OK    botão com a porca em qualquer giro e o fio soldado × punhos: 1,15 no ponto mais justo (porca do botão (83.2; 16.3) × punho_dir_tras)
+  OK    porca × porca do botão vizinho, em qualquer giro: 2,56
 6. ARQUIVOS DE CORTE (cortar/)
-  OK    chapa_4mm.dxf relido: 26 círculos + contorno e 4 recortes em spline; área 24499.2 mm² × 24499.2 no STL; diferença de superfície 0.00 mm² (só a discretização das curvas)
+  OK    chapa_4mm.dxf relido: 26 círculos + contorno e 4 recortes em spline; área 23600.8 mm² × 23600.8 no STL; diferença de superfície 0.00 mm² (só a discretização das curvas)
   OK    pa_3mm.dxf: 100.97 × 26.51 mm, 1864.9 mm², 2 × Ø3.5 a 10.00 um do outro (os furos da alavanca: 10,00)
   OK    pa_3mm.dxf × pá do 3D: diferença de superfície 5.7 mm² (contorno e furos no mesmo lugar); eixo dos furos a 4.23 da borda de dentro
    gabaritos 1:1: chapa_4mm_gabarito_A3.pdf, chapa_4mm_gabarito_A4_2folhas.pdf, pa_3mm_gabarito_A4.pdf

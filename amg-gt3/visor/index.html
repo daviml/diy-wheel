@@ -62,8 +62,10 @@ const MAT = {
 // material por peça nova (campo "mat" do borboleta.json)
 const MATP = {
  impresso: IMPRESSO, aluminio: MAT['Pás 488'], ima: MAT['Ímãs'], aco: MAT['Parafusos e porcas'], micro: MAT['Microswitch'],
+ latao: mat({color:0xc79a3a, metalness:.9, roughness:.35}), led: mat({color:0xffffff, emissive:0xeaf4ff, emissiveIntensity:1.1, roughness:.4}),
  inox: mat({color:0xd5d8da, metalness:.95, roughness:.28}), fio_azul: mat({color:0x1f5fd6, roughness:.6}), fio_preto: mat({color:0x08080a, roughness:.6}), embolo: mat({color:0xb3261e, roughness:.5}),
 };
+for(const [k,c] of Object.entries({vermelho:0xff2a1e,amarelo:0xffc400,verde:0x19e05a,azul:0x2a7bff,branco:0xffffff,laranja:0xff6a00})) MATP['led_'+k]=new THREE.MeshBasicMaterial({color:c, toneMapped:false});      // cor do LED de cada par (botao.py)
 MAT['Fios do microswitch'] = MATP.fio_azul;
 MAT['Raspberry Pi Pico e suporte'] = mat({color:0x1f7a3a, roughness:.5}); MAT['Fios dos botões'] = mat({color:0xf2c21a, roughness:.5});
 // Pico no centro, atrás da chapa (pico/gerar_pico.py): a mesma peça nos dois volantes
@@ -80,7 +82,6 @@ const CX = -151.1, CY = -16.8;
 function classify(i, p, side){
   const lado = side > 0 ? 'dir.' : 'esq.';
   const n = p.name;
-  if(i>=68&&i<=88) return ['Botões', i===88?'Botão (duplicado no CAD)': (i%2===0?'Botão — corpo':'Botão — capa')];
   if(i>=92&&i<=95) return ['Punhos', `Punho ${lado} — ${i>=94?'frente':'trás'} (impresso)`];
   if(i>=2&&i<=7) return ['Parafusos e porcas', `Punho ${lado}: ${n.replace(' Socket Head',' Allen cabeça cilíndrica').replace('mm',' mm')} + porca travante M5`];
   if(n) return ['Parafusos e porcas', n.replace(' Socket Head Screw',' cabeça cilíndrica').replace(' Socket Head',' cabeça cilíndrica').replace(' Flat Head',' cabeça chata').replace('M3 Hex Nut','Porca M3').replace('mm',' mm')];
@@ -93,7 +94,6 @@ function classify(i, p, side){
 // ---- explosão das malhas do autor: deslocamento a 100 % (mm) ----
 function explodeOffset(i, p, side){
   const V=(dx,dy,dz)=>new THREE.Vector3(dx,dy,dz), o=side;
-  if(i>=68&&i<=88) return (i%2===1) ? V(0,0,135) : V(0,0,95);
   if(i===94||i===95) return V(o*80,0,50);
   if(i===92||i===93) return V(o*80,0,-45);
   if(i>=2&&i<=7) return V(o*80,0,110);
@@ -113,7 +113,8 @@ let meshes = [], groups = {};
 // borboletas (#98–135, M4 × 35 #52–55, parafusos e porcas das pás #56–67), que agora vem de modelos/borboleta (borboleta.py).
 const R = (a,b)=>Array.from({length:b-a+1},(_,k)=>a+k);
 // Os punhos do autor (#92–95) também saem: entram os de lábio rebaixado para a chapa de 4 mm (modelos/punhos, gerar.py).
-const REMOVIDAS = new Set([96,97,91,1,89,90, 92,93,94,95, ...R(40,51), ...R(20,39), ...R(52,67), ...R(98,135)]);
+// Os botões do autor (#68–88, Ø17,5) deram lugar aos de 16 mm (botao.py, modelos/botao).
+const REMOVIDAS = new Set([...R(68,88), 96,97,91,1,89,90, 92,93,94,95, ...R(40,51), ...R(20,39), ...R(52,67), ...R(98,135)]);
 const stl = new STLLoader(), NOVAS = {};
 const PUNHOS = {punho_dir_tras:['dir.','trás',1,-45], punho_dir_frente:['dir.','frente',1,50], punho_esq_tras:['esq.','trás',-1,-45], punho_esq_frente:['esq.','frente',-1,50]};
 await Promise.all(['chapa','espacadores','parafusos_cubo', ...Object.keys(PUNHOS).map(n=>'punhos/'+n)].map(async n=>{ NOVAS[n]=await stl.loadAsync('../modelos/'+n+'.stl?v='+Date.now()); }));
@@ -132,12 +133,15 @@ async function poePico(pai, vol, add){
     G.traverse(m=>{ if(!m.isMesh) return; cx.setFromObject(m); let c=m.parent, cabo=false; while(c&&c!==G){ cabo||=c.name==='cabo'; c=c.parent; }
       Object.assign(m.userData,{i:off?'Pico':'fiação',grp,label:m.userData.nome,info:{name:'',center:cx.getCenter(new THREE.Vector3()).sub(q),size:cx.getSize(new THREE.Vector3())},off:new THREE.Vector3(0,0,off),mat:m.material,base:m.position.clone(),semQuadro:cabo}); add(m); }); } }
 await poePico(root,'amg',m=>{ meshes.push(m); (groups[m.userData.grp]??=[]).push(m); });
-addMesh(NOVAS.chapa, 'Chapa frontal', `Chapa frontal de ${CH.esp} mm, lisa: 6 × Ø5,5 em Ø70 (parafusos do motor), 4 × Ø4,5 escareados (borboletas), 10 × Ø12,3 (botões), 6 × Ø6 (punhos)`, new THREE.Vector3(0,0,0), 'chapa.stl');
+addMesh(NOVAS.chapa, 'Chapa frontal', `Chapa frontal de ${CH.esp} mm, lisa: 6 × Ø5,5 em Ø70 (parafusos do motor), 4 × Ø4,5 escareados (borboletas), 10 × Ø16,3 (botões), 6 × Ø6 (punhos)`, new THREE.Vector3(0,0,0), 'chapa.stl');
 addMesh(NOVAS.espacadores, 'Espaçadores M5 × 50', '6 espaçadores sextavados M5 × 50, rosca passante: um lado no parafuso do motor, o outro recebe o parafuso do volante', new THREE.Vector3(0,0,-90), 'espacadores.stl');
 addMesh(NOVAS.parafusos_cubo, 'Parafusos e porcas', '6 × M5 × 12 cabeça abaulada (chapa → espaçador)', new THREE.Vector3(0,0,70), 'parafusos_cubo.stl');
 for(const [n,[lado,pos,o,dz]] of Object.entries(PUNHOS)) addMesh(NOVAS['punhos/'+n], 'Punhos', `Punho ${lado} — ${pos} (impresso), lábio rebaixado para a chapa de ${CH.esp} mm`, new THREE.Vector3(o*80,0,dz), n+'.stl');
-// Com a chapa de 4 mm a face da frente recuou: botões, cabeças dos M5 dos punhos (com o punho da frente) e porcas (com o de trás) acompanham.
-const dzAutor = i => (i>=68&&i<=88)||(i>=2&&i<=7) ? CH.dz_frente : (i>=8&&i<=19) ? CH.dz_tras : 0;
+{ const BT=await fetch('../modelos/botao/botao.json',{cache:'no-store'}).then(r=>r.json()), GM={botao:MAT['Botões'], aco:MATP.aco, latao:MATP.latao, led:MATP.led};
+  for(const b of BT){ const g0=await stl.loadAsync('../modelos/botao/'+b.arq+'?v='+Date.now()); g0.computeVertexNormals();
+    for(const f of CH.furos.filter(f=>f.tipo==='botao')) addMesh(g0.clone().translate(f.x-151.10,f.y-16.76,CH.z_frente),'Botões',b.nome+(b.mat==='led'?' '+f.led:''),new THREE.Vector3(0,0,b.dz),'botão',b.nome,b.mat==='led'?MATP['led_'+f.led]:GM[b.mat]); } }
+// Com a chapa de 4 mm a face da frente recuou: cabeças dos M5 dos punhos (com o punho da frente) e porcas (com o de trás) acompanham.
+const dzAutor = i => (i>=2&&i<=7) ? CH.dz_frente : (i>=8&&i<=19) ? CH.dz_tras : 0;
 meta.forEach((p,i)=>{
   if(i===0 || REMOVIDAS.has(i)) return;
   const g=new THREE.BufferGeometry();

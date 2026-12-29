@@ -66,7 +66,7 @@ export function criaPico(usados=[]){
   // do desenho da placa para o volante: direita = −v, cima = u (USB), frente = para trás do volante
   const c=Math.cos(GIRO), n=Math.sin(GIRO); G.matrixAutoUpdate=false; G.matrix.makeBasis(new THREE.Vector3(-n,c,0),new THREE.Vector3(c,n,0),new THREE.Vector3(0,0,-1)).setPosition(0,0,Z_PLACA); return G; }
 
-const CORES={amarelo:0xf2c21a,laranja:0xf07a1c,branco:0xeeeeea,cinza:0x8c9096,roxo:0x7b3fb0,azul:0x1f62d0,vermelho:0xcf2419,verde:0x1f9a48,marrom:0x7a4a26,rosa:0xf08bb0,preto:0x141416};
+const CORES={amarelo:0xf2c21a,laranja:0xf07a1c,branco:0xeeeeea,cinza:0x8c9096,roxo:0x7b3fb0,azul:0x1f62d0,vermelho:0xcf2419,verde:0x1f9a48,marrom:0x7a4a26,rosa:0xf08bb0,preto:0x141416,turquesa:0x18b8a6,lima:0x9bd32a,ciano:0x35b6ee,bege:0xd9c39a,'lilás':0xb79be8,ouro:0xb8860b};
 export async function criaFios(stl,base,vol){
   const F=await fetch(base+`modelos/fios_${vol}.json`,{cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('falta fios_'+vol+'.json (rode pico/fios.py)'); return r.json(); }), G=new THREE.Group(), M={}, tub=[], sol=[], usados=[];
   const add=(g,m,nome)=>{ const x=new THREE.Mesh(g,m); x.userData={nome,fio:true}; G.add(x); return x; };

@@ -10,6 +10,24 @@ Pasta só do volante AMG GT3 da Turn Racing. Objetivo: **enxugar as peças e dei
 
 ## Decisões
 
+**29/12/2026 — botões de 16 mm nos dois volantes** (pedido do Davi; no lugar dos de 12). Medidas em `botao.py`, um desenho só para os dois:
+
+| Medida (mm) | 16 mm, cabeça alta, 1 contato, com LED |
+|---|---|
+| Furo na chapa / rosca | 16,3 / M16 × 1 |
+| Aba / altura total na frente | Ø17,8 / 3,4 |
+| Anel de LED / tampa | Ø11,8 / Ø9,1 |
+| Atrás da aba até a ponta dos pinos | 21 (17 atrás da chapa) |
+| Porca | 21,8 de canto a canto (≈ 19 entre faces) |
+
+- **Comprar:** [Pten, preto oxidado](https://pt.aliexpress.com/item/1005007168217107.html), **16mm(1NO)**, **Self-reset(1NO)**, **3-6V**, com LED: 4 verdes, 4 azuis e 2 vermelhos aqui; 4 de cada na GT Edition. Visto a R$ 12,69 cada a partir de 10
+  (29/12/2026). **Não** serve o modelo 1NO1NC: tem 36 mm atrás da aba.
+- **Botões que andaram** (para a porca não bater na base da borboleta nem no punho): (77,07; 38,81) → (77,10; 41,00); (78,21; −8,43) → (79,60; −9,80);
+  (83,48; 16,31) → (83,20; 16,31); (109,95; 64,87) → (109,80; 65,00). O de baixo ficou no lugar. Mínimo de 0,97 da porca até a base.
+- **Resistência calculada** (placa de 4 mm, 200 N em cada mão, sem contar os punhos): cede 3,3 mm em vez de 3,1; tensão máxima igual, 134 MPa.
+- **A conferir na peça antes de cortar:** espessura da porca (usei 3) e fim da rosca (17 atrás da aba); não estão cotados.
+- DXF e gabarito da chapa de antes desta data não servem para o botão de 16.
+
 **09/12/2026 (noite) — chapa de 4 mm e acerto do que impedia construir.** Tudo abaixo sai de `gerar.py` e está
 conferido em `modelos/conferencia_chapa.txt`:
 
@@ -97,7 +115,7 @@ do clique. O rasgo de regulagem existe para absorver essas diferenças. Conferir
 
 ## Compras
 
-**Botões (09/12/2026):** 10 × botão de metal 12 mm, **cabeça alta**, anel de LED, 3–6 V, momentâneo.
+**Substituído em 29/12/2026 pelo de 16 mm (ver Decisões).** Botões de 09/12/2026: 10 × botão de metal 12 mm, **cabeça alta**, anel de LED, 3–6 V, momentâneo.
 Escolhido: [T-Button Switches Store, item 1005007561966074](https://pt.aliexpress.com/item/1005007561966074.html),
 variação **GTHX-R** (GTHX = cabeça alta; HX = cabeça plana), **3-6V**, **5 pcs**, **Momentary reset** — comprar
 2 pacotes. Preço visto: R$ 21,03 o pacote de 5 (R$ 16,29 com o desconto de novo usuário), frete grátis, mais

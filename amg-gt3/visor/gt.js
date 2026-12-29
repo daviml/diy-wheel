@@ -2,7 +2,7 @@
 export async function montaGT({THREE, stl, pai, CX, CY, mat, IMPRESSO, MATP, montaBorboletas, addPeca, novas, matEspac, matChapa, matBotao, poePico, matPico, matFios}){
   const D='../gt-edition/modelos/', v='?v='+Date.now(), J=await fetch(D+'gt.json',{cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('falta gt-edition/modelos/gt.json (rode gerar_gt.py)'); return r.json(); });
   const M={ chapa:matChapa, impresso:IMPRESSO, botao:matBotao,
-    aco:MATP.aco, latao:mat({color:0xc79a3a, metalness:.9, roughness:.35}), micro:MATP.micro };
+    aco:MATP.aco, latao:MATP.latao, led:MATP.led, micro:MATP.micro, ...Object.fromEntries(Object.entries(MATP).filter(([k])=>k.startsWith('led_'))) };
   const GR={ 'Chapa':matChapa, 'Punhos':IMPRESSO, 'Botões':matBotao, 'Espaçadores M5 × 50':matEspac, 'Borboletas (mecanismo)':IMPRESSO, 'Pás GT':MATP.aluminio, 'Microswitch':MATP.micro, 'Ímãs':MATP.ima, 'Parafusos e porcas':MATP.aco, 'Raspberry Pi Pico e suporte':matPico, 'Fios dos botões':matFios };
   const geo={}; await Promise.all([...new Set([...J.pecas.map(p=>p.arq)])].map(async a=>{ geo[a]=await stl.loadAsync(D+a+v); geo[a].computeVertexNormals(); geo[a].computeBoundingBox(); }));
   // punhos: normais suaves (a malha é fina e a forma é lisa; só as quinas dos cortes ficam vivas)
@@ -20,5 +20,5 @@ export async function montaGT({THREE, stl, pai, CX, CY, mat, IMPRESSO, MATP, mon
   await Promise.all(BJ.pecas.map(async p=>{ const g=await stl.loadAsync(DB+p.arq+v); g.computeVertexNormals(); g.computeBoundingBox(); GB[p.arq]=g; }));
   montaBorboletas(pai, BJ, GB);
   return { mat:GR, BJ, braco:J.braco_pa, titulo:'AMG GT Edition — chapa de recortes',
-    texto:`Chapa de alumínio de ${J.esp} mm, mesma largura (292 mm; 300,4 com os punhos). Mesmos botões e mesmo mecanismo de borboleta do outro volante; só a pá é nova, no desenho da foto. Clique numa peça para ver o nome.` };
+    texto:`Chapa de alumínio de ${J.esp} mm, mesma largura (292 mm; 300,4 com os punhos). Mesmos botões de 16 mm e mesmo mecanismo de borboleta do outro volante; só a pá é nova, no desenho da foto. Clique numa peça para ver o nome.` };
 }

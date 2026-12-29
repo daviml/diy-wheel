@@ -1,0 +1,32 @@
+[
+ {
+  "arq": "corpo.stl",
+  "nome": "Botão de 16 mm, cabeça alta — corpo M16 × 1 (furo Ø16,3)",
+  "mat": "botao",
+  "dz": 95
+ },
+ {
+  "arq": "anel.stl",
+  "nome": "Botão de 16 mm — anel de LED",
+  "mat": "led",
+  "dz": 115
+ },
+ {
+  "arq": "tampa.stl",
+  "nome": "Botão de 16 mm — tampa",
+  "mat": "botao",
+  "dz": 135
+ },
+ {
+  "arq": "porca.stl",
+  "nome": "Botão de 16 mm — porca M16 (≈ 19 entre faces)",
+  "mat": "aco",
+  "dz": -40
+ },
+ {
+  "arq": "pinos.stl",
+  "nome": "Botão de 16 mm — 2 pinos do contato (dourados, 9,3) e 2 do LED (8,5)",
+  "mat": "latao",
+  "dz": 95
+ }
+]

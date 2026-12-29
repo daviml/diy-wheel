@@ -18,6 +18,7 @@ def main():
     L.append('1. CHAPA'); ok(len(ch.decompose()) == 1 and abs(b[3] - b[0] - 292) < 0.05, f'1 corpo, {mm(b[3]-b[0])} × {mm(b[4]-b[1])} × {mm(b[5]-b[2])} mm (largura igual à da chapa atual: 291,96), ≈ {ch.volume()*2.7/1000:.0f} g em alumínio')
     ok(D['dif'] < 2 and D['aneis'] == 5 and D['circulos'] == len(F), f'chapa_gt_4mm.dxf relido: contorno + 4 aberturas + {D["circulos"]} furos; diferença para o desenho {D["dif"]:.2f} mm²')
     for t in FURO:
+        if not any(k == t for *_, k in F): continue
         bd = min(q.boundary.distance(Point(x, y)) - d / 2 for x, y, d, k in F if k == t); ok(bd >= 2.8, f'{sum(k == t for *_, k in F)} × Ø{mm(FURO[t])} ({t}): {mm(bd)} de alumínio até a borda mais próxima')
     e = min(((np.hypot(F[i][0]-F[j][0], F[i][1]-F[j][1]) - (F[i][2]+F[j][2])/2), F[i][3], F[j][3]) for i in range(len(F)) for j in range(i)); ok(e[0] >= 3, f'menor alumínio entre dois furos: {mm(e[0])} ({e[1]} × {e[2]})')
     atual = sorted((round(f['x'], 2), round(f['y'], 2), f['d']) for f in json.load(open(os.path.join(PAI, 'modelos', 'chapa.json')))['furos'] if f['tipo'] == 'motor'); novo = sorted((round(x, 2), round(y, 2), d) for x, y, d, k in F if k == 'motor')
@@ -27,9 +28,7 @@ def main():
     for i, p in enumerate(G['pecas']):
         if p['arq'] == 'chapa.stl' or p.get('ref'): continue
         m = M(le(MOD, p['arq']), p['arq']); m = esp_m(m) if p['esp'] else m; m = m.translate(p['pos']); S[f"{p['arq'][:-4]}@{p['pos'][0]:g};{p['pos'][1]:g}{'e' if p['esp'] else ''}"] = m
-    real = {k: M(le(MOD, f'real_botao_{k}.stl'), k) for k in ('corpo', 'porca')}
-    for x, y in lados(BOTOES): S[f'botao_corpo@{x:g};{y:g}'] = real['corpo'].translate((x, y, ZF)); S[f'botao_porca@{x:g};{y:g}'] = real['porca'].translate((x, y, ZT))
-    autor = {f'botão do autor@{x:g};{y:g}': cil(17.5, ZF - 18.12, ZF + 5, x, y) for x, y in lados(BOTOES)}
+    esp_bt = {f'botão, {k}@{x:g};{y:g}': m.translate((x, y, ZF)) for k, m in BT.espaco(ESP).items() for x, y in lados(BOTOES)}     # porca em qualquer giro, pinos e 4 mm de fio
     C = (151.10, 16.76, 0); cubo = {k: M(le(PAI, 'modelos', k + '.stl'), k).translate(C) for k in ('espacadores',)}
     fixo, movel, bat = {}, {}, {}
     for lado in ('dir', 'esq'):
@@ -70,7 +69,7 @@ def main():
                 if s < r[0]: g = x.min_gap(y, r[0]); r = min(r, (g, a, b_))
         return r
     bt = {k: v for k, v in S.items() if k.startswith(('botao_corpo', 'botao_porca', 'encoder_corpo'))}; pu = {k: v for k, v in S.items() if k.startswith('punho_')}
-    for t, A, B, lim in (('botões e encoder × parte fixa da borboleta', bt, fixo, 1.5), ('espaço do botão do outro volante (Ø17,5) × borboleta', autor, {**fixo, **movel, **bat}, 1.0), ('botões e encoder × parte móvel (repouso)', bt, movel, 5), ('botões e encoder × parte móvel (batente)', bt, bat, 5), ('botões e encoder × espaçadores', bt, cubo, 5), ('pá nova × base da borboleta (repouso)', pas, fixo, 1.0), ('pá nova × base da borboleta (batente)', pab, fixo, 1.0), ('borboleta × espaçadores', {**fixo, **movel, **bat}, cubo, 5), ('pá e alavanca (batente) × punho', bat, pu, 15), ('pá e alavanca (repouso) × punho', movel, pu, 15)):
+    for t, A, B, lim in (('botões e encoder × parte fixa da borboleta', bt, fixo, 1.5), ('botão com a porca em qualquer giro e o fio soldado × borboleta', esp_bt, {**fixo, **movel, **bat}, 1.0), ('botão com a porca em qualquer giro × punhos', esp_bt, pu, 1.0), ('botões e encoder × parte móvel (repouso)', bt, movel, 5), ('botões e encoder × parte móvel (batente)', bt, bat, 5), ('botões e encoder × espaçadores', bt, cubo, 5), ('pá nova × base da borboleta (repouso)', pas, fixo, 1.0), ('pá nova × base da borboleta (batente)', pab, fixo, 1.0), ('borboleta × espaçadores', {**fixo, **movel, **bat}, cubo, 5), ('pá e alavanca (batente) × punho', bat, pu, 15), ('pá e alavanca (repouso) × punho', movel, pu, 15)):
         g = folga(A, B); ok(g[0] >= lim, f'{t}: {mm(g[0])} mm ({g[1]} × {g[2]})')
     for l in ('dir', 'esq'): g = S[f'punho_{l}_frente@0;0'].min_gap(S[f'punho_{l}_tras@0;0'], 2); a_, b_ = ch.min_gap(S[f'punho_{l}_frente@0;0'], 2), ch.min_gap(S[f'punho_{l}_tras@0;0'], 2); ok(0.1 < g < 0.3 and max(a_, b_) < 0.02, f'punho {l}: as metades encostam na chapa ({mm(a_)} e {mm(b_)}) e sobra {mm(g)} entre os lábios')
     x = [v for k, v in S.items() if k.startswith('punho_')]; bx = [v.bounding_box() for v in x]; ok(abs(max(b[3] for b in bx) - min(b[0] for b in bx) - 300.4) < 0.6, f'largura total com punhos: {mm(max(b[3] for b in bx) - min(b[0] for b in bx))} (atual: 300,40); espessura do punho {mm(max(b[5] for b in bx) - min(b[2] for b in bx))} (atual: 34,3)')

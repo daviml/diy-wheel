@@ -64,9 +64,8 @@ def volante(nome):
         T = np.array(J['T'][lado], float).reshape(4, 4)
         for p in J['pecas']:
             if p['lado'] in ('ambos', lado) and 'fio' not in p['arq']: t = trimesh.load(os.path.join(raiz, 'borboleta', p['arq'])); t.merge_vertices(); t.apply_transform(T); t.apply_translation(C); P[os.path.basename(p['arq']) + ' ' + lado] = t
-    if G: bots = [(p['pos'][0], p['pos'][1]) for p in json.load(open(os.path.join(raiz, 'gt.json')))['pecas'] if p['arq'] in ('autor_botao_corpo.stl', 'encoder_corpo.stl')]
-    else: bots = [(f['x'], f['y']) for f in json.load(open(os.path.join(raiz, 'chapa.json')))['furos'] if f['tipo'] == 'botao']
-    for x, y in bots: t = trimesh.creation.cylinder(8.75, 20, sections=48); t.apply_translation((x, y, -10)); P[f'botão ({x:.0f}; {y:.0f})'] = t      # espaço do botão, Ø17,5 × 20
+    bots = [(f['x'], f['y']) for f in json.load(open(os.path.join(raiz, 'gt.json' if G else 'chapa.json')))['furos'] if f['tipo'] in ('botao', 'encoder')]
+    for x, y in bots: t = trimesh.creation.cylinder(10.9, 21, sections=48); t.apply_translation((x, y, -10.5)); P[f'botão ({x:.0f}; {y:.0f})'] = t      # espaço do botão de 16 mm: porca de canto × pinos e 4 mm de fio
     return P
 
 def main():

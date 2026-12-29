@@ -29,22 +29,39 @@ Raspberry Pi Pico: USB para cima e componentes virados para você, 1 a 20 descem
 | Botão de baixo, 1º | verde | GP26 (pino 31) | GP8 (pino 11) |
 | Botão de baixo, 2º | marrom | GP27 (pino 32) | GP7 (pino 10) |
 | Botão de baixo, 3º (só GT Edition) | rosa | GP28 (pino 34) | GP6 (pino 9) |
-| Botão de girar, canal A (só GT Edition) | branco | GP18 (pino 24) | GP13 (pino 17) |
-| Botão de girar, canal B (só GT Edition) | cinza | GP19 (pino 25) | GP12 (pino 16) |
-| Botão de girar, apertar (só GT Edition) | roxo | GP20 (pino 26) | GP11 (pino 15) |
 | Borboleta | vermelho | GP22 (pino 29) | GP9 (pino 12) |
 | GND do chicote de cima | preto | GND (pino 23) | GND (pino 18) |
 | GND do chicote do meio | preto | GND (pino 28) | GND (pino 13) |
 | GND do chicote de baixo | preto | GND (pino 33) | GND (pino 8) |
 
 - **Sem resistor:** cada botão liga um GPIO ao GND, com o pull-up interno da Pico ligado no firmware. Apertado = 0.
-- **Um GND por chicote, em corrente:** cima: Pico → botão de girar (comum e apertar) → botão de cima por dentro → por fora. Meio: Pico → botão do
-  meio → borboleta. Baixo: Pico → 1º → 2º → 3º. No AMG GT3 o de cima começa direto no botão por dentro.
+- **Um GND por chicote, em corrente:** cima: Pico → botão de cima por dentro → por fora. Meio: Pico → botão do
+  meio → borboleta. Baixo: Pico → 1º → 2º → 3º.
 - **Borboleta:** micro SS-5GL, terminais **C** (GND) e **NO** (o do meio, sinal). O NC fica sem uso.
-- **Botão de girar (EC11):** do lado de 3 pinos, A, comum (o do meio) e B; do lado de 2 pinos, o de apertar. Se girar ao contrário, inverta A e B.
-- **Livres:** GP0 a GP5 (pinos 1, 2, 4 a 7) e os de alimentação. **Nenhum fio vai em 3V3, VSYS ou VBUS.**
-- **Material:** fio 26 a 28 AWG, ≈ 2,5 m no AMG GT3 e ≈ 3,5 m na GT Edition (mais uns 20 % de sobra), termorretrátil de 2 mm, abraçadeira de 2,5 mm e
+- **Livres:** GP11 a GP13 e GP18 a GP20 nos dois volantes (eram dos botões de girar, tirados da GT Edition em 29/12/2026); no AMG GT3, também GP5, GP6 e GP28. **Nenhum fio vai em 3V3, VSYS ou VBUS.**
+- **Material:** fio 26 a 28 AWG, ≈ 4 m no AMG GT3 e ≈ 5 m na GT Edition, já com os LEDs (mais uns 20 % de sobra), termorretrátil de 2 mm, abraçadeira de 2,5 mm e
   bases adesivas 10 × 10. Solde os fios na Pico antes de parafusar no suporte.
+
+### LEDs dos botões, em pares (29/12/2026)
+
+Cada botão acende junto com o espelho dele. Direto na Pico, sem chip nem transistor, por escolha do Davi ("fica mais simples por hora").
+
+| Par | Pino da Pico | Cor do fio no 3D | Cor do LED |
+|---|---|---|---|
+| Os 2 de cima, por fora | GP0 (pino 1) | turquesa | verde |
+| Os 2 de cima, por dentro | GP1 (pino 2) | lima | verde |
+| Os 2 do meio | GP2 (pino 4) | ciano | azul |
+| Os 2 de baixo, 1º | GP3 (pino 5) | bege | azul |
+| Os 2 de baixo, 2º | GP4 (pino 6) | lilás | vermelho |
+| Os 2 de baixo, 3º (só GT Edition) | GP5 (pino 7) | ouro | vermelho |
+
+- **3 cores, 4 botões de cada** (escolha do Davi): verde em cima, azul no meio, vermelho embaixo (azul é o de maior tensão: testar primeiro em 3,3 V). A cor é a do botão comprado, não muda pelo programa. No AMG GT3 são só 2 vermelhos.
+- **+ do LED:** os fios do botão direito e do esquerdo soldam no mesmo pino. **− do LED:** emenda curta no GND do próprio botão. LED invertido não acende.
+- **O que dá para fazer:** acender, apagar, piscar e mudar o brilho (PWM) de cada par, separado dos outros. Firmware ainda não feito.
+- **Testar com 1 botão antes de comprar o resto.** O pino dá 3,3 V, o começo da faixa do botão (3 a 6 V): branco e azul podem ficar fracos. Medir a corrente de
+  1 LED a 3,3 V: até ≈ 6 mA cada (12 mA por par e 50 mA na Pico toda). Se passar, um resistor em série no + de cada par. **Nunca ligar o LED entre o VBUS (5 V) e
+  um GPIO:** o pino não aceita 5 V.
+- **Se ficar fraco:** 1 transistor por par, com os 5 V do VBUS. Os fios dos botões continuam os mesmos.
 
 **3D:** `fios.py` traça os chicotes e confere (`modelos/conferencia_fios.txt`): nenhum fio atravessa peça, espaçador ou outro fio. `pico3d.js` desenha a
 Pico (medidas da ficha oficial, componentes posicionados pela foto oficial) e os fios nos dois visores. Clique num fio ou pino para ver o nome.

@@ -4,14 +4,14 @@ Segunda versão do volante AMG, no desenho das fotos de referência (frente e tr
 (`amg-gt3/`), que segue intacta. No visor (`amg-gt3/visor/server.py`, porta 8768) é a aba **GT Edition** (`#gt`).
 
 Escolhas do Davi: visual limpo, sem logo, texto ou adesivo; chapa e pás em alumínio natural; 12 botões pretos iguais aos do
-outro volante e 2 de girar, direto na chapa, **sem nenhuma peça impressa em volta**; corpo das borboletas preto; os 6 parafusos do motor à vista.
+outro volante, direto na chapa (os 2 de girar saíram em 29/12/2026: caros para dois; o lugar ficou vazio), **sem nenhuma peça impressa em volta**; corpo das borboletas preto; os 6 parafusos do motor à vista.
 
 | | AMG GT3 atual | GT Edition |
 |---|---|---|
-| Chapa | alumínio 4 mm, 292 × 158 mm, ≈ 264 g | alumínio 4 mm, 292 × 155 mm, ≈ 275 g, só retas e arcos |
+| Chapa | alumínio 4 mm, 292 × 158 mm, ≈ 255 g | alumínio 4 mm, 292 × 155 mm, ≈ 269 g, só retas e arcos |
 | Largura com punhos | 300,4 mm | 300,4 mm |
 | Punhos | do autor | novos, 32,4 mm, sem parafuso à vista (M4 por trás em insertos) |
-| Botões | 10 × 12 mm | 12 × 12 mm + 2 de girar (encoder EC11) |
+| Botões | 10 × 16 mm | 12 × 16 mm |
 | Borboletas | mecanismo da Turn Racing adaptado | **o mesmo, com as mesmas peças**, 5 mm mais alto; só a pá é nova |
 | Fixação no motor | 6 espaçadores M5 × 50 com rosca passante (o cubo do Vectra saiu) | os mesmos, com 6 × M5 × 12 e furos em Ø70 |
 
@@ -26,6 +26,12 @@ outro volante e 2 de girar, direto na chapa, **sem nenhuma peça impressa em vol
 - `gangorra/`: mecanismo alternativo, com o braço igual ao da foto. **Guardado, nunca impresso.** Para voltar a ele: `MECANISMO` no
   `gerar_gt.py`. Os furos da borboleta na chapa e na pá são outros.
 
+## Botões de 16 mm (29/12/2026)
+
+Furos de Ø12,3 para Ø16,3. Só o do meio andou: (83,6; 10,6) → (83,7; 10,8). **O braço do meio engrossou 3 mm em cima e 2 embaixo:** com o furo novo no
+desenho antigo a tensão calculada ali subia de 126 para 193 MPa (200 N em cada mão, sem contar os punhos), o limite do 5052. Agora dá 127 MPa e a
+chapa cede 2,7 mm. As aberturas dos dedos perderam essa altura junto do botão, e **os 4 punhos foram gerados de novo**: não use STL nem DXF de antes desta data.
+
 ## Borboleta
 
 O Davi preferiu (28/12/2026) o mecanismo do outro volante, que vem de um projeto já montado de verdade. Montagem, regulagem e
@@ -39,10 +45,11 @@ que NÃO encosta na alavanca. Os outros 6 furos são enfeite, como na foto. Alca
 
 - Punhos: 8 × M4 × 16 Allen cilíndrica + 8 insertos de latão a quente M4 × 6 × Ø6 (furo Ø5,6 × 7).
 - Borboletas: as mesmas do outro volante (M4 × 40, M3, M2 × 10, ímãs Ø12 × 3, SS-5GL), lista em `../imprimir/LEIA-ME.md`.
-- 12 botões metálicos de 12 mm; 2 encoders EC11 (rosca M7 de 7 mm, eixo Ø6 meia-lua de 15 mm) com knob preto de Ø15 comprado pronto.
+- 12 botões metálicos de 16 mm, cabeça alta, 1NO, com LED (medidas e compra em `../README.md`): 4 verdes, 4 azuis e 4 vermelhos.
+- Para voltar os botões de girar: `ENC` no `gerar_gt.py` e `ENC_GT` no `../pico/fios.py`.
 - Depois do corte: escarear os 4 × Ø4,5 das borboletas pela frente até Ø8,2 e quebrar os cantos vivos.
 
 ## Em aberto
 
 - Imprimir uma borboleta e testar antes do resto: a versão adaptada (micro, ímãs embutidos, base única) ainda não foi impressa.
-- Medir botão, micro, ímã, pino e inserto reais. Resistência da chapa não calculada. Eletrônica a definir.
+- Medir botão, micro, ímã, pino e inserto reais. Eletrônica a definir.

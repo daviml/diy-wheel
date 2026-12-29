@@ -8,7 +8,7 @@ Rode:  ~/.venvs/cad/bin/python amg-gt3/gerar.py
 09/12/2026 (noite) — chapa de 4 mm, lisa (sem o chanfro fresado do autor), feita a partir do DXF do autor:
 - modelos/chapa.stl e cortar/chapa_4mm.dxf (+ gabarito PDF 1:1): contorno e recortes dos dedos do autor;
   6 × Ø5,5 em Ø70 (parafusos do motor; até 28/12/2026 eram Ø64, do cubo); 4 × Ø4,5 escareados (2 M4 de cada borboleta, na vertical, a 16 mm);
-  10 × Ø12,3 (botão de metal de 12 mm; o autor: Ø13,6); 6 × Ø6 dos punhos — os 4 dos cantos do autor e 2 NOVOS no
+  10 × Ø16,3 (botão de metal de 16 mm, botao.py; o autor: Ø13,6); 6 × Ø6 dos punhos — os 4 dos cantos do autor e 2 NOVOS no
   meio da pegada, onde os punhos têm furo e a chapa do autor não tinha. Os 2 Ø6 do autor que ficavam tapados pelos
   punhos, sem parafuso, foram fechados.
 - punhos (modelos/punhos/ na posição de montagem, imprimir/ já na posição de imprimir em Z = 0, com o lábio na mesa e a
@@ -26,6 +26,7 @@ from shapely import affinity
 from shapely.geometry import Point, Polygon
 from shapely.ops import unary_union
 import manifold3d as mf
+import botao as BT
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.join(AQUI, 'malha')
@@ -53,7 +54,9 @@ ANG = [np.radians(90 + 60 * k) for k in range(6)]          # um furo às 12h (co
 ANG_BASE = [a + np.radians(30) for a in ANG]               # A MEDIR: defasagem dos 6 × 70 da base
 FURO_M5 = 5.5
 CALCO_DY, FURO_M4, CAB_M4 = 8.0, 4.5, 8.2  # 2 M4 de cada borboleta na vertical, a ±8 (CALCO_DY do borboleta.py); boca do escareado de 90°
-FURO_BOTAO = 12.3                          # botão de metal de 12 mm (rosca M12); o autor: Ø13,6
+FURO_BOTAO = BT.FURO                       # botão de metal de 16 mm (botao.py); o autor: Ø13,6; até 29/12/2026: Ø12,3
+# quanto cada botão anda (para fora, para cima) para a porca de 16 mm não bater na base da borboleta nem no punho
+BOTAO_DESL = {(109.95, 64.87): (-.15, .13), (77.07, 38.81): (.03, 2.19), (83.48, 16.31): (-.28, 0), (78.21, -8.43): (1.39, -1.37), (68.29, -31.38): (0, 0)}
 FURO_PUNHO = 6.0                           # M5 dos punhos (igual ao autor)
 LABIO = 1.90                               # altura do lábio de cada punho a partir da face que assenta na chapa (autor: 2,90 e 2,92)
 PA_CORDA = 15.5                            # igual ao borboleta.py: ligação lisa das duas metades da pá, do lado de fora
@@ -150,7 +153,9 @@ def furos_chapa(punhos):
     for c in (ant[:2].mean(axis=0), ant[2:].mean(axis=0)):
         for s in (-1, 1): F.append((c[0], c[1] + s * CALCO_DY, FURO_M4, 'borboleta'))
     bot = [c for c in circ if abs(c[2] - 13.6) < 0.05]; assert len(bot) == 10
-    for x, y, _ in bot: F.append((x, y, FURO_BOTAO, 'botao'))
+    for x, y, _ in bot:
+        u, v = x - C[0], y - C[1]; k = min(BOTAO_DESL, key=lambda b: np.hypot(b[0] - abs(u), b[1] - v)); assert np.hypot(k[0] - abs(u), k[1] - v) < 0.1
+        F.append((x + np.sign(u) * BOTAO_DESL[k][0], y + BOTAO_DESL[k][1], FURO_BOTAO, 'botao'))
     seis = [c for c in circ if abs(c[2] - 6.0) < 0.05]; assert len(seis) == 6
     cantos = [c for c in seis if min(np.hypot(c[0] - x, c[1] - y) for l in CANTOS.values() for x, y in l) < 0.05]
     assert len(cantos) == 4, 'os 4 Ø6 dos cantos'                                         # os outros 2 (tapados pelos punhos) não entram
@@ -251,7 +256,7 @@ def gabaritos(q, F, anel_pa, furos_pa):
     import matplotlib.pyplot as plt
     from matplotlib.backends.backend_pdf import PdfPages
     COR = {'motor': '#c0392b', 'borboleta': '#1f6fb2', 'botao': '#222222', 'punho': '#2e8b57', 'punho (novo)': '#2e8b57'}
-    NOME = {'motor': 'Ø5,5', 'borboleta': 'Ø4,5 esc.', 'botao': 'Ø12,3', 'punho': 'Ø6', 'punho (novo)': 'Ø6 novo'}
+    NOME = {'motor': 'Ø5,5', 'borboleta': 'Ø4,5 esc.', 'botao': 'Ø16,3', 'punho': 'Ø6', 'punho (novo)': 'Ø6 novo'}
     qc = affinity.translate(q, -C[0], -C[1])
     def pagina(pdf, W, H, x0, y0, titulo, desenha):
         fig = plt.figure(figsize=(W / 25.4, H / 25.4)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(x0, x0 + W); ax.set_ylim(y0, y0 + H); ax.axis('off')
@@ -271,7 +276,7 @@ def gabaritos(q, F, anel_pa, furos_pa):
             ax.plot([x - 2, x + 2], [y, y], c, lw=0.25); ax.plot([x, x], [y - 2, y + 2], c, lw=0.25)
             ax.text(x, y - d / 2 - 1.2, NOME[tipo], fontsize=4.5, ha='center', va='top', color=c)
         ax.plot([-6, 6], [0, 0], 'k', lw=0.25); ax.plot([0, 0], [-6, 6], 'k', lw=0.25); ax.add_patch(plt.Circle((0, 0), CIRCULO / 2, fill=False, ec='#c0392b', lw=0.2, ls=':'))
-    leg = f'AMG GT3 — chapa frontal {ESP:g} mm, vista pela FRENTE (lado do piloto). 6 × Ø5,5 em Ø70 (motor) · 4 × Ø4,5 escareados pela frente até Ø8,2 (M4 cabeça chata) · 10 × Ø12,3 (botões) · 6 × Ø6 (punhos)'
+    leg = f'AMG GT3 — chapa frontal {ESP:g} mm, vista pela FRENTE (lado do piloto). 6 × Ø5,5 em Ø70 (motor) · 4 × Ø4,5 escareados pela frente até Ø8,2 (M4 cabeça chata) · 10 × Ø16,3 (botões) · 6 × Ø6 (punhos)'
     b = qc.bounds
     with PdfPages(os.path.join(CORTE, 'chapa_4mm_gabarito_A3.pdf')) as pdf:
         pagina(pdf, 420, 297, -210, (b[1] + b[3]) / 2 - 148.5, leg, chapa)
@@ -363,15 +368,15 @@ def conferir(pecas, punhos, F, log):
     ch = pecas['chapa']; esp = pecas['espacadores']; par = pecas['parafusos_cubo']
     log('1. CHAPA'); tm = tm_de(ch); q = secao(tm, Z_TRAS + 1.0)
     ok(ch.status() == mf.Error.NoError and len(ch.decompose()) == 1 and abs(tm.extents[2] - ESP) < 1e-3, f'chapa: 1 corpo válido, {mm(tm.extents[0])} × {mm(tm.extents[1])} × {mm(tm.extents[2])} mm, {ch.volume() / 1000:.1f} cm³, ≈ {ch.volume() * 2.7 / 1000:.0f} g em alumínio')
-    med = furos_de(q, 14.0); ok(len(med) == len(F) == 26, f'{len(med)} furos redondos na chapa (esperados 26: 6 motor + 4 borboletas + 10 botões + 6 punhos)')
+    med = furos_de(q, 18.0); ok(len(med) == len(F) == 26, f'{len(med)} furos redondos na chapa (esperados 26: 6 motor + 4 borboletas + 10 botões + 6 punhos)')
     for tipo in ('motor', 'borboleta', 'botao', 'punho', 'punho (novo)'):
         ds = [min(med, key=lambda m_: np.hypot(m_[0] - x, m_[1] - y)) for x, y, d, t in F if t == tipo]; nom = next(d for *_, d, t in F if t == tipo)
         ok(all(abs(m_[2] - nom) < 0.03 for m_ in ds), f'{len(ds)} × Ø{mm(nom)} ({tipo}): medidos Ø{mm(min(m_[2] for m_ in ds))} a Ø{mm(max(m_[2] for m_ in ds))}')
     ext = Polygon(q.exterior); pol = [Point(x, y).buffer(d / 2, 48) for x, y, d, _ in F]; dedos = [Polygon(r) for r in q.interiors if Polygon(r).area > 400]
     bd = [(min(ext.exterior.distance(p), min(p.distance(dd) for dd in dedos)), t) for p, (*_, t) in zip(pol, F)]
     entre = min((pol[i].distance(pol[j]), F[i][3], F[j][3]) for i in range(len(F)) for j in range(i + 1, len(F)))
-    b_aut = min(b for b, t in bd if t == 'punho'); b_nov = min(b for b, t in bd if t == 'punho (novo)'); b_res = min(b for b, t in bd if not t.startswith('punho'))
-    ok(b_nov >= b_aut and b_res >= 4.0 and entre[0] >= 4.0, f'alumínio em volta dos furos: Ø6 dos cantos (do autor) {mm(b_aut)} até o recorte dos dedos; Ø6 novos {mm(b_nov)} até a borda; demais furos {mm(b_res)} ou mais; mínimo {mm(entre[0])} entre dois furos ({entre[1]} × {entre[2]})')
+    b_aut = min(b for b, t in bd if t == 'punho'); b_nov = min(b for b, t in bd if t == 'punho (novo)'); b_bot = min(b for b, t in bd if t == 'botao'); b_res = min(b for b, t in bd if not t.startswith('punho') and t != 'botao')
+    ok(b_nov >= b_aut and b_bot >= 3.0 and b_res >= 4.0 and entre[0] >= 4.0, f'alumínio em volta dos furos: Ø6 dos cantos (do autor) {mm(b_aut)} até o recorte dos dedos; Ø6 novos {mm(b_nov)} até a borda; botões {mm(b_bot)}; demais furos {mm(b_res)} ou mais; mínimo {mm(entre[0])} entre dois furos ({entre[1]} × {entre[2]})')
     log('2. ESPAÇADORES M5 × 50 (no lugar do cubo)')
     ok((ch ^ esp).volume() < 1e-3 and (ch ^ par).volume() < 1e-3 and (esp ^ par).volume() < 1e-3 and len(esp.decompose()) == 6 and esp.min_gap(ch, 1) < 1e-3, 'chapa × 6 espaçadores × 6 parafusos: encostam sem se cruzar')
     ok(True, f'M5 × {PARAF_L:g} pela frente: {mm(ESP)} de chapa + {mm(PARAF_L - ESP)} de rosca no espaçador; o parafuso do motor pode entrar até {mm(ESPAC_L - PARAF_L + ESP)} do outro lado')
@@ -410,15 +415,20 @@ def conferir(pecas, punhos, F, log):
         zn = max(livre) if livre else mt.bounds[0, 2]            # até onde vai o rebaixo largo (porca) vindo de trás
         pilha = zc - zn; sobra = L - pilha - 5.0
         ok(des < 0.15 and -0.6 <= sobra <= 2.5, f'#{i} M5 × {L:g} ({lado}): eixo a {mm(des)} do furo da chapa; do apoio da cabeça ao apoio da porca {mm(pilha)}; com a porca travante de 5 {"sobram" if sobra >= 0 else "faltam"} {mm(abs(sobra))} de rosca')
-    log('5. O QUE FICOU DO AUTOR × PEÇAS NOVAS')
-    v = 0.0
-    for i in range(68, 88):
-        t = malha(i).copy(); t.merge_vertices(); t.apply_translation((0, 0, DZ_FRENTE)); m = mf_de(t)
-        if m.status() == mf.Error.NoError and m.volume() > 0: v = max(v, (ch ^ m).volume())
-        else:
-            pts = t.vertices[(t.vertices[:, 2] > Z_TRAS + 0.2) & (t.vertices[:, 2] < Z_FRENTE - 0.2)]
-            v = max(v, float(sum(q.contains(Point(p[0], p[1])) for p in pts)))
-    ok(True, f'botões do CAD do autor (corpo Ø17,5, só referência de espaço) × chapa: {v:.0f} (o botão real é de 12 mm, furo Ø{mm(FURO_BOTAO)})')
+    log('5. BOTÕES DE 16 MM (botao.py) × chapa, punhos e borboletas')
+    J = json.load(open(os.path.join(OUT, 'borboleta', 'borboleta.json'))); borb = {}
+    for lado in ('dir', 'esq'):
+        for p in J['pecas']:
+            if p['lado'] in ('ambos', lado) and 'fio' not in p['arq']:
+                t = trimesh.load(os.path.join(OUT, 'borboleta', p['arq'])); t.merge_vertices(); t.apply_transform(np.array(J['T'][lado], float).reshape(4, 4)); m = mf_de(t)
+                borb[f"{p['arq'][:-4]} {lado}"] = m if m.status() == mf.Error.NoError and m.volume() > 0 else mf_de(t.convex_hull)
+    pun = {k: p['mont'] for k, p in punhos.items()}; bots = [(x, y) for x, y, d, t in F if t == 'botao']
+    real = [m.translate((x, y, Z_FRENTE)) for x, y in bots for m in BT.pecas(ESP).values()]; v = max((ch ^ m).volume() for m in real)
+    ok(v < 0.5, f'corpo, aba e porca × chapa: não se cruzam ({v:.2f} mm³)')
+    for nome, alvo in (('borboletas', borb), ('punhos', pun)):
+        g = min((e.translate((x, y, Z_FRENTE)).min_gap(m, 20), k, n, round(x - C[0], 1), round(y - C[1], 1)) for x, y in bots for k, e in BT.espaco(ESP).items() for n, m in alvo.items())
+        ok(g[0] >= 0.85, f'botão com a porca em qualquer giro e o fio soldado × {nome}: {mm(g[0])} no ponto mais justo ({g[1]} do botão ({g[3]}; {g[4]}) × {g[2]})')
+    g = min(np.hypot(a[0] - b[0], a[1] - b[1]) for i, a in enumerate(bots) for b in bots[:i]) - BT.PORCA_CANTO; ok(g > 0.8, f'porca × porca do botão vizinho, em qualquer giro: {mm(g)}')
     return falhas
 
 if __name__ == '__main__':
@@ -432,11 +442,14 @@ if __name__ == '__main__':
         tm = tm_de(m); tm.export(os.path.join(OUT, n + '.stl'))
         assert m.status() == mf.Error.NoError
         log(f'   {n}.stl: {m.volume() / 1000:.1f} cm³, corpos={len(m.decompose())}, caixa={np.round(tm.extents, 1)}')
+    os.makedirs(os.path.join(OUT, 'botao'), exist_ok=True)
+    for k, m in BT.pecas(ESP).items(): tm_de(m).export(os.path.join(OUT, 'botao', k + '.stl'))
+    json.dump([dict(arq=k + '.stl', nome=n, mat=m, dz=dz) for k, n, m, dz in BT.VISOR], open(os.path.join(OUT, 'botao', 'botao.json'), 'w'), ensure_ascii=False, indent=1)
     for k, p in punhos.items():
         tm_de(p['mont']).export(os.path.join(OUT_P, k + '.stl')); ti = tm_de(p['imp']); ti.export(os.path.join(IMP, k + '.stl'))
         log(f'   {k}.stl: {p["vol"] / 1000:.1f} cm³ (autor {p["vol_autor"] / 1000:.1f}), {ti.extents[0]:.1f} × {ti.extents[1]:.1f} × {ti.extents[2]:.1f} mm, estanque={ti.is_watertight}')
     json.dump({'esp': ESP, 'z_tras': Z_TRAS, 'z_frente': Z_FRENTE, 'dz_frente': DZ_FRENTE, 'dz_tras': punhos['punho_dir_tras']['t'][2] - (-78.55),
-               'furos': [dict(x=round(x - C[0], 3), y=round(y - C[1], 3), d=d, tipo=t) for x, y, d, t in F]}, open(os.path.join(OUT, 'chapa.json'), 'w'), ensure_ascii=False, indent=1)
+               'furos': [dict(x=round(x - C[0], 3), y=round(y - C[1], 3), d=d, tipo=t, **({'led': BT.led_cor(y, [f[1] for f in F if f[3] == 'botao'])} if t == 'botao' else {})) for x, y, d, t in F]}, open(os.path.join(OUT, 'chapa.json'), 'w'), ensure_ascii=False, indent=1)
     log(''); falhas = conferir(pecas, punhos, F, log)
     log('6. ARQUIVOS DE CORTE (cortar/)')
     arq = grava_dxf_chapa(F); n, a1, a2, dif = confere_dxf_chapa(arq, F, tm_de(pecas['chapa']))
