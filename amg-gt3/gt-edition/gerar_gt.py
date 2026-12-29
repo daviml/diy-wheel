@@ -170,25 +170,41 @@ def faz_ferragens(inf):
     F['parafusos_punho'], F['insertos_punho'] = p, i_
     return F
 
-# ───────── pá nova (3 mm, mesma furação e mesma inclinação da pá 488), copiada da foto da traseira (28/12/2026) ─────────
+# ───────── pá (3 mm, mesma furação e mesma inclinação da pá 488) ─────────
+PA_DESENHO = 'gt'                    # 'gt' = cheia, só retas, com + e − recortados (29/12/2026); 'foto' = a folha arredondada copiada da foto (28/12/2026)
+# 'foto':
 # A pá fica ≈ 60 mm atrás da chapa: a foto de trás a aumenta e a da frente a encolhe. Cruzando as duas: 5,5 % para cada lado, já descontados.
 PA_N = np.array([-0.257, 0, 0.9664]); PA_N /= np.linalg.norm(PA_N); PA_U = np.array([PA_N[2], 0, -PA_N[0]]); PA_O = np.array([36.991, 0, 32.213])
+PA_OFF = PA_O @ PA_N                             # face da pá que encosta na alavanca (por trás dela; PA_N aponta para o motor)
+def no_plano(t, off): M = np.eye(4); M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = PA_U, [0, 1, 0], PA_N, PA_N * off; t.apply_transform(M); return t
 PA_U0, PA_YC, PA_DY = BG.U_PA, BG.YC, BG.DY_PA      # furos do braço: eixo u, altura do meio e ± entre os 2 M3
 # Metade de cima da pá da foto (x no volante, altura acima do meio do braço, raio), alongada de 29 para 43 mm; a de baixo é o espelho dela
 # (pedido do Davi, 28/12/2026: igual ao que foi feito no AMG GT3). Simétrica: a direita e a esquerda são a mesma peça.
 PA_CIMA = 43.0; _k = PA_CIMA / 29.3
 PA_META = [(90.6, 12.0 * _k, 30), (97.4, 29.3 * _k, 6.5), (107.2, 29.1 * _k, 6.5), (117.3, 16.8 * _k, 45), (122.6, 4.5 * _k, 25)]
-PA_XY = [(x, PA_YC + h, r) for x, h, r in PA_META] + [(x, PA_YC - h, r) for x, h, r in PA_META[::-1]]
-PA_ENFEITE = [(PA_U0 + 5.5 * k, PA_YC + d) for k in (1, 2, 3) for d in (-PA_DY, PA_DY)]        # 3 × 2 furos Ø3,5 em linha com os parafusos, como na foto
-def pa_uv(): return [((x - 58.836 + 5.9) / PA_U[0], y, r) for x, y, r in PA_XY]     # do plano do volante para o plano da pá
+# 'gt' (escolha do Davi, 29/12/2026, depois de ver as de GT3 e protótipo): cheia, borda de fora reta onde o dedo puxa, cantos inclinados como os da chapa.
+# Metade de cima; a de baixo é o espelho. O símbolo do BMW M4 GT3 (+ na direita, − na esquerda) é recortado de lado a lado, onde o piloto o vê pela abertura de cima.
+PA_GT = [(90.6, 9.5, 4), (101.5, 38.0, 4), (113.0, 42.0, 4), (121.0, 28.5, 7)]      # afinada a pedido dele: era 33,4 de largura, 124,0 por fora
+SIMB = dict(dir='+', esq='-'); SIMB_X, SIMB_H, SIMB_L, SIMB_T, SIMB_R = 107.8, 15.0, 13.0, 3.6, 0.8    # centro (x no volante, altura acima dos parafusos), tamanho, traço, raio
+_META = PA_GT if PA_DESENHO == 'gt' else PA_META
+PA_XY = [(x, PA_YC + h, r) for x, h, r in _META] + [(x, PA_YC - h, r) for x, h, r in _META[::-1]]
+PA_ENFEITE = [(PA_U0 + 5.5 * k, PA_YC + d) for k in (1, 2, 3) for d in (-PA_DY, PA_DY)] if PA_DESENHO == 'foto' else []        # 3 × 2 furos Ø3,5 em linha com os parafusos, como na foto
+_uv = lambda V: [((x - 58.836 + 5.9) / PA_U[0], y, r) for x, y, r in V]
+def pa_uv(): return _uv(PA_XY)
+def simbolo_uv(lado):
+    """Contorno do + ou do − no plano da pá (sentido horário, como as aberturas da chapa)."""
+    if PA_DESENHO != 'gt': return []
+    u, y = _uv([(SIMB_X, PA_YC + SIMB_H, 0)])[0][:2]; a, b, r = SIMB_L / 2, SIMB_T / 2, SIMB_R
+    V = [(-a, b), (a, b), (a, -b), (-a, -b)] if SIMB[lado] == '-' else [(-a, b), (-b, b), (-b, a), (b, a), (b, b), (a, b), (a, -b), (b, -b), (b, -a), (-b, -a), (-b, -b), (-a, -b)]
+    return [[(u + p, y + q, r) for p, q in V]]
+# do plano do volante para o plano da pá
 def furos_pa(): return [(PA_U0, PA_YC + d, 3.5, 'pa') for d in (-PA_DY, PA_DY)] + [(u, y, 3.5, 'enfeite') for u, y in PA_ENFEITE]
 def faz_pa(lado):
-    sg = -1 if lado == 'dir' else 1; my = lambda y: sg * (y - PA_YC)                    # a pá é simétrica: as duas saem iguais
-    s = extrude(Face(fio([(u, my(y), r) for u, y, r in pa_uv()])), amount=3.0, dir=(0, 0, 1)); s = chamfer(s.faces().sort_by(Axis.Z)[-1].edges(), 0.6); s = chamfer(s.faces().sort_by(Axis.Z)[0].edges(), 0.4)
+    sg = -1 if lado == 'dir' else 1; my = lambda y: sg * (y - PA_YC)                    # contorno e furos simétricos; só o símbolo muda de um lado para o outro
+    s = extrude(Face(fio([(u, my(y), r) for u, y, r in pa_uv()]), [fio([(u, my(y), r) for u, y, r in V]) for V in simbolo_uv(lado)]), amount=3.0, dir=(0, 0, 1)); s = chamfer(s.faces().sort_by(Axis.Z)[-1].edges(), 0.6); s = chamfer(s.faces().sort_by(Axis.Z)[0].edges(), 0.4)
     for u, y, d, k in furos_pa(): s -= cilb(d, -1, 4, u, my(y)); s -= cilb(3.5, 1.5, 3.01, u, my(y), 6.5) if k == 'pa' else cilb(3.5, 2.6, 3.01, u, my(y), 4.3)
-    t = tm_b(s); off = PA_O @ PA_N; M = np.eye(4); M[:3, 0], M[:3, 1], M[:3, 2] = PA_U, [0, 1, 0], PA_N; M[:3, 3] = PA_N * off
-    t.apply_transform(M); return t
-def braco_pa(): p = PA_U * max(v[0] for v in pa_uv()) + PA_N * (PA_O @ PA_N) - np.array(BG.dados()['eixo']['p']); return float(np.hypot(p[0], p[2]))
+    return no_plano(tm_b(s), PA_OFF)
+def braco_pa(): p = PA_U * max(v[0] for v in pa_uv()) + PA_N * PA_OFF - np.array(BG.dados()['eixo']['p']); return float(np.hypot(p[0], p[2]))
 
 def T_borb(lado):
     b = BG.dados(); T = np.array(b['T'][lado], float).reshape(4, 4); T[0, 3] += 151.10; T[1, 3] += 16.76; return T, b
@@ -225,9 +241,14 @@ def main():
         x, y = ENC
         peca('encoder_corpo.stl', 'Botão de girar — encoder EC11', 'Botões', 'micro', [0, 0, -45], (s * x, y, ZT)); peca('encoder_porca.stl', 'Botão de girar — porca M7', 'Botões', 'aco', [0, 0, 60], (s * x, y, ZF)); peca('encoder_knob.stl', 'Botão de girar — knob comprado Ø15, eixo Ø6 meia-lua', 'Botões', 'botao', [0, 0, 100], (s * x, y, ZF + 3.4))
     os.makedirs(os.path.join(MOD, 'borboleta'), exist_ok=True); json.dump(BG.dados(), open(os.path.join(MOD, 'borboleta', 'borboleta.json'), 'w'), ensure_ascii=False, indent=1)
-    for l in ('dir', 'esq'): grava(faz_pa(l), MOD, 'borboleta', f'pa_{l}.stl')
+    for l in ('dir', 'esq'): grava(BG.ajusta(faz_pa(l)) if MECANISMO == 'anterior' else faz_pa(l), MOD, 'borboleta', f'pa_{l}.stl')
+    if MECANISMO == 'anterior': BG.grava_pecas(os.path.join(MOD, 'borboleta'), IMP)
     u0, y0 = min(v[0] for v in pa_uv()), min(v[1] for v in pa_uv())
-    dxf_chapa([(u - u0, y - y0, r) for u, y, r in pa_uv()], [], [(u - u0, y - y0, d, k) for u, y, d, k in furos_pa()], os.path.join(CORTE, 'pa_gt_3mm.dxf'))
+    dp = {}
+    for l, nome in (('dir', 'direita_mais'), ('esq', 'esquerda_menos')):        # cada uma como o piloto a vê
+        g = 1 if l == 'dir' else -1; mv = lambda V: [(g * (u - u0), y - y0, r) for u, y, r in V][::g]
+        qp, na, nc = dxf_chapa(mv(pa_uv()), [mv(V) for V in simbolo_uv(l)], [(g * (u - u0), y - y0, d, k) for u, y, d, k in furos_pa()], os.path.join(CORTE, f'pa_gt_3mm_{nome}.dxf')); dp[l] = dict(area=qp.area, aneis=na, circulos=nc)
+    json.dump(dp, open(os.path.join(MOD, 'dxf_pa.json'), 'w'))
     json.dump(dict(esp=ESP, zt=ZT, zf=ZF, braco_pa=braco_pa(), pecas=P,
                    furos=[dict(x=round(x, 3), y=round(y, 3), d=d, tipo=t) for x, y, d, t in F]), open(os.path.join(MOD, 'gt.json'), 'w'), ensure_ascii=False, indent=1)
     print(len(P), 'peças;', 'chapa', round(chapa.volume * 2.7 / 1000), 'g; dxf dif', round(qd.symmetric_difference(q).area, 3), 'mm²')

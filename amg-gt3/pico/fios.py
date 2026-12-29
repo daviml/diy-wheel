@@ -32,7 +32,7 @@ LED_COR = {'B1': 'turquesa', 'B2': 'lima', 'B3': 'ciano', 'B4': 'bege', 'B5': 'l
 LED_FUNDO = -5.2                # os fios dos LEDs vão por trás dos chicotes dos botões, amarrados juntos
 ENC_GT = None                   # botões de girar tirados da GT Edition em 29/12/2026; para voltar: (57.5, 43.5)
 VOL = {
- 'gt': dict(bots={'B1': (121.8, 65.2), 'B2': (84.6, 60.4), 'B3': (83.7, 10.8), 'B4': (59.4, -18.6), 'B5': (72.2, -41.2), 'B6': (85.0, -64.2)}, enc=ENC_GT, gnd_cima=0.8, enc_gnd=((4.5, -10.5), (4.5, -8.5)), base_y=(2.7, 35.7), micro={'dir': (30.2, 21.4), 'esq': (8.2, 17.0)},
+ 'gt': dict(bots={'B1': (121.8, 65.2), 'B2': (84.6, 60.4), 'B3': (83.7, 10.8), 'B4': (59.4, -18.6), 'B5': (72.2, -41.2), 'B6': (85.0, -64.2)}, enc=ENC_GT, gnd_cima=0.8, enc_gnd=((4.5, -10.5), (4.5, -8.5)), base_y=(2.7, 35.7), micro_z=-20.3, micro={'dir': (30.2, 21.4), 'esq': (8.2, 17.0)},
    cima=[(112, 61), (100, 56.2), (93, 51.2), (84.5, 49), (74.5, 49.8), (66, 53.6), (56, 53.8), (47.5, 47.5), (41.6, 38), (40.8, 22), (39.5, 9), (34, 6)], entra_c={'B1': 0, 'B2': 4, 'enc': 7},
    meio=[(74.0, 6), (72.5, 0.2), (68, -1.4), (58, -3.6), (48, -3.2), (40, -1), (34, 0)], baixo=[(76, -59.5), (68, -52.5), (60.4, -44), (54.4, -32.4), (46.8, -21.5), (43.4, -13), (39, -7.5), (34, -6)], entra_b={'B6': 0, 'B5': 2, 'B4': 3},
    led={'B1': [(41.4, 24), (41.8, 36), (47.5, 47.5), (56, 53.8), (66, 53.6), (74.5, 49.8), (84.5, 48.2), (93, 51.0), (100, 56.2), (109, 60.3)], 'B2': [(41.4, 24), (41.8, 36), (47.5, 47.5), (56, 53.8), (66, 53.6), (72.0, 52.0)],
@@ -68,7 +68,7 @@ def monta(nome):
         term = {}
         for b, (x, y) in V['bots'].items(): term[b] = (np.array([sx * (x - PINO_X), y, PINO_Z]), np.array([sx * (x + PINO_X), y, PINO_Z]))      # (sinal: o de dentro, GND: o de fora)
         if V['enc']: ex, ey = V['enc']; ex *= sx; E = {'A': (ex - 2.5, ey - 6.0), 'C': (ex, ey - 6.0), 'B': (ex + 2.5, ey - 6.0), 'P': (ex - 2.5 * sx, ey + 6.0), 'G': (ex + 2.5 * sx, ey + 6.0)}; E = {k: np.array([*p, -9.9]) for k, p in E.items()}
-        yc, yn = V['micro'][lado]; MC, MN = np.array([sx * 74.77, yc, -25.3]), np.array([sx * 74.77, yn, -25.3])
+        yc, yn = V['micro'][lado]; MC, MN = np.array([sx * 74.77, yc, V.get('micro_z', -25.3)]), np.array([sx * 74.77, yn, V.get('micro_z', -25.3)])
         # ordem de baixo para cima no chicote do centro: quem solda mais longe da entrada vai embaixo
         ordem = [f for f in ('B1 B2 GND1 A B P B3 GND2 PA B4 B5 GND3 B6'.split()) if tem(f)]; ordem = ordem if lado == 'dir' else ordem[::-1]
         def faixa(lst, i, w=3): k = lst.index(i); r, c = divmod(k, w); n = min(w, len(lst) - r * w); return (c - (n - 1) / 2) * 1.42, -R_ - r * 1.25

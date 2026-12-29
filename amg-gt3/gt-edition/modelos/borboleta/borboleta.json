@@ -45,7 +45,7 @@
    0.0,
    0.0,
    -1.0,
-   -23.296,
+   -18.296,
    0.0,
    0.0,
    0.0,
@@ -63,7 +63,7 @@
    0.0,
    0.0,
    -1.0,
-   -23.296,
+   -18.296,
    0.0,
    0.0,
    0.0,
@@ -71,11 +71,11 @@
   ]
  },
  "ang": {
-  "toque": 10.014963150024414,
-  "clique": 13.678503036499023,
-  "clique_cedo": 11.427640914916992,
-  "clique_tarde": 15.825414657592773,
-  "batente": 15.485931396484375,
+  "toque": 1.014963150024414,
+  "clique": 4.678503036499023,
+  "clique_cedo": 2.427640914916992,
+  "clique_tarde": 6.825414657592773,
+  "batente": 6.485931396484375,
   "ttp": 16.756582260131836,
   "batente_autor": 19.345306396484375
  },
@@ -86,134 +86,62 @@
    4.546
   ],
   [
-   0.5,
+   0.49,
    4.546
   ],
   [
-   1.0,
+   0.99,
    4.546
   ],
   [
-   1.5,
-   4.546
-  ],
-  [
-   2.0,
-   4.546
-  ],
-  [
-   2.5,
-   4.546
-  ],
-  [
-   3.0,
-   4.546
-  ],
-  [
-   3.5,
-   4.546
-  ],
-  [
-   4.0,
-   4.546
-  ],
-  [
-   4.5,
-   4.546
-  ],
-  [
-   5.0,
-   4.546
-  ],
-  [
-   5.5,
-   4.546
-  ],
-  [
-   5.99,
-   4.546
-  ],
-  [
-   6.49,
-   4.546
-  ],
-  [
-   6.99,
-   4.546
-  ],
-  [
-   7.49,
-   4.546
-  ],
-  [
-   7.99,
-   4.546
-  ],
-  [
-   8.49,
-   4.546
-  ],
-  [
-   8.99,
-   4.546
-  ],
-  [
-   9.49,
-   4.546
-  ],
-  [
-   9.99,
-   4.546
-  ],
-  [
-   10.49,
+   1.49,
    4.018
   ],
   [
-   10.99,
+   1.99,
    3.463
   ],
   [
-   11.49,
+   2.49,
    2.907
   ],
   [
-   11.99,
+   2.99,
    2.352
   ],
   [
-   12.49,
+   3.49,
    1.796
   ],
   [
-   12.99,
+   3.99,
    1.24
   ],
   [
-   13.49,
+   4.49,
    0.683
   ],
   [
-   13.99,
+   4.99,
    0.125
   ],
   [
-   14.49,
+   5.49,
    -0.442
   ],
   [
-   14.99,
+   5.99,
    -1.011
   ],
   [
-   15.49,
+   6.49,
    -1.582
   ]
  ],
  "pecas": [
   {
-   "arq": "../../../modelos/borboleta/base_inferior.stl",
-   "nome": "Base inferior com o pé até a chapa, peça única (impressa) — batente, M4 na vertical e fixação do SS-5GL",
+   "arq": "base_inferior.stl",
+   "nome": "Base inferior (impressa) — pé 5 mm mais curto que o do AMG GT3",
    "grupo": "Borboletas (mecanismo)",
    "mat": "impresso",
    "move": "fixo",
@@ -226,7 +154,7 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/base_superior.stl",
+   "arq": "base_superior.stl",
    "nome": "Base superior (impressa) — ímã Ø12 × 3 embutido",
    "grupo": "Borboletas (mecanismo)",
    "mat": "impresso",
@@ -240,7 +168,7 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/alavanca.stl",
+   "arq": "alavanca.stl",
    "nome": "Alavanca (impressa) — ímã Ø12 × 3 embutido e dente do micro",
    "grupo": "Borboletas (mecanismo)",
    "mat": "impresso",
@@ -255,7 +183,7 @@
   },
   {
    "arq": "pa_dir.stl",
-   "nome": "Pá direita (alumínio de 3 mm, cortada; as duas são iguais)",
+   "nome": "Pá direita (alumínio de 3 mm, cortada, símbolo + vazado)",
    "grupo": "Pás GT",
    "mat": "aluminio",
    "move": "alavanca",
@@ -269,7 +197,7 @@
   },
   {
    "arq": "pa_esq.stl",
-   "nome": "Pá esquerda (alumínio de 3 mm, cortada; as duas são iguais)",
+   "nome": "Pá esquerda (alumínio de 3 mm, cortada, símbolo − vazado)",
    "grupo": "Pás GT",
    "mat": "aluminio",
    "move": "alavanca",
@@ -282,7 +210,7 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/ima_fixo.stl",
+   "arq": "ima_fixo.stl",
    "nome": "Ímã fixo — neodímio Ø12 × 3 (N35)",
    "grupo": "Ímãs",
    "mat": "ima",
@@ -296,7 +224,7 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/ima_movel.stl",
+   "arq": "ima_movel.stl",
    "nome": "Ímã móvel — neodímio Ø12 × 3 (N35)",
    "grupo": "Ímãs",
    "mat": "ima",
@@ -436,7 +364,7 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/trava_m3x5_a.stl",
+   "arq": "trava_m3x5_a.stl",
    "nome": "Trava da base superior: M3 × 5 Allen cabeça cilíndrica",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
@@ -450,7 +378,7 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/trava_m3x5_b.stl",
+   "arq": "trava_m3x5_b.stl",
    "nome": "Trava da base superior: M3 × 5 Allen cabeça cilíndrica",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
@@ -464,7 +392,7 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/trava_porca_a.stl",
+   "arq": "trava_porca_a.stl",
    "nome": "Trava da base superior: porca M3 comum (DIN 934)",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
@@ -478,7 +406,7 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/trava_porca_b.stl",
+   "arq": "trava_porca_b.stl",
    "nome": "Trava da base superior: porca M3 comum (DIN 934)",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
@@ -492,8 +420,8 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/calco_m4_a.stl",
-   "nome": "Base na chapa: M4 × 40 Allen cabeça chata (DIN 7991), pela frente da chapa",
+   "arq": "calco_m4_a.stl",
+   "nome": "Base na chapa: M4 × 35 Allen cabeça chata",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
    "move": "fixo",
@@ -506,8 +434,8 @@
    "gexpl": "frente"
   },
   {
-   "arq": "../../../modelos/borboleta/calco_m4_b.stl",
-   "nome": "Base na chapa: M4 × 40 Allen cabeça chata (DIN 7991), pela frente da chapa",
+   "arq": "calco_m4_b.stl",
+   "nome": "Base na chapa: M4 × 35 Allen cabeça chata",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
    "move": "fixo",
@@ -548,7 +476,7 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/pa_m3x12_a.stl",
+   "arq": "pa_m3x12_a.stl",
    "nome": "Pá: M3 × 12 Allen cabeça chata (DIN 7991)",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
@@ -562,7 +490,7 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/pa_m3x12_b.stl",
+   "arq": "pa_m3x12_b.stl",
    "nome": "Pá: M3 × 12 Allen cabeça chata (DIN 7991)",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
@@ -576,7 +504,7 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/pa_porca_a.stl",
+   "arq": "pa_porca_a.stl",
    "nome": "Pá: porca travante M3 (DIN 985)",
    "grupo": "Parafusos e porcas",
    "mat": "aco",
@@ -590,7 +518,7 @@
    "gexpl": "mec"
   },
   {
-   "arq": "../../../modelos/borboleta/pa_porca_b.stl",
+   "arq": "pa_porca_b.stl",
    "nome": "Pá: porca travante M3 (DIN 985)",
    "grupo": "Parafusos e porcas",
    "mat": "aco",

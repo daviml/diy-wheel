@@ -12,7 +12,7 @@ outro volante, direto na chapa (os 2 de girar saíram em 29/12/2026: caros para 
 | Largura com punhos | 300,4 mm | 300,4 mm |
 | Punhos | do autor | novos, 32,4 mm, sem parafuso à vista (M4 por trás em insertos) |
 | Botões | 10 × 16 mm | 12 × 16 mm |
-| Borboletas | mecanismo da Turn Racing adaptado | **o mesmo, com as mesmas peças**, 5 mm mais alto; só a pá é nova |
+| Borboletas | mecanismo da Turn Racing adaptado | o mesmo, 5 mm mais alto na chapa; pá nova e base inferior 5 mm mais curta |
 | Fixação no motor | 6 espaçadores M5 × 50 com rosca passante (o cubo do Vectra saiu) | os mesmos, com 6 × M5 × 12 e furos em Ø70 |
 
 ## Arquivos
@@ -20,9 +20,15 @@ outro volante, direto na chapa (os 2 de girar saíram em 29/12/2026: caros para 
 - `contorno.py`: desenho 2D da chapa e dos punhos. `borboleta_anterior.py`: onde o mecanismo do outro volante entra nesta chapa.
   `gerar_gt.py`: chapa, punhos, pás e lista do visor. `conferir_gt.py`: furos, interferências, folgas e curso →
   `modelos/conferencia_gt.txt`. Rodar `gerar_gt.py` e depois `conferir_gt.py`.
-- `cortar/`: `chapa_gt_4mm.dxf` (e `.step`) e `pa_gt_3mm.dxf` (cortar 2 iguais).
+- `cortar/`: `chapa_gt_4mm.dxf` (e `.step`) e `pa_gt_3mm_direita_mais.dxf` + `pa_gt_3mm_esquerda_menos.dxf` (cortar 1 de
+  cada, alumínio de 3 mm). Pá de 29/12/2026: cheia, só retas, 31,5 × 82,4 mm, com o + ou o − vazado, como no BMW M4 GT3, à vista do piloto pela
+  abertura de cima. O escareado dos 2 M3 é na face de trás e não está no DXF. A folha arredondada volta com `PA_DESENHO = 'foto'`.
+- **Alcance do dedo (29/12/2026):** a pá ficava a 48 mm do punho, longe (KODAI AMR 26 a 30, Turn GT 43, Innato ≈ 40). O pé da base inferior perdeu 5 mm e
+  a base superior aparece no 3D regulada a 9° (rasgo que ela já tinha; `PE_MENOS` e `AJUSTE` em `borboleta_anterior.py`): 32 mm em repouso, 26 no
+  clique, 23,5 no batente, e o curso até o clique cai de ≈ 17 para 6 mm. Toda aberta, a regulagem deixa 43 mm. Mais curto que isso, o micro encosta no
+  botão do meio (hoje sobram 1,6 mm até os pinos com fio). Base na chapa: 4 × **M4 × 35**. Testar na mão antes de cortar o alumínio.
 - `imprimir/`: 4 metades de punho, já em Z = 0. As borboletas saem dos arquivos do outro volante, em `../imprimir/`:
-  `base_inferior` × 2, `base_superior` × 2 e `alavanca` × 2, em preto.
+  `base_superior` × 2 e `alavanca` × 2, em preto; **a base inferior é a daqui**, `borboleta_base_inferior_curta.stl` × 2.
 - `gangorra/`: mecanismo alternativo, com o braço igual ao da foto. **Guardado, nunca impresso.** Para voltar a ele: `MECANISMO` no
   `gerar_gt.py`. Os furos da borboleta na chapa e na pá são outros.
 
@@ -35,9 +41,9 @@ chapa cede 2,7 mm. As aberturas dos dedos perderam essa altura junto do botão, 
 ## Borboleta
 
 O Davi preferiu (28/12/2026) o mecanismo do outro volante, que vem de um projeto já montado de verdade. Montagem, regulagem e
-compras: `../imprimir/LEIA-ME.md`. Clique a 13,7° e batente a 15,5°; com a pá nova, 17,7 e 20,0 mm na ponta.
+compras: `../imprimir/LEIA-ME.md`. Com a regulagem a 9°: clique a 4,7° e batente a 6,5°, ≈ 5,9 e 8,2 mm na ponta da pá.
 
-Pá: a metade de cima vem da foto da traseira com a perspectiva descontada (5,5 %), alongada para 43 mm; **a de baixo é o espelho dela**, a
+Pá antiga (`PA_DESENHO = 'foto'`): a metade de cima vem da foto da traseira com a perspectiva descontada (5,5 %), alongada para 43 mm; **a de baixo é o espelho dela**, a
 pedido do Davi, como no AMG GT3. 32 × 86 mm, alumínio de 3 mm, ≈ 17 g. As duas são a mesma peça. 2 × Ø3,5 escareados até Ø6,5 na face
 que NÃO encosta na alavanca. Os outros 6 furos são enfeite, como na foto. Alcança as duas aberturas dos dedos.
 

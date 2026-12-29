@@ -58,7 +58,40 @@ def main():
     pas = {k: v for k, v in movel.items() if k.startswith(('pa_dir', 'pa_esq'))}; pab = {k + ' (batente)': v for k, v in bat.items() if k in pas}; resto = {k: v for k, v in movel.items() if k not in pas}
     lig = lambda r: [t for t in r if not ('pa_porca' in t and 'pa_m3x12' in t)]
     r = cruza(pas, fixo) + cruza(pab, fixo) + cruza(pas, resto); ok(not r, 'pá nova × mecanismo (repouso e batente), alavanca, parafusos e porcas: ' + ('nenhuma' if not r else ' | '.join(r)))
-    for l in ('dir', 'esq'): g = pas[f'pa_{l} {l}'].min_gap(movel[f'{BRACO} {l}'], 2); ok(g < 0.03, f'pá {l}: encosta na alavanca (folga {mm(g)})')
+    for l in ('dir', 'esq'):
+        g = pas[f'pa_{l} {l}'].min_gap(movel[f'{BRACO} {l}'], 2); ok(g < 0.03, f'pá {l}: encosta na alavanca (folga {mm(g)})')
+    # alcance do dedo: profundidade entre o ponto mais fundo do punho e a borda de fora da pá, na faixa dos dedos
+    def borda(t, y): p = t.section([0, 1, 0], [0, y, 0]).vertices; e = p[p[:, 0] > p[:, 0].max() - 1.5]; return e[:, 2].max()
+    T, bj = T_borb('dir'); pt = le(MOD, 'borboleta', 'pa_dir.stl'); gira = lambda k: pt.copy().apply_transform(trimesh.transformations.rotation_matrix(np.radians(bj['ang'][k]), [0, 1, 0], np.array(bj['eixo']['p']))).apply_transform(T); puxa, fim = gira('clique'), gira('batente'); pt.apply_transform(T)
+    pn = le(MOD, 'punho_dir_tras.stl'); al = []
+    for y in (-5, 5, 15, 25, 35): q_ = pn.section([0, 1, 0], [0, y, 0]).vertices; zp = q_[q_[:, 0] > q_[:, 0].max() - 38][:, 2].min(); al.append((zp - borda(pt, y), zp - borda(puxa, y), zp - borda(fim, y)))
+    al = np.array(al); ok(28 <= al[:, 0].min() and al[:, 0].max() <= 35 and al[:, 2].min() >= 20, f'alcance do dedo: {mm(al[:, 0].min())} a {mm(al[:, 0].max())} do punho até a pá em repouso, {mm(al[:, 1].min())} a {mm(al[:, 1].max())} no clique, {mm(al[:, 2].min())} no batente (referências: KODAI AMR 26 a 30, Turn GT 43, Innato ≈ 40)')
+    # pás: 1 corpo, DXF relido, resistência (viga: 30 N ≈ 3 kgf na ponta; o clique pede menos de 1 kgf) e símbolo visível do banco
+    DP = json.load(open(os.path.join(MOD, 'dxf_pa.json'))); cheia = poli(pa_uv(), 0.05); fp = furos_pa(); bx = cheia.bounds; furada = cheia
+    ok(affinity.scale(cheia, 1, -1, origin=(0, PA_YC)).symmetric_difference(cheia).area < 0.5, 'contorno da pá simétrico em cima e embaixo; só o símbolo muda de um lado para o outro')
+    for u, y, d, _ in fp: furada = furada.difference(Point(u, y).buffer(d / 2, 64))
+    bf = min(cheia.exterior.distance(Point(u, y)) - d / 2 for u, y, d, _ in fp); ok(bf >= 1.6, f'furos M3 da pá: {mm(bf)} de alumínio até a borda')
+    vq = poli(fora, 0.25)
+    for a in ab: vq = vq.difference(poli(a, 0.25))
+    vq = vq.union(punho_2d(2)).buffer(0); vp = punho_2d(-3)
+    for l, n in (('dir', 'direita'), ('esq', 'esquerda')):
+        sb = [poli(V, 0.05) for V in simbolo_uv(l)]; pq = furada
+        for g in sb: pq = pq.difference(g)
+        pm = pas[f'pa_{l} {l}']; d_ = DP[l]
+        ok(len(pm.decompose()) == 1 and d_['aneis'] == 1 + len(sb) and d_['circulos'] == len(fp) and abs(d_['area'] - pq.area) < 2 and abs(pm.volume() / 3 - pq.area) < 0.05 * pq.area, f'pá {n}: 1 corpo, {mm(bx[2]-bx[0])} × {mm(bx[3]-bx[1])} × 3 mm, {pm.volume()*2.7/1000:.0f} g; DXF relido: contorno + {len(sb)} símbolo + {d_["circulos"]} furos, mesma área')
+        pior_p = (0, 0)
+        for h in np.arange(1, 40, 0.5): w = pq.intersection(box(-200, PA_YC + h - 0.01, 400, PA_YC + h + 0.01)).area / 0.02; pior_p = max(pior_p, (30 * (bx[3] - PA_YC - h) / (w * 9 / 6), h))
+        ok(pior_p[0] < 95, f'pá {n} com 30 N na ponta: {pior_p[0]:.0f} MPa a {pior_p[1]:g} mm do meio (5052 escoa em 193; conta de viga, sem concentração de tensão nos cantos)')
+        if not sb: continue
+        g = sb[0]; md = min(cheia.exterior.distance(g), min(g.distance(Point(u, y)) - d / 2 for u, y, d, _ in fp)); ok(md >= 5, f'símbolo da pá {n} ({SIMB[l]}): {mm(md)} de alumínio até a borda ou furo mais próximo')
+        T, _ = T_borb(l); X, Y = np.meshgrid(np.arange(g.bounds[0], g.bounds[2], 0.4), np.arange(g.bounds[1], g.bounds[3], 0.4)); m = shapely.contains_xy(g, X, Y); sg = -1 if l == 'dir' else 1
+        w = (PA_U * X[m][:, None] + np.array([0, 1, 0]) * (sg * (Y[m] - PA_YC))[:, None] + PA_N * PA_OFF) @ BG.R_AJ[:3, :3].T + BG.R_AJ[:3, 3]; w = w @ T[:3, :3].T + T[:3, 3]; vis = []
+        for D in (550, 700):
+            for ho in (0, 80, 160):
+                e = np.array([0, ho, D]); v = np.ones(len(w), bool)
+                for zc, S_ in ((ZF, vq), (ZT, vq), (ZT - 8, vp), (ZT - 16, vp)): p = e + (w - e) * ((zc - e[2]) / (w[:, 2] - e[2]))[:, None]; v &= ~shapely.contains_xy(S_, p[:, 0], p[:, 1])
+                vis.append(100 * v.mean())
+        ok(w[:, 0].mean() * (1 if l == 'dir' else -1) > 0 and w[:, 1].mean() > PA_YC and min(vis) >= 50, f'símbolo {SIMB[l]} no lado {"direito" if l == "dir" else "esquerdo"}, acima do meio, visto pela abertura de cima: {min(vis):.0f} a {max(vis):.0f} % visível (olho a 550 e 700 mm, de 0 a 160 mm acima do centro)')
     L.append('3. FOLGAS')
     def folga(A, B, ate=40):
         r = (ate, '', '')

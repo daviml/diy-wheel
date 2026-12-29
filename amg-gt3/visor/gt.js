@@ -20,5 +20,5 @@ export async function montaGT({THREE, stl, pai, CX, CY, mat, IMPRESSO, MATP, mon
   await Promise.all(BJ.pecas.map(async p=>{ const g=await stl.loadAsync(DB+p.arq+v); g.computeVertexNormals(); g.computeBoundingBox(); GB[p.arq]=g; }));
   montaBorboletas(pai, BJ, GB);
   return { mat:GR, BJ, braco:J.braco_pa, titulo:'AMG GT Edition — chapa de recortes',
-    texto:`Chapa de alumínio de ${J.esp} mm, mesma largura (292 mm; 300,4 com os punhos). Mesmos botões de 16 mm e mesmo mecanismo de borboleta do outro volante; só a pá é nova, no desenho da foto. Clique numa peça para ver o nome.` };
+    texto:`Chapa de alumínio de ${J.esp} mm, mesma largura (292 mm; 300,4 com os punhos). Mesmos botões de 16 mm e mesmo mecanismo de borboleta do outro volante, com o bloco 5 mm mais curto e a regulagem fechada (pá a 32 mm do punho). Pá com + na direita e − na esquerda. Clique numa peça para ver o nome.` };
 }

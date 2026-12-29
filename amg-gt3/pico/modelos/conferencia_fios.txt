@@ -2,7 +2,7 @@ AMG GT3: 44 fios, 3.9 m no total, 14 abraçadeiras, 10 bases adesivas; mais fund
   OK    fios × peças do volante, espaçadores e suporte: nenhum atravessa
   OK    fios entre si: nenhum atravessa
   OK    dentro do contorno da chapa: todos
-GT Edition: 52 fios, 4.8 m no total, 16 abraçadeiras, 12 bases adesivas; mais fundo a 25.3 mm da chapa
+GT Edition: 52 fios, 4.7 m no total, 16 abraçadeiras, 12 bases adesivas; mais fundo a 20.3 mm da chapa
   OK    fios × peças do volante, espaçadores e suporte: nenhum atravessa
   OK    fios entre si: nenhum atravessa
   OK    dentro do contorno da chapa: todos

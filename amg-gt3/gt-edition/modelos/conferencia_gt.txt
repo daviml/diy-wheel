@@ -16,18 +16,29 @@
   OK    pá nova × mecanismo (repouso e batente), alavanca, parafusos e porcas: nenhuma
   OK    pá dir: encosta na alavanca (folga 0,00)
   OK    pá esq: encosta na alavanca (folga 0,00)
+  OK    alcance do dedo: 31,60 a 32,92 do punho até a pá em repouso, 25,75 a 27,07 no clique, 23,48 no batente (referências: KODAI AMR 26 a 30, Turn GT 43, Innato ≈ 40)
+  OK    contorno da pá simétrico em cima e embaixo; só o símbolo muda de um lado para o outro
+  OK    furos M3 da pá: 2,47 de alumínio até a borda
+  OK    pá direita: 1 corpo, 31,46 × 82,39 × 3 mm, 16 g; DXF relido: contorno + 1 símbolo + 2 furos, mesma área
+  OK    pá direita com 30 N na ponta: 33 MPa a 14 mm do meio (5052 escoa em 193; conta de viga, sem concentração de tensão nos cantos)
+  OK    símbolo da pá direita (+): 7,16 de alumínio até a borda ou furo mais próximo
+  OK    símbolo + no lado direito, acima do meio, visto pela abertura de cima: 100 a 100 % visível (olho a 550 e 700 mm, de 0 a 160 mm acima do centro)
+  OK    pá esquerda: 1 corpo, 31,46 × 82,39 × 3 mm, 16 g; DXF relido: contorno + 1 símbolo + 2 furos, mesma área
+  OK    pá esquerda com 30 N na ponta: 33 MPa a 14 mm do meio (5052 escoa em 193; conta de viga, sem concentração de tensão nos cantos)
+  OK    símbolo da pá esquerda (-): 7,16 de alumínio até a borda ou furo mais próximo
+  OK    símbolo - no lado esquerdo, acima do meio, visto pela abertura de cima: 100 a 100 % visível (olho a 550 e 700 mm, de 0 a 160 mm acima do centro)
 3. FOLGAS
   OK    botões e encoder × parte fixa da borboleta: 1,63 mm (botao_porca@-83.7;10.8 × base_inferior esq)
-  OK    botão com a porca em qualquer giro e o fio soldado × borboleta: 1,63 mm (botão, porca@-83.7;10.8 × base_inferior esq)
+  OK    botão com a porca em qualquer giro e o fio soldado × borboleta: 1,63 mm (botão, pinos@-83.7;10.8 × micro_corpo esq)
   OK    botão com a porca em qualquer giro × punhos: 1,65 mm (botão, corpo@-83.7;10.8 × punho_esq_tras@0;0)
-  OK    botões e encoder × parte móvel (repouso): 32,40 mm (botao_corpo@-121.8;65.2 × alavanca esq)
-  OK    botões e encoder × parte móvel (batente): 23,85 mm (botao_corpo@-83.7;10.8 × pa_m3x12_a esq)
+  OK    botões e encoder × parte móvel (repouso): 23,97 mm (botao_corpo@-59.4;-18.6 × alavanca esq)
+  OK    botões e encoder × parte móvel (batente): 18,98 mm (botao_corpo@-83.7;10.8 × pa_m3x12_a esq)
   OK    botões e encoder × espaçadores: 13,61 mm (botao_porca@-59.4;-18.6 × espacadores)
   OK    pá nova × base da borboleta (repouso): 1,05 mm (pa_dir dir × base_superior dir)
-  OK    pá nova × base da borboleta (batente): 8,53 mm (pa_dir dir (batente) × base_superior dir)
+  OK    pá nova × base da borboleta (batente): 2,90 mm (pa_dir dir (batente) × base_superior dir)
   OK    borboleta × espaçadores: 11,85 mm (alavanca dir × espacadores)
-  OK    pá e alavanca (batente) × punho: 22,43 mm (pa_m3x12_a esq × punho_esq_tras@0;0)
-  OK    pá e alavanca (repouso) × punho: 34,55 mm (pa_m3x12_a esq × punho_esq_tras@0;0)
+  OK    pá e alavanca (batente) × punho: 17,57 mm (pa_m3x12_a esq × punho_esq_tras@0;0)
+  OK    pá e alavanca (repouso) × punho: 22,57 mm (pa_m3x12_a esq × punho_esq_tras@0;0)
   OK    punho dir: as metades encostam na chapa (0,00 e 0,00) e sobra 0,20 entre os lábios
   OK    punho esq: as metades encostam na chapa (0,00 e 0,00) e sobra 0,20 entre os lábios
   OK    largura total com punhos: 300,40 (atual: 300,40); espessura do punho 32,54 (atual: 34,3)
@@ -36,8 +47,9 @@
   OK    peças fixas entre si (parafusos nos furos, porcas nos alojamentos, micro na cava): nenhuma interferência
   OK    menor folga entre peças móveis e fixas (fora o apoio do braço e o eixo): 0,50 (alavanca × trava_porca_a, a 0.0°)
   OK    em repouso o braço fica a 0,12 da base (igual ao outro volante; a base superior é regulável); passando 0,6° do batente ele entra na base (9.9 mm³): o batente é a base, não o micro
-  OK    curso: encosta 10,01°, clica 13,68° (micro na tolerância: 11,43 a 15,83), batente 15,49°; ponta da pá: clique a 17,67 mm, fim a 20,00 mm; alavanquinha no fim em 8,14 (limite do micro 7,60)
+  OK    curso: encosta 1,01°, clica 4,68° (micro na tolerância: 2,43 a 6,83), batente 6,49°; ponta da pá: clique a 5,91 mm, fim a 8,19 mm; alavanquinha no fim em 8,14 (limite do micro 7,60)
 5. IMPRESSÃO
+  OK    borboleta_base_inferior_curta.stl: 24,44 × 32,94 × 48,49, 21.1 cm³, fechado, apoiado em Z = 0
   OK    punho_dir_frente.stl: 56,89 × 132,17 × 13,79, 40.9 cm³, fechado, apoiado em Z = 0
   OK    punho_dir_tras.stl: 56,89 × 132,17 × 18,55, 56.2 cm³, fechado, apoiado em Z = 0
   OK    punho_esq_frente.stl: 56,89 × 132,17 × 13,79, 40.9 cm³, fechado, apoiado em Z = 0
